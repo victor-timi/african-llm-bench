@@ -1,7 +1,10 @@
 name = "albench-subscribe"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+# Served only on the custom domain below; the workers.dev address stays off.
+workers_dev = false
+routes = [{ pattern = "subscribe.victortimi.com", custom_domain = true }]
 
 [vars]
 # The site's origin, for example https://bench.example.com; requests from anywhere else are refused.
-ALLOWED_ORIGIN = ""
+ALLOWED_ORIGIN = "https://bench.victortimi.com"
