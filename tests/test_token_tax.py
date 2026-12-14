@@ -7,7 +7,7 @@ from albench.config import Model
 from albench.site.token_tax import export, export_examples, export_pieces
 from albench.tokentax.counters import CounterUnavailable, parse_source
 from albench.tokentax.measure import count_all, tax
-from albench.tokentax.paid import estimate, paid_counter
+from albench.tokentax.paid import estimate, paid_counter, refused
 from albench.tokentax.run import free_counts, save
 from albench.tokentax.sample import example_index
 
@@ -50,6 +50,26 @@ class FakeClient:
         return Completion("x", words(messages[0]["content"]) + 7, 1)
 
 
+class RefusingClient(FakeClient):
+    """Refuses any sentence containing "blocked", the way a provider's content filter does."""
+    def complete(self, messages, max_tokens, temperature):
+        if "blocked" in messages[0]["content"]:
+            raise RuntimeError("Response has no choices: {'error': {'metadata': {'error_type': 'content_policy_violation'}}}")
+        return super().complete(messages, max_tokens, temperature)
+
+
+def test_a_refused_sentence_is_counted_with_the_fallback_and_recorded(tmp_path):
+    count = paid_counter(RefusingClient(), 0.0, "m", tmp_path, fallback=lambda text: 99)
+    assert count("a b") == 2
+    assert count("a blocked one") == 99
+    assert len(refused("m", tmp_path)) == 1
+
+
+def test_a_refusal_without_a_fallback_still_stops_the_run(tmp_path):
+    with pytest.raises(RuntimeError):
+        paid_counter(RefusingClient(), 0.0, "m", tmp_path)("blocked")
+
+
 def test_paid_counter_removes_the_chat_wrapper(tmp_path):
     client = FakeClient()
     count = paid_counter(client, 0.0, "m", tmp_path)
@@ -64,10 +84,20 @@ def test_paid_counter_resumes_from_saved_counts(tmp_path):
     assert client.calls == 0
 
 
-def test_estimate_counts_one_call_per_sentence_plus_the_probe(cfg):
-    calls, tokens, usd = estimate(cfg, MODEL, SENTENCES, overhead=0)
+def test_estimate_counts_one_call_per_sentence_plus_the_probe(cfg, tmp_path):
+    calls, tokens, usd = estimate(cfg, MODEL, SENTENCES, overhead=0, cache=tmp_path)
     assert calls == 5
     assert tokens > 0 and usd == pytest.approx((tokens * 2.0 + calls * 4.0) / 1_000_000)
+
+
+def test_estimate_prices_only_sentences_not_yet_counted(cfg, tmp_path):
+    texts = [t for group in SENTENCES.values() for t in group]
+    count = paid_counter(FakeClient(), 0.0, MODEL.name, tmp_path)
+    count(texts[0])
+    assert estimate(cfg, MODEL, SENTENCES, overhead=0, cache=tmp_path)[0] == 4
+    for t in texts:
+        count(t)
+    assert estimate(cfg, MODEL, SENTENCES, overhead=0, cache=tmp_path) == (0, 0, 0.0)
 
 
 def test_unlisted_models_go_to_the_paid_counter_and_missing_library_is_pending(monkeypatch):
