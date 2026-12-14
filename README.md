@@ -102,6 +102,7 @@ Results go to `results/`:
 
 - `scores.json` and `scores.csv`: one row per model, task, language and metric, including `no_answer_rate`, `input_tokens`, `output_tokens`, `reasoning_tokens` and `cost_usd` for each task and language.
 - `models.csv`: one row per model with real cost in USD (token usage from the provider times the config prices), token totals, no-answer %, and the headline scores. The judge's own cost is a separate `judge:<name>` row.
+- The published results are also on Hugging Face: [victortimi/african-llm-bench](https://huggingface.co/datasets/victortimi/african-llm-bench).
 - `summary.md`: the per-model table (cost, thinking tokens, no-answer %, scores), the per-task tables, and no-answer % by model, task and language.
 - `chart.svg`: knowledge and reasoning accuracy per model and language.
 - `items/<model>/<task>_<lang>.jsonl`: every answer with its reference, checks, `outcome` (correct, wrong or no_answer), `finish_reason` and token usage.

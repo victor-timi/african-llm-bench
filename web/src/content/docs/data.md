@@ -4,10 +4,12 @@ lead: "The shape of the JSON behind the site, for anyone who wants to re-plot or
 group: reference
 order: 2
 icon: data
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 
 The whole leaderboard is one file, [leaderboard.json](../../data/leaderboard.json). The runner writes it with `albench site-data`.
+
+The same results are on Hugging Face as a dataset, [victortimi/african-llm-bench](https://huggingface.co/datasets/victortimi/african-llm-bench): the leaderboard, every score, the writing judge's marks and the token tax, as CSV files ready for `datasets.load_dataset`.
 
 ## Top level
 
