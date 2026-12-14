@@ -4,7 +4,7 @@ import ThemeToggle from "@/components/theme/ThemeToggle.astro";
 import { copy, fill } from "@/copy/en";
 import { GithubMark } from "@/components/github/GithubMark";
 import { GITHUB_REPO, formatStars, repoStars, repoUrl } from "@/lib/github";
-interface Props { current: "text" | "tokens" | "docs" }
+interface Props { current?: "text" | "tokens" | "docs" }
 interface NavLink { key: string; label: string; icon: string; href?: string; soon?: boolean }
 const { current } = Astro.props;
 const base = import.meta.env.BASE_URL;

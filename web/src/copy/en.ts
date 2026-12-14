@@ -313,6 +313,7 @@ export const copy = {
     licence: "Code under Apache 2.0, scores and questions under CC BY 4.0. Dataset licences are listed in the docs.",
   },
   empty: { title: "No results yet", body: "The first run has not been published." },
+  notFound: { title: "Page not found", body: "This address is not part of the bench. The leaderboard has every model's scores.", home: "Open the leaderboard" },
 } as const;
 
 export function fill(template: string, values: Record<string, string | number>): string {
