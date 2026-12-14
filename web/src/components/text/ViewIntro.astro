@@ -1,0 +1,8 @@
+---
+interface Props { title: string; lead: string }
+const { title, lead } = Astro.props;
+---
+<header class="flex min-w-0 flex-col gap-1 pt-2">
+    <h2 class="title text-fg">{title}</h2>
+    <p class="max-w-3xl text-fg-muted">{lead}</p>
+</header>

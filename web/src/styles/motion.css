@@ -1,0 +1,47 @@
+/* Motion: scroll reveals, keyframes, view transitions. Every rule here is off under reduced motion. */
+
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-slow) var(--ease-out-soft), transform var(--dur-slow) var(--ease-out-soft); transition-delay: calc(var(--reveal-i, 0) * 70ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+html:not(.js) [data-reveal] { opacity: 1; transform: none; }
+
+
+@keyframes menu-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.menu-pop { animation: menu-pop var(--dur-base) var(--ease-out-soft); }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rise-in { animation: rise-in var(--dur-slow) var(--ease-out-soft) both; animation-delay: calc(var(--rise-i, 0) * 60ms); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in var(--dur-base) var(--ease-out-soft) both; }
+
+/* Dialog: scales in from slightly smaller; on phones rises as a sheet. */
+dialog.sheet { opacity: 0; transform: translateY(24px) scale(0.98); transition: opacity var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog.sheet[open] { opacity: 1; transform: none; }
+@starting-style { dialog.sheet[open] { opacity: 0; transform: translateY(24px) scale(0.98); } }
+dialog.sheet::backdrop { background: transparent; backdrop-filter: blur(0); transition: background var(--dur-base), backdrop-filter var(--dur-base), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog.sheet[open]::backdrop { background: var(--color-scrim); backdrop-filter: blur(6px); }
+@starting-style { dialog.sheet[open]::backdrop { background: transparent; backdrop-filter: blur(0); } }
+
+/* Theme switch: a circle grows from the switch (set by theme.ts). Page changes cross-fade with a short rise. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-out-soft); }
+html.theme-swap::view-transition-old(root) { animation: none; }
+html.theme-swap::view-transition-new(root) { animation: theme-reveal var(--dur-slow) var(--ease-out-soft); }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--swap-x, 50%) var(--swap-y, 0)); } to { clip-path: circle(150% at var(--swap-x, 50%) var(--swap-y, 0)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Phone sheets rise from the bottom; the scrim fades in behind. */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (max-width: 767px) {
+  [data-sheet] { animation: sheet-up var(--dur-base) var(--ease-out-soft); }
+  [data-sheet-scrim] { animation: fade-in var(--dur-base) var(--ease-out-soft); }
+}
+@media (prefers-reduced-motion: reduce) { [data-sheet], [data-sheet-scrim] { animation: none; } }
+
+/* The hero scroll cue nudges down twice, then rests. */
+@keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
+.scroll-bob { animation: bob 1.4s var(--ease-out-soft) 1.2s 3; }

@@ -1,0 +1,42 @@
+# New-model watch: once a day at 08:00 UTC (09:00 West Africa Time) list new models on OpenRouter and
+# Hugging Face and open one issue per model. Free and keyless; nothing paid runs here.
+# The job is skipped while the repository is private.
+name: watch
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: List new models
+        run: make watch ARGS=--no-notify
+      - name: Open one issue per new model
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          jq -c '.[]' data/watch/new.json | while read -r model; do
+            key=$(jq -r '.key' <<<"$model")
+            title="New model: $(jq -r '.label' <<<"$model") ($key)"
+            if [ "$(gh issue list --state all --search "\"$key\" in:title" --json number --jq length)" != "0" ]; then
+              echo "already filed: $key"
+              continue
+            fi
+            jq -r '.markdown' <<<"$model" > "$RUNNER_TEMP/body.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          done

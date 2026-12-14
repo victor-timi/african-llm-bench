@@ -1,0 +1,7 @@
+---
+import TokenTaxPage from "@/layouts/TokenTaxPage.astro";
+import { SentenceExplorer } from "@/components/tokentax/examples/SentenceExplorer";
+import { loadTokenTax } from "@/lib/tokenTax";
+const data = loadTokenTax();
+---
+<TokenTaxPage view="examples">{data && <SentenceExplorer client:load data={data} base={import.meta.env.BASE_URL} />}</TokenTaxPage>

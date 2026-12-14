@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="362" viewBox="0 0 680 362" font-family="system-ui, sans-serif" role="img">
+<rect width="680" height="362" fill="#ffffff"/>
+<text x="16" y="24" font-size="16" font-weight="600" fill="#191919">Knowledge and reasoning accuracy by language</text>
+<rect x="170" y="38" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="186" y="47" font-size="14" fill="#191919">Yorùbá</text>
+<rect x="266" y="38" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="282" y="47" font-size="14" fill="#191919">Igbo</text>
+<rect x="362" y="38" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="378" y="47" font-size="14" fill="#191919">Hausa</text>
+<rect x="458" y="38" width="10" height="10" rx="2" fill="#f2a600"/>
+<text x="474" y="47" font-size="14" fill="#191919">Kiswahili</text>
+<line x1="170.0" y1="60" x2="170.0" y2="338" stroke="#e6e6e6"/>
+<text x="170.0" y="354" font-size="14" fill="#666666" text-anchor="middle">0%</text>
+<line x1="285.5" y1="60" x2="285.5" y2="338" stroke="#e6e6e6"/>
+<text x="285.5" y="354" font-size="14" fill="#666666" text-anchor="middle">25%</text>
+<line x1="401.0" y1="60" x2="401.0" y2="338" stroke="#e6e6e6"/>
+<text x="401.0" y="354" font-size="14" fill="#666666" text-anchor="middle">50%</text>
+<line x1="516.5" y1="60" x2="516.5" y2="338" stroke="#e6e6e6"/>
+<text x="516.5" y="354" font-size="14" fill="#666666" text-anchor="middle">75%</text>
+<line x1="632.0" y1="60" x2="632.0" y2="338" stroke="#e6e6e6"/>
+<text x="632.0" y="354" font-size="14" fill="#666666" text-anchor="middle">100%</text>
+<text x="160" y="88.0" font-size="14" fill="#191919" text-anchor="end">gemma-4-e4b</text>
+<rect x="170" y="64" width="201.0" height="8" rx="2" fill="#257de0"><title>gemma-4-e4b, Yorùbá: 43.5%</title></rect>
+<rect x="170" y="74" width="217.1" height="8" rx="2" fill="#f47230"><title>gemma-4-e4b, Igbo: 47.0%</title></rect>
+<rect x="170" y="84" width="293.4" height="8" rx="2" fill="#00b894"><title>gemma-4-e4b, Hausa: 63.5%</title></rect>
+<rect x="170" y="94" width="369.6" height="8" rx="2" fill="#f2a600"><title>gemma-4-e4b, Kiswahili: 80.0%</title></rect>
+<text x="160" y="142.0" font-size="14" fill="#191919" text-anchor="end">tiny-aya-earth</text>
+<rect x="170" y="118" width="201.0" height="8" rx="2" fill="#257de0"><title>tiny-aya-earth, Yorùbá: 43.5%</title></rect>
+<rect x="170" y="128" width="231.0" height="8" rx="2" fill="#f47230"><title>tiny-aya-earth, Igbo: 50.0%</title></rect>
+<rect x="170" y="138" width="237.9" height="8" rx="2" fill="#00b894"><title>tiny-aya-earth, Hausa: 51.5%</title></rect>
+<rect x="170" y="148" width="272.6" height="8" rx="2" fill="#f2a600"><title>tiny-aya-earth, Kiswahili: 59.0%</title></rect>
+<text x="160" y="196.0" font-size="14" fill="#191919" text-anchor="end">n-atlas</text>
+<rect x="170" y="172" width="194.0" height="8" rx="2" fill="#257de0"><title>n-atlas, Yorùbá: 42.0%</title></rect>
+<rect x="170" y="182" width="198.7" height="8" rx="2" fill="#f47230"><title>n-atlas, Igbo: 43.0%</title></rect>
+<rect x="170" y="192" width="244.9" height="8" rx="2" fill="#00b894"><title>n-atlas, Hausa: 53.0%</title></rect>
+<rect x="170" y="202" width="152.5" height="8" rx="2" fill="#f2a600"><title>n-atlas, Kiswahili: 33.0%</title></rect>
+<text x="160" y="250.0" font-size="14" fill="#191919" text-anchor="end">sunflower-32b</text>
+<rect x="170" y="226" width="113.2" height="8" rx="2" fill="#257de0"><title>sunflower-32b, Yorùbá: 24.5%</title></rect>
+<rect x="170" y="236" width="140.9" height="8" rx="2" fill="#f47230"><title>sunflower-32b, Igbo: 30.5%</title></rect>
+<rect x="170" y="246" width="127.1" height="8" rx="2" fill="#00b894"><title>sunflower-32b, Hausa: 27.5%</title></rect>
+<rect x="170" y="256" width="265.6" height="8" rx="2" fill="#f2a600"><title>sunflower-32b, Kiswahili: 57.5%</title></rect>
+<text x="160" y="304.0" font-size="14" fill="#191919" text-anchor="end">sunflower-14b</text>
+<rect x="170" y="280" width="99.3" height="8" rx="2" fill="#257de0"><title>sunflower-14b, Yorùbá: 21.5%</title></rect>
+<rect x="170" y="290" width="115.5" height="8" rx="2" fill="#f47230"><title>sunflower-14b, Igbo: 25.0%</title></rect>
+<rect x="170" y="300" width="113.2" height="8" rx="2" fill="#00b894"><title>sunflower-14b, Hausa: 24.5%</title></rect>
+<rect x="170" y="310" width="237.9" height="8" rx="2" fill="#f2a600"><title>sunflower-14b, Kiswahili: 51.5%</title></rect>
+</svg>

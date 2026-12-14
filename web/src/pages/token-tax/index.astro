@@ -1,0 +1,7 @@
+---
+import TokenTaxPage from "@/layouts/TokenTaxPage.astro";
+import { TaxBoard } from "@/components/tokentax/board/TaxBoard";
+import { loadTokenTax } from "@/lib/tokenTax";
+const data = loadTokenTax();
+---
+<TokenTaxPage view="leaderboard">{data && <TaxBoard client:load data={data} base={import.meta.env.BASE_URL} />}</TokenTaxPage>

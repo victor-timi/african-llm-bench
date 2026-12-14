@@ -1,0 +1,468 @@
+{
+ "run_date": "2026-12-13",
+ "version": "0.1.0",
+ "models": [
+  {
+   "name": "gemini-4-hydrogen",
+   "label": "Gemini 4 Hydrogen",
+   "org": "Google",
+   "slug": "google/gemini-4-hydrogen",
+   "rank": 1,
+   "overall": {
+    "score": 81.73,
+    "se": 0.69
+   },
+   "langs": {
+    "yo": {
+     "score": 77.56,
+     "se": 1.49
+    },
+    "ig": {
+     "score": 79.26,
+     "se": 1.44
+    },
+    "ha": {
+     "score": 78.41,
+     "se": 1.58
+    },
+    "pcm": {
+     "score": 91.73,
+     "se": 1.76
+    },
+    "sw": {
+     "score": 81.71,
+     "se": 1.38
+    }
+   }
+  },
+  {
+   "name": "gpt-6.2-sol",
+   "label": "GPT-6.2 Sol",
+   "org": "OpenAI",
+   "slug": "openai/gpt-6.2-sol",
+   "rank": 1,
+   "overall": {
+    "score": 80.38,
+    "se": 0.7
+   },
+   "langs": {
+    "yo": {
+     "score": 75.54,
+     "se": 1.55
+    },
+    "ig": {
+     "score": 76.81,
+     "se": 1.51
+    },
+    "ha": {
+     "score": 77.62,
+     "se": 1.58
+    },
+    "pcm": {
+     "score": 90.34,
+     "se": 1.81
+    },
+    "sw": {
+     "score": 81.58,
+     "se": 1.35
+    }
+   }
+  },
+  {
+   "name": "claude-sonnet-5.5",
+   "label": "Claude Sonnet 5.5",
+   "org": "Anthropic",
+   "slug": "anthropic/claude-sonnet-5.5",
+   "rank": 1,
+   "overall": {
+    "score": 79.13,
+    "se": 0.73
+   },
+   "langs": {
+    "yo": {
+     "score": 76.24,
+     "se": 1.54
+    },
+    "ig": {
+     "score": 72.85,
+     "se": 1.59
+    },
+    "ha": {
+     "score": 77.58,
+     "se": 1.57
+    },
+    "pcm": {
+     "score": 87.88,
+     "se": 2.01
+    },
+    "sw": {
+     "score": 81.08,
+     "se": 1.43
+    }
+   }
+  },
+  {
+   "name": "kimi-k3.1-pro",
+   "label": "Kimi K3.1 Pro",
+   "org": "Moonshot AI",
+   "slug": "moonshotai/kimi-k3.1-pro",
+   "rank": 4,
+   "overall": {
+    "score": 72.69,
+    "se": 0.79
+   },
+   "langs": {
+    "yo": {
+     "score": 60.89,
+     "se": 1.88
+    },
+    "ig": {
+     "score": 64.03,
+     "se": 1.87
+    },
+    "ha": {
+     "score": 70.83,
+     "se": 1.77
+    },
+    "pcm": {
+     "score": 88.61,
+     "se": 1.87
+    },
+    "sw": {
+     "score": 79.09,
+     "se": 1.46
+    }
+   }
+  },
+  {
+   "name": "deepseek-v4-flash",
+   "label": "DeepSeek V4.1 Flash",
+   "org": "DeepSeek",
+   "slug": "deepseek/deepseek-v4.1-flash",
+   "rank": 4,
+   "overall": {
+    "score": 72.19,
+    "se": 0.83
+   },
+   "langs": {
+    "yo": {
+     "score": 62.46,
+     "se": 1.92
+    },
+    "ig": {
+     "score": 66.32,
+     "se": 1.88
+    },
+    "ha": {
+     "score": 67.93,
+     "se": 1.89
+    },
+    "pcm": {
+     "score": 86.31,
+     "se": 2.02
+    },
+    "sw": {
+     "score": 77.94,
+     "se": 1.58
+    }
+   }
+  },
+  {
+   "name": "claude-haiku-5.5",
+   "label": "Claude Haiku 5.5",
+   "org": "Anthropic",
+   "slug": "anthropic/claude-haiku-5.5",
+   "rank": 4,
+   "overall": {
+    "score": 69.91,
+    "se": 0.85
+   },
+   "langs": {
+    "yo": {
+     "score": 63.94,
+     "se": 1.9
+    },
+    "ig": {
+     "score": 56.75,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 67.56,
+     "se": 1.85
+    },
+    "pcm": {
+     "score": 84.03,
+     "se": 2.17
+    },
+    "sw": {
+     "score": 77.25,
+     "se": 1.64
+    }
+   }
+  },
+  {
+   "name": "deepseek-v4-pro",
+   "label": "DeepSeek V4 Pro",
+   "org": "DeepSeek",
+   "slug": "deepseek/deepseek-v4-pro",
+   "rank": 4,
+   "overall": {
+    "score": 69.53,
+    "se": 0.85
+   },
+   "langs": {
+    "yo": {
+     "score": 57.21,
+     "se": 1.95
+    },
+    "ig": {
+     "score": 62.5,
+     "se": 1.96
+    },
+    "ha": {
+     "score": 66.19,
+     "se": 1.91
+    },
+    "pcm": {
+     "score": 88.42,
+     "se": 1.99
+    },
+    "sw": {
+     "score": 73.34,
+     "se": 1.64
+    }
+   }
+  },
+  {
+   "name": "muse-glimmer-30b",
+   "label": "Muse Glimmer 30B",
+   "org": "Meta",
+   "slug": "meta/muse-glimmer-30b",
+   "rank": 5,
+   "overall": {
+    "score": 69.22,
+    "se": 0.83
+   },
+   "langs": {
+    "yo": {
+     "score": 54.56,
+     "se": 1.91
+    },
+    "ig": {
+     "score": 66.09,
+     "se": 1.87
+    },
+    "ha": {
+     "score": 65.25,
+     "se": 1.87
+    },
+    "pcm": {
+     "score": 86.13,
+     "se": 1.97
+    },
+    "sw": {
+     "score": 74.09,
+     "se": 1.63
+    }
+   }
+  },
+  {
+   "name": "glm-5.3",
+   "label": "GLM-5.3",
+   "org": "Z.ai",
+   "slug": "z-ai/glm-5.3",
+   "rank": 6,
+   "overall": {
+    "score": 68.68,
+    "se": 0.83
+   },
+   "langs": {
+    "yo": {
+     "score": 51.75,
+     "se": 1.94
+    },
+    "ig": {
+     "score": 65.21,
+     "se": 1.84
+    },
+    "ha": {
+     "score": 65.7,
+     "se": 1.82
+    },
+    "pcm": {
+     "score": 86.72,
+     "se": 2.06
+    },
+    "sw": {
+     "score": 74.01,
+     "se": 1.61
+    }
+   }
+  },
+  {
+   "name": "gemma-4-31b",
+   "label": "Gemma 4 31B",
+   "org": "Google",
+   "slug": "google/gemma-4-31b-it",
+   "rank": 6,
+   "overall": {
+    "score": 68.44,
+    "se": 0.82
+   },
+   "langs": {
+    "yo": {
+     "score": 55.45,
+     "se": 1.88
+    },
+    "ig": {
+     "score": 54.05,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 66.03,
+     "se": 1.89
+    },
+    "pcm": {
+     "score": 90.1,
+     "se": 1.86
+    },
+    "sw": {
+     "score": 76.58,
+     "se": 1.58
+    }
+   }
+  },
+  {
+   "name": "mistral-large-4",
+   "label": "Mistral Large 4",
+   "org": "Mistral AI",
+   "slug": "mistralai/mistral-large-4-0",
+   "rank": 11,
+   "overall": {
+    "score": 64.65,
+    "se": 0.88
+   },
+   "langs": {
+    "yo": {
+     "score": 48.5,
+     "se": 1.97
+    },
+    "ig": {
+     "score": 57.5,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 62.25,
+     "se": 1.95
+    },
+    "pcm": {
+     "score": 82.87,
+     "se": 2.2
+    },
+    "sw": {
+     "score": 72.11,
+     "se": 1.75
+    }
+   }
+  },
+  {
+   "name": "mimo-v2.6-pro",
+   "label": "MiMo V2.6 Pro",
+   "org": "Xiaomi",
+   "slug": "xiaomi/mimo-v2.6-pro",
+   "rank": 12,
+   "overall": {
+    "score": 60.04,
+    "se": 0.88
+   },
+   "langs": {
+    "yo": {
+     "score": 43.92,
+     "se": 2.0
+    },
+    "ig": {
+     "score": 45.79,
+     "se": 2.01
+    },
+    "ha": {
+     "score": 57.05,
+     "se": 1.96
+    },
+    "pcm": {
+     "score": 79.44,
+     "se": 2.1
+    },
+    "sw": {
+     "score": 73.98,
+     "se": 1.7
+    }
+   }
+  },
+  {
+   "name": "qwen4-35b-a3b",
+   "label": "Qwen4 35B A3B",
+   "org": "Alibaba",
+   "slug": "qwen/qwen4-35b-a3b",
+   "rank": 12,
+   "overall": {
+    "score": 58.62,
+    "se": 0.87
+   },
+   "langs": {
+    "yo": {
+     "score": 44.23,
+     "se": 2.03
+    },
+    "ig": {
+     "score": 51.56,
+     "se": 1.96
+    },
+    "ha": {
+     "score": 51.5,
+     "se": 1.94
+    },
+    "pcm": {
+     "score": 82.69,
+     "se": 1.99
+    },
+    "sw": {
+     "score": 63.13,
+     "se": 1.78
+    }
+   }
+  },
+  {
+   "name": "command-a-plus",
+   "label": "Command A+",
+   "org": "Cohere",
+   "slug": "cohere/command-a-plus",
+   "rank": 14,
+   "overall": {
+    "score": 40.47,
+    "se": 0.91
+   },
+   "langs": {
+    "yo": {
+     "score": 35.16,
+     "se": 2.02
+    },
+    "ig": {
+     "score": 31.5,
+     "se": 1.95
+    },
+    "ha": {
+     "score": 25.15,
+     "se": 2.06
+    },
+    "pcm": {
+     "score": 52.16,
+     "se": 2.27
+    },
+    "sw": {
+     "score": 58.37,
+     "se": 1.85
+    }
+   }
+  }
+ ]
+}

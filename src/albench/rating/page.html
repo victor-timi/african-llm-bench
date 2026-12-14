@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="pageTitle"></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="logo" viewBox="600 150 5600 6170" aria-hidden="true"><path d="M3468 199l70 212L861 2242l-180-153L3460 188z"/><path d="M793 2011l-114 77 4319 3631 146-50z"/><path d="M4651 5427L3001 501l462-315 1822 5441-282 95z"/><path d="M6162 2597l-171 144L3301 930l75-225 2794 1880z"/><path d="M3490 780l-114-77-1777 5355 100 118z"/><path d="M1742 5629l3967-3354 464 312-4383 3705-192-228z"/></svg>
+    <div><p class="brand-name" data-t="brand"></p><p class="eyebrow" data-t="brandTag"></p></div>
+  </div>
+  <div class="progress">
+    <p class="mono" id="count"></p>
+    <div class="track" role="progressbar" aria-labelledby="count"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="actions">
+    <span class="badge saved" id="saved"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span data-t="saved"></span></span>
+    <label class="sr-only" for="lang" data-t="language"></label>
+    <span class="select"><select id="lang"></select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span>
+    <button class="btn primary" id="export" type="button" data-t="exportScores"></button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <p class="eyebrow" data-t="questions"></p>
+    <ol id="rail"></ol>
+  </aside>
+  <main>
+    <section class="question card" id="question">
+      <div class="meta"><span class="eyebrow" id="qnum"></span><span class="badge lang" id="qlang"></span></div>
+      <h1 id="qtext"></h1>
+    </section>
+    <div id="answers" class="answers"></div>
+  </main>
+</div>
+
+<nav class="nav">
+  <button class="btn ghost" id="prev" type="button" data-t="previous"></button>
+  <p class="hint" data-t="keyHint"></p>
+  <div class="nav-right">
+    <button class="btn ghost" id="next-open" type="button" data-t="nextOpen"></button>
+    <button class="btn secondary" id="next" type="button" data-t="next"></button>
+  </div>
+</nav>
+
+<template id="answer-tpl">
+  <article class="answer card">
+    <header class="answer-head">
+      <span class="tile mono"></span>
+      <h2></h2>
+      <span class="badge status"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span></span></span>
+    </header>
+    <div class="answer-text" tabindex="0"></div>
+    <div class="criteria"></div>
+    <label class="note"><span></span><textarea rows="2"></textarea></label>
+  </article>
+</template>
+
+<dialog id="welcome" class="dialog">
+  <button class="close" type="button" data-close data-t-aria="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <svg class="art" viewBox="0 0 480 120" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--ember)"/><stop offset="1" stop-color="var(--amber)"/></linearGradient></defs>
+    <path d="M10 92 C 90 92, 110 40, 190 40 S 290 88, 360 60 S 450 24, 470 30" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+    <g fill="var(--spark)"><circle cx="60" cy="90" r="5"/><circle cx="190" cy="40" r="7"/><circle cx="330" cy="70" r="5"/><circle cx="470" cy="30" r="8"/></g>
+    <g class="bubbles"><rect x="120" y="58" width="60" height="22" rx="11"/><rect x="250" y="20" width="76" height="22" rx="11"/><rect x="390" y="56" width="52" height="22" rx="11"/></g>
+  </svg>
+  <p class="eyebrow" data-t="welcomeEyebrow"></p>
+  <h2 data-t="welcomeTitle"></h2>
+  <p class="muted" data-t="welcomeBody"></p>
+  <ol class="steps"><li data-t="welcomeStep1"></li><li data-t="welcomeStep2"></li><li data-t="welcomeStep3"></li></ol>
+  <label class="field"><span data-t="raterLabel"></span><input id="rater" type="text" autocomplete="off"></label>
+  <p class="field-error" id="rater-error" aria-live="polite"></p>
+  <button class="btn primary wide" id="start" type="button" data-t="start"></button>
+</dialog>
+
+<dialog id="done" class="dialog">
+  <button class="close" type="button" data-close data-t-aria="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="icon-tile ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></div>
+  <p class="eyebrow" data-t="doneEyebrow"></p>
+  <h2 id="done-title"></h2>
+  <p class="muted" data-t="doneBody"></p>
+  <div class="row"><button class="btn ghost" type="button" data-close data-t="keepReviewing"></button><button class="btn primary" id="done-export" type="button" data-t="exportScores"></button></div>
+</dialog>
+
+<dialog id="storage" class="dialog">
+  <button class="close" type="button" data-close data-t-aria="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="icon-tile warn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4.5v4.5M8 11.5v.01"/><circle cx="8" cy="8" r="6.5"/></svg></div>
+  <p class="eyebrow" data-t="errorStorageEyebrow"></p>
+  <h2 data-t="errorStorageTitle"></h2>
+  <p class="muted" data-t="errorStorageBody"></p>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const DATA = /*RATING_DATA*/null;
+const T = /*STRINGS*/null;
+/*SCRIPT*/
+</script>
+</body>
+</html>

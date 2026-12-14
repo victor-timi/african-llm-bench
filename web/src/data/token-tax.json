@@ -1,0 +1,1575 @@
+{
+  "languages": [
+    {
+      "code": "yo",
+      "name": "Yorùbá"
+    },
+    {
+      "code": "ig",
+      "name": "Igbo"
+    },
+    {
+      "code": "ha",
+      "name": "Hausa"
+    },
+    {
+      "code": "sw",
+      "name": "Kiswahili"
+    }
+  ],
+  "baseline": "en",
+  "date": "2026-12-14",
+  "example": {
+    "en": "As the inter-district buses are often full, it is advisable to purchase a ticket a few days in advance.",
+    "yo": "Gẹ́gẹ́ bí àwọn ọkọ̀ akérò làti ẹkùn kan sí òmíràn se ma ń kún lọ́pọ́ ìgbà, ó dárá láti ra tíkẹ̀ẹ̀tì ní ọjọ́ díẹ̀ sílẹ̀.",
+    "ig": "Dị ka ụmụ bọọsụ njikọ-mpaghara na-ejukarị eju, ọ bụ ezi ndụmọdụ ịzụta otu tiketi ụbọchị ole na ole n'ọdịnihu.",
+    "ha": "Motocin bus masu zirga-zirga tsakanin unguwanni kan kasance a cike, shawara ita ce ka sayi tikiti tun kafin kwana biyu.",
+    "sw": "Kwa kuwa mara nyingi mabasi yanayounganisha wilaya huwa yamejaa, inashauriwa kununua tikiti siku kadhaa mapema."
+  },
+  "models": [
+    {
+      "model": "claude-haiku-5.5",
+      "label": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "open_weights": false,
+      "status": "pending",
+      "method": "api",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "open_weights": false,
+      "status": "pending",
+      "method": "api",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "command-a-plus",
+      "label": "Command A+",
+      "org": "Cohere",
+      "open_weights": false,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.09,
+          "ratio": 1.0,
+          "usd_per_1k": 0.007826,
+          "tokens_per_word": 1.189,
+          "chars_per_token": 5.048,
+          "words_in_window": 107635,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 67.27,
+          "ratio": 2.579,
+          "usd_per_1k": 0.020181,
+          "tokens_per_word": 2.687,
+          "chars_per_token": 1.842,
+          "words_in_window": 47636,
+          "lone_marks": 0.0777
+        },
+        "ig": {
+          "tokens_per_sentence": 64.32,
+          "ratio": 2.466,
+          "usd_per_1k": 0.019296,
+          "tokens_per_word": 2.553,
+          "chars_per_token": 2.107,
+          "words_in_window": 50129,
+          "lone_marks": 0.0023
+        },
+        "ha": {
+          "tokens_per_sentence": 48.67,
+          "ratio": 1.866,
+          "usd_per_1k": 0.014601,
+          "tokens_per_word": 1.948,
+          "chars_per_token": 2.852,
+          "words_in_window": 65696,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 48.73,
+          "ratio": 1.868,
+          "usd_per_1k": 0.014619,
+          "tokens_per_word": 2.302,
+          "chars_per_token": 2.812,
+          "words_in_window": 55594,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 22,
+        "yo": 74,
+        "ig": 62,
+        "ha": 40,
+        "sw": 39
+      }
+    },
+    {
+      "model": "daisyrose-27b",
+      "label": "DaisyRose 27B",
+      "org": "RadixArk",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.27,
+          "ratio": 1.0,
+          "usd_per_1k": 0.004091,
+          "tokens_per_word": 1.243,
+          "chars_per_token": 4.827,
+          "words_in_window": 102939,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 69.89,
+          "ratio": 2.562,
+          "usd_per_1k": 0.010483,
+          "tokens_per_word": 2.792,
+          "chars_per_token": 1.773,
+          "words_in_window": 45850,
+          "lone_marks": 0.0592
+        },
+        "ig": {
+          "tokens_per_sentence": 65.81,
+          "ratio": 2.413,
+          "usd_per_1k": 0.009871,
+          "tokens_per_word": 2.612,
+          "chars_per_token": 2.059,
+          "words_in_window": 48998,
+          "lone_marks": 0.0002
+        },
+        "ha": {
+          "tokens_per_sentence": 51.38,
+          "ratio": 1.884,
+          "usd_per_1k": 0.007706,
+          "tokens_per_word": 2.057,
+          "chars_per_token": 2.702,
+          "words_in_window": 62237,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 49.66,
+          "ratio": 1.821,
+          "usd_per_1k": 0.007449,
+          "tokens_per_word": 2.346,
+          "chars_per_token": 2.759,
+          "words_in_window": 54553,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 75,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "org": "DeepSeek",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.84,
+          "ratio": 1.0,
+          "usd_per_1k": 0.001342,
+          "tokens_per_word": 1.223,
+          "chars_per_token": 4.907,
+          "words_in_window": 104627,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 75.0,
+          "ratio": 2.795,
+          "usd_per_1k": 0.00375,
+          "tokens_per_word": 2.996,
+          "chars_per_token": 1.652,
+          "words_in_window": 42726,
+          "lone_marks": 0.0749
+        },
+        "ig": {
+          "tokens_per_sentence": 66.73,
+          "ratio": 2.487,
+          "usd_per_1k": 0.003337,
+          "tokens_per_word": 2.649,
+          "chars_per_token": 2.03,
+          "words_in_window": 48315,
+          "lone_marks": 0.0022
+        },
+        "ha": {
+          "tokens_per_sentence": 52.07,
+          "ratio": 1.94,
+          "usd_per_1k": 0.002603,
+          "tokens_per_word": 2.084,
+          "chars_per_token": 2.665,
+          "words_in_window": 61406,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.12,
+          "ratio": 1.942,
+          "usd_per_1k": 0.002606,
+          "tokens_per_word": 2.463,
+          "chars_per_token": 2.629,
+          "words_in_window": 51978,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 84,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "org": "DeepSeek",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.84,
+          "ratio": 1.0,
+          "usd_per_1k": 0.023883,
+          "tokens_per_word": 1.223,
+          "chars_per_token": 4.907,
+          "words_in_window": 104627,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 75.0,
+          "ratio": 2.795,
+          "usd_per_1k": 0.06675,
+          "tokens_per_word": 2.996,
+          "chars_per_token": 1.652,
+          "words_in_window": 42726,
+          "lone_marks": 0.0749
+        },
+        "ig": {
+          "tokens_per_sentence": 66.73,
+          "ratio": 2.487,
+          "usd_per_1k": 0.059394,
+          "tokens_per_word": 2.649,
+          "chars_per_token": 2.03,
+          "words_in_window": 48315,
+          "lone_marks": 0.0022
+        },
+        "ha": {
+          "tokens_per_sentence": 52.07,
+          "ratio": 1.94,
+          "usd_per_1k": 0.046342,
+          "tokens_per_word": 2.084,
+          "chars_per_token": 2.665,
+          "words_in_window": 61406,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.12,
+          "ratio": 1.942,
+          "usd_per_1k": 0.046387,
+          "tokens_per_word": 2.463,
+          "chars_per_token": 2.629,
+          "words_in_window": 51978,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 84,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "deepseek-v4.1-flash-1214",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "org": "DeepSeek",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.84,
+          "ratio": 1.0,
+          "usd_per_1k": 0.004025,
+          "tokens_per_word": 1.223,
+          "chars_per_token": 4.907,
+          "words_in_window": 104627,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 75.0,
+          "ratio": 2.795,
+          "usd_per_1k": 0.01125,
+          "tokens_per_word": 2.996,
+          "chars_per_token": 1.652,
+          "words_in_window": 42726,
+          "lone_marks": 0.0749
+        },
+        "ig": {
+          "tokens_per_sentence": 66.73,
+          "ratio": 2.487,
+          "usd_per_1k": 0.01001,
+          "tokens_per_word": 2.649,
+          "chars_per_token": 2.03,
+          "words_in_window": 48315,
+          "lone_marks": 0.0022
+        },
+        "ha": {
+          "tokens_per_sentence": 52.07,
+          "ratio": 1.94,
+          "usd_per_1k": 0.00781,
+          "tokens_per_word": 2.084,
+          "chars_per_token": 2.665,
+          "words_in_window": 61406,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.12,
+          "ratio": 1.942,
+          "usd_per_1k": 0.007818,
+          "tokens_per_word": 2.463,
+          "chars_per_token": 2.629,
+          "words_in_window": 51978,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 84,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "ergo-1.0",
+      "label": "Amazon Ergo",
+      "org": "Amazon",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.93,
+          "ratio": 1.0,
+          "usd_per_1k": 0.026935,
+          "tokens_per_word": 1.228,
+          "chars_per_token": 4.888,
+          "words_in_window": 104239,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 61.82,
+          "ratio": 2.295,
+          "usd_per_1k": 0.06182,
+          "tokens_per_word": 2.469,
+          "chars_per_token": 2.005,
+          "words_in_window": 51835,
+          "lone_marks": 0.078
+        },
+        "ig": {
+          "tokens_per_sentence": 55.67,
+          "ratio": 2.067,
+          "usd_per_1k": 0.05567,
+          "tokens_per_word": 2.21,
+          "chars_per_token": 2.434,
+          "words_in_window": 57918,
+          "lone_marks": 0.0026
+        },
+        "ha": {
+          "tokens_per_sentence": 45.21,
+          "ratio": 1.678,
+          "usd_per_1k": 0.04521,
+          "tokens_per_word": 1.81,
+          "chars_per_token": 3.07,
+          "words_in_window": 70724,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 42.91,
+          "ratio": 1.593,
+          "usd_per_1k": 0.042905,
+          "tokens_per_word": 2.027,
+          "chars_per_token": 3.193,
+          "words_in_window": 63142,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 67,
+        "ig": 53,
+        "ha": 40,
+        "sw": 34
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "org": "Google",
+      "open_weights": false,
+      "status": "pending",
+      "method": "api",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "gemma-4-31b",
+      "label": "Gemma 4 31B",
+      "org": "Google",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.95,
+          "ratio": 1.0,
+          "usd_per_1k": 0.00539,
+          "tokens_per_word": 1.229,
+          "chars_per_token": 4.886,
+          "words_in_window": 104181,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 63.74,
+          "ratio": 2.365,
+          "usd_per_1k": 0.012748,
+          "tokens_per_word": 2.546,
+          "chars_per_token": 1.944,
+          "words_in_window": 50274,
+          "lone_marks": 0.0605
+        },
+        "ig": {
+          "tokens_per_sentence": 59.76,
+          "ratio": 2.217,
+          "usd_per_1k": 0.011951,
+          "tokens_per_word": 2.372,
+          "chars_per_token": 2.268,
+          "words_in_window": 53958,
+          "lone_marks": 0.0024
+        },
+        "ha": {
+          "tokens_per_sentence": 46.55,
+          "ratio": 1.727,
+          "usd_per_1k": 0.009309,
+          "tokens_per_word": 1.863,
+          "chars_per_token": 2.982,
+          "words_in_window": 68695,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 44.16,
+          "ratio": 1.639,
+          "usd_per_1k": 0.008832,
+          "tokens_per_word": 2.086,
+          "chars_per_token": 3.103,
+          "words_in_window": 61347,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 67,
+        "ig": 60,
+        "ha": 39,
+        "sw": 33
+      }
+    },
+    {
+      "model": "gemma-4-e4b",
+      "label": "Gemma 4 E4B",
+      "org": "Google",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.95,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.229,
+          "chars_per_token": 4.886,
+          "words_in_window": 104181,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 63.74,
+          "ratio": 2.365,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.546,
+          "chars_per_token": 1.944,
+          "words_in_window": 50274,
+          "lone_marks": 0.0605
+        },
+        "ig": {
+          "tokens_per_sentence": 59.76,
+          "ratio": 2.217,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.372,
+          "chars_per_token": 2.268,
+          "words_in_window": 53958,
+          "lone_marks": 0.0024
+        },
+        "ha": {
+          "tokens_per_sentence": 46.55,
+          "ratio": 1.727,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.863,
+          "chars_per_token": 2.982,
+          "words_in_window": 68695,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 44.16,
+          "ratio": 1.639,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.086,
+          "chars_per_token": 3.103,
+          "words_in_window": 61347,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 67,
+        "ig": 60,
+        "ha": 39,
+        "sw": 33
+      }
+    },
+    {
+      "model": "glm-5.3",
+      "label": "GLM-5.3",
+      "org": "Z.ai",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.97,
+          "ratio": 1.0,
+          "usd_per_1k": 0.00188,
+          "tokens_per_word": 1.23,
+          "chars_per_token": 4.882,
+          "words_in_window": 104103,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.48,
+          "ratio": 2.688,
+          "usd_per_1k": 0.005052,
+          "tokens_per_word": 2.895,
+          "chars_per_token": 1.71,
+          "words_in_window": 44208,
+          "lone_marks": 0.0775
+        },
+        "ig": {
+          "tokens_per_sentence": 66.78,
+          "ratio": 2.476,
+          "usd_per_1k": 0.004655,
+          "tokens_per_word": 2.651,
+          "chars_per_token": 2.029,
+          "words_in_window": 48282,
+          "lone_marks": 0.0022
+        },
+        "ha": {
+          "tokens_per_sentence": 52.36,
+          "ratio": 1.941,
+          "usd_per_1k": 0.003649,
+          "tokens_per_word": 2.096,
+          "chars_per_token": 2.651,
+          "words_in_window": 61066,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.02,
+          "ratio": 1.929,
+          "usd_per_1k": 0.003625,
+          "tokens_per_word": 2.458,
+          "chars_per_token": 2.634,
+          "words_in_window": 52083,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 77,
+        "ig": 64,
+        "ha": 46,
+        "sw": 45
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "org": "OpenAI",
+      "open_weights": false,
+      "status": "pending",
+      "method": "api",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "hy4-flash",
+      "label": "Hy4 Flash",
+      "org": "Tencent",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.16,
+          "ratio": 1.0,
+          "usd_per_1k": 0.001901,
+          "tokens_per_word": 1.238,
+          "chars_per_token": 4.848,
+          "words_in_window": 103375,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 70.58,
+          "ratio": 2.599,
+          "usd_per_1k": 0.004941,
+          "tokens_per_word": 2.819,
+          "chars_per_token": 1.756,
+          "words_in_window": 45398,
+          "lone_marks": 0.0796
+        },
+        "ig": {
+          "tokens_per_sentence": 68.45,
+          "ratio": 2.52,
+          "usd_per_1k": 0.004792,
+          "tokens_per_word": 2.718,
+          "chars_per_token": 1.979,
+          "words_in_window": 47101,
+          "lone_marks": 0.0021
+        },
+        "ha": {
+          "tokens_per_sentence": 53.03,
+          "ratio": 1.953,
+          "usd_per_1k": 0.003712,
+          "tokens_per_word": 2.123,
+          "chars_per_token": 2.617,
+          "words_in_window": 60289,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 53.03,
+          "ratio": 1.953,
+          "usd_per_1k": 0.003712,
+          "tokens_per_word": 2.506,
+          "chars_per_token": 2.584,
+          "words_in_window": 51086,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 76,
+        "ig": 65,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "inkling-2-mini",
+      "label": "Inkling 2 Mini",
+      "org": "Thinking Machines",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 29.06,
+          "ratio": 1.0,
+          "usd_per_1k": 0.002034,
+          "tokens_per_word": 1.325,
+          "chars_per_token": 4.531,
+          "words_in_window": 96616,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 66.34,
+          "ratio": 2.283,
+          "usd_per_1k": 0.004644,
+          "tokens_per_word": 2.65,
+          "chars_per_token": 1.868,
+          "words_in_window": 48303,
+          "lone_marks": 0.0748
+        },
+        "ig": {
+          "tokens_per_sentence": 65.56,
+          "ratio": 2.256,
+          "usd_per_1k": 0.004589,
+          "tokens_per_word": 2.602,
+          "chars_per_token": 2.067,
+          "words_in_window": 49184,
+          "lone_marks": 0.0022
+        },
+        "ha": {
+          "tokens_per_sentence": 51.44,
+          "ratio": 1.77,
+          "usd_per_1k": 0.0036,
+          "tokens_per_word": 2.059,
+          "chars_per_token": 2.698,
+          "words_in_window": 62164,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 49.7,
+          "ratio": 1.71,
+          "usd_per_1k": 0.003479,
+          "tokens_per_word": 2.348,
+          "chars_per_token": 2.757,
+          "words_in_window": 54514,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 25,
+        "yo": 75,
+        "ig": 63,
+        "ha": 43,
+        "sw": 40
+      }
+    },
+    {
+      "model": "kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "org": "Moonshot AI",
+      "open_weights": true,
+      "status": "pending",
+      "method": "api",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "ling-3.2-air",
+      "label": "Ling 3.2 Air",
+      "org": "inclusionAI",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.2,
+          "ratio": 1.0,
+          "usd_per_1k": 0.013603,
+          "tokens_per_word": 1.24,
+          "chars_per_token": 4.84,
+          "words_in_window": 103204,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 73.7,
+          "ratio": 2.709,
+          "usd_per_1k": 0.036853,
+          "tokens_per_word": 2.944,
+          "chars_per_token": 1.681,
+          "words_in_window": 43477,
+          "lone_marks": 0.0852
+        },
+        "ig": {
+          "tokens_per_sentence": 67.56,
+          "ratio": 2.483,
+          "usd_per_1k": 0.03378,
+          "tokens_per_word": 2.682,
+          "chars_per_token": 2.006,
+          "words_in_window": 47725,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.58,
+          "ratio": 1.969,
+          "usd_per_1k": 0.02679,
+          "tokens_per_word": 2.145,
+          "chars_per_token": 2.59,
+          "words_in_window": 59675,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.43,
+          "ratio": 1.927,
+          "usd_per_1k": 0.026215,
+          "tokens_per_word": 2.477,
+          "chars_per_token": 2.613,
+          "words_in_window": 51671,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 84,
+        "ig": 65,
+        "ha": 44,
+        "sw": 43
+      }
+    },
+    {
+      "model": "lingsante-3.1-air-vl",
+      "label": "LingSante 3.1 Air VL",
+      "org": "inclusionAI",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.2,
+          "ratio": 1.0,
+          "usd_per_1k": 0.003265,
+          "tokens_per_word": 1.24,
+          "chars_per_token": 4.84,
+          "words_in_window": 103204,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 73.7,
+          "ratio": 2.709,
+          "usd_per_1k": 0.008845,
+          "tokens_per_word": 2.944,
+          "chars_per_token": 1.681,
+          "words_in_window": 43477,
+          "lone_marks": 0.0852
+        },
+        "ig": {
+          "tokens_per_sentence": 67.56,
+          "ratio": 2.483,
+          "usd_per_1k": 0.008107,
+          "tokens_per_word": 2.682,
+          "chars_per_token": 2.006,
+          "words_in_window": 47725,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.58,
+          "ratio": 1.969,
+          "usd_per_1k": 0.00643,
+          "tokens_per_word": 2.145,
+          "chars_per_token": 2.59,
+          "words_in_window": 59675,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.43,
+          "ratio": 1.927,
+          "usd_per_1k": 0.006292,
+          "tokens_per_word": 2.477,
+          "chars_per_token": 2.613,
+          "words_in_window": 51671,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 84,
+        "ig": 65,
+        "ha": 44,
+        "sw": 43
+      }
+    },
+    {
+      "model": "mimo-v2.6-flash-mopd",
+      "label": "MiMo V2.6 Flash MOPD",
+      "org": "Xiaomi",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.35,
+          "ratio": 1.0,
+          "usd_per_1k": 0.013675,
+          "tokens_per_word": 1.247,
+          "chars_per_token": 4.814,
+          "words_in_window": 102657,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.57,
+          "ratio": 2.653,
+          "usd_per_1k": 0.036285,
+          "tokens_per_word": 2.899,
+          "chars_per_token": 1.708,
+          "words_in_window": 44157,
+          "lone_marks": 0.057
+        },
+        "ig": {
+          "tokens_per_sentence": 67.08,
+          "ratio": 2.452,
+          "usd_per_1k": 0.033537,
+          "tokens_per_word": 2.663,
+          "chars_per_token": 2.02,
+          "words_in_window": 48070,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.24,
+          "ratio": 1.947,
+          "usd_per_1k": 0.026623,
+          "tokens_per_word": 2.132,
+          "chars_per_token": 2.607,
+          "words_in_window": 60051,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.9,
+          "ratio": 1.934,
+          "usd_per_1k": 0.026447,
+          "tokens_per_word": 2.499,
+          "chars_per_token": 2.59,
+          "words_in_window": 51216,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 80,
+        "ig": 65,
+        "ha": 46,
+        "sw": 45
+      }
+    },
+    {
+      "model": "mimo-v2.6-pro",
+      "label": "MiMo V2.6 Pro",
+      "org": "Xiaomi",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.35,
+          "ratio": 1.0,
+          "usd_per_1k": 0.011897,
+          "tokens_per_word": 1.247,
+          "chars_per_token": 4.814,
+          "words_in_window": 102657,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.57,
+          "ratio": 2.653,
+          "usd_per_1k": 0.031568,
+          "tokens_per_word": 2.899,
+          "chars_per_token": 1.708,
+          "words_in_window": 44157,
+          "lone_marks": 0.057
+        },
+        "ig": {
+          "tokens_per_sentence": 67.08,
+          "ratio": 2.452,
+          "usd_per_1k": 0.029178,
+          "tokens_per_word": 2.663,
+          "chars_per_token": 2.02,
+          "words_in_window": 48070,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.24,
+          "ratio": 1.947,
+          "usd_per_1k": 0.023162,
+          "tokens_per_word": 2.132,
+          "chars_per_token": 2.607,
+          "words_in_window": 60051,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.9,
+          "ratio": 1.934,
+          "usd_per_1k": 0.023009,
+          "tokens_per_word": 2.499,
+          "chars_per_token": 2.59,
+          "words_in_window": 51216,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 80,
+        "ig": 65,
+        "ha": 46,
+        "sw": 45
+      }
+    },
+    {
+      "model": "mistral-large-4",
+      "label": "Mistral Large 4",
+      "org": "Mistral AI",
+      "open_weights": false,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.64,
+          "ratio": 1.0,
+          "usd_per_1k": 0.019352,
+          "tokens_per_word": 1.26,
+          "chars_per_token": 4.763,
+          "words_in_window": 101561,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 66.53,
+          "ratio": 2.407,
+          "usd_per_1k": 0.046574,
+          "tokens_per_word": 2.658,
+          "chars_per_token": 1.862,
+          "words_in_window": 48162,
+          "lone_marks": 0.0779
+        },
+        "ig": {
+          "tokens_per_sentence": 61.84,
+          "ratio": 2.237,
+          "usd_per_1k": 0.043284,
+          "tokens_per_word": 2.455,
+          "chars_per_token": 2.191,
+          "words_in_window": 52143,
+          "lone_marks": 0.0024
+        },
+        "ha": {
+          "tokens_per_sentence": 48.59,
+          "ratio": 1.757,
+          "usd_per_1k": 0.034009,
+          "tokens_per_word": 1.945,
+          "chars_per_token": 2.857,
+          "words_in_window": 65811,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 44.65,
+          "ratio": 1.615,
+          "usd_per_1k": 0.031251,
+          "tokens_per_word": 2.109,
+          "chars_per_token": 3.069,
+          "words_in_window": 60681,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 72,
+        "ig": 60,
+        "ha": 42,
+        "sw": 34
+      }
+    },
+    {
+      "model": "muse-glimmer-30b",
+      "label": "Muse Glimmer 30B",
+      "org": "Meta",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.86,
+          "ratio": 1.0,
+          "usd_per_1k": 0.00806,
+          "tokens_per_word": 1.225,
+          "chars_per_token": 4.901,
+          "words_in_window": 104510,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 66.06,
+          "ratio": 2.459,
+          "usd_per_1k": 0.01982,
+          "tokens_per_word": 2.639,
+          "chars_per_token": 1.876,
+          "words_in_window": 48504,
+          "lone_marks": 0.0746
+        },
+        "ig": {
+          "tokens_per_sentence": 56.41,
+          "ratio": 2.1,
+          "usd_per_1k": 0.016921,
+          "tokens_per_word": 2.239,
+          "chars_per_token": 2.402,
+          "words_in_window": 57163,
+          "lone_marks": 0.0026
+        },
+        "ha": {
+          "tokens_per_sentence": 46.29,
+          "ratio": 1.723,
+          "usd_per_1k": 0.013887,
+          "tokens_per_word": 1.853,
+          "chars_per_token": 2.998,
+          "words_in_window": 69074,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 45.06,
+          "ratio": 1.677,
+          "usd_per_1k": 0.013518,
+          "tokens_per_word": 2.129,
+          "chars_per_token": 3.041,
+          "words_in_window": 60122,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 72,
+        "ig": 57,
+        "ha": 42,
+        "sw": 35
+      }
+    },
+    {
+      "model": "n-atlas",
+      "label": "N-ATLaS",
+      "org": "Awarri",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.96,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.229,
+          "chars_per_token": 4.883,
+          "words_in_window": 104123,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.5,
+          "ratio": 2.689,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.896,
+          "chars_per_token": 1.709,
+          "words_in_window": 44196,
+          "lone_marks": 0.0771
+        },
+        "ig": {
+          "tokens_per_sentence": 66.52,
+          "ratio": 2.467,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.641,
+          "chars_per_token": 2.037,
+          "words_in_window": 48475,
+          "lone_marks": 0.0023
+        },
+        "ha": {
+          "tokens_per_sentence": 53.06,
+          "ratio": 1.968,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.124,
+          "chars_per_token": 2.616,
+          "words_in_window": 60260,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 51.94,
+          "ratio": 1.926,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.454,
+          "chars_per_token": 2.638,
+          "words_in_window": 52163,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 77,
+        "ig": 65,
+        "ha": 45,
+        "sw": 45
+      }
+    },
+    {
+      "model": "nllb-200-3.3b",
+      "label": "NLLB-200 3.3B",
+      "org": "Meta",
+      "open_weights": true,
+      "status": "pending",
+      "method": "local",
+      "sentences": 200,
+      "window": null,
+      "languages": null,
+      "example_tokens": null
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "label": "Qwen4 35B A3B",
+      "org": "Alibaba",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.27,
+          "ratio": 1.0,
+          "usd_per_1k": 0.000655,
+          "tokens_per_word": 1.243,
+          "chars_per_token": 4.827,
+          "words_in_window": 102939,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 70.89,
+          "ratio": 2.599,
+          "usd_per_1k": 0.001701,
+          "tokens_per_word": 2.832,
+          "chars_per_token": 1.748,
+          "words_in_window": 45200,
+          "lone_marks": 0.0827
+        },
+        "ig": {
+          "tokens_per_sentence": 65.82,
+          "ratio": 2.413,
+          "usd_per_1k": 0.00158,
+          "tokens_per_word": 2.613,
+          "chars_per_token": 2.059,
+          "words_in_window": 48986,
+          "lone_marks": 0.0023
+        },
+        "ha": {
+          "tokens_per_sentence": 51.38,
+          "ratio": 1.884,
+          "usd_per_1k": 0.001233,
+          "tokens_per_word": 2.057,
+          "chars_per_token": 2.702,
+          "words_in_window": 62237,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 49.66,
+          "ratio": 1.821,
+          "usd_per_1k": 0.001192,
+          "tokens_per_word": 2.346,
+          "chars_per_token": 2.759,
+          "words_in_window": 54553,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 75,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "sunflower-14b",
+      "label": "Sunflower 14B",
+      "org": "Sunbird",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.35,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.247,
+          "chars_per_token": 4.814,
+          "words_in_window": 102657,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.57,
+          "ratio": 2.653,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.899,
+          "chars_per_token": 1.708,
+          "words_in_window": 44157,
+          "lone_marks": 0.057
+        },
+        "ig": {
+          "tokens_per_sentence": 67.08,
+          "ratio": 2.452,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.663,
+          "chars_per_token": 2.02,
+          "words_in_window": 48070,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.24,
+          "ratio": 1.947,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.132,
+          "chars_per_token": 2.607,
+          "words_in_window": 60051,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.9,
+          "ratio": 1.934,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.499,
+          "chars_per_token": 2.59,
+          "words_in_window": 51216,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 80,
+        "ig": 65,
+        "ha": 46,
+        "sw": 45
+      }
+    },
+    {
+      "model": "sunflower-32b",
+      "label": "Sunflower 32B",
+      "org": "Sunbird",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.35,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.247,
+          "chars_per_token": 4.814,
+          "words_in_window": 102657,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 72.57,
+          "ratio": 2.653,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.899,
+          "chars_per_token": 1.708,
+          "words_in_window": 44157,
+          "lone_marks": 0.057
+        },
+        "ig": {
+          "tokens_per_sentence": 67.08,
+          "ratio": 2.452,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.663,
+          "chars_per_token": 2.02,
+          "words_in_window": 48070,
+          "lone_marks": 0.0001
+        },
+        "ha": {
+          "tokens_per_sentence": 53.24,
+          "ratio": 1.947,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.132,
+          "chars_per_token": 2.607,
+          "words_in_window": 60051,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 52.9,
+          "ratio": 1.934,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.499,
+          "chars_per_token": 2.59,
+          "words_in_window": 51216,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 80,
+        "ig": 65,
+        "ha": 46,
+        "sw": 45
+      }
+    },
+    {
+      "model": "swahiliqwen3.5-9b",
+      "label": "SwahiliQwen3.5 9B",
+      "org": "SwahiliBench",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 27.27,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.243,
+          "chars_per_token": 4.827,
+          "words_in_window": 102939,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 69.89,
+          "ratio": 2.563,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.792,
+          "chars_per_token": 1.773,
+          "words_in_window": 45847,
+          "lone_marks": 0.0592
+        },
+        "ig": {
+          "tokens_per_sentence": 65.81,
+          "ratio": 2.413,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.612,
+          "chars_per_token": 2.059,
+          "words_in_window": 48998,
+          "lone_marks": 0.0002
+        },
+        "ha": {
+          "tokens_per_sentence": 51.38,
+          "ratio": 1.884,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.057,
+          "chars_per_token": 2.702,
+          "words_in_window": 62237,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 49.66,
+          "ratio": 1.821,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.346,
+          "chars_per_token": 2.759,
+          "words_in_window": 54553,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 75,
+        "ig": 64,
+        "ha": 44,
+        "sw": 44
+      }
+    },
+    {
+      "model": "tiny-aya-earth",
+      "label": "Tiny Aya Earth",
+      "org": "Cohere",
+      "open_weights": true,
+      "status": "measured",
+      "method": "tokenizer",
+      "sentences": 200,
+      "window": 128000,
+      "languages": {
+        "en": {
+          "tokens_per_sentence": 26.93,
+          "ratio": 1.0,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.227,
+          "chars_per_token": 4.89,
+          "words_in_window": 104277,
+          "lone_marks": 0.0
+        },
+        "yo": {
+          "tokens_per_sentence": 57.91,
+          "ratio": 2.151,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 2.313,
+          "chars_per_token": 2.14,
+          "words_in_window": 55335,
+          "lone_marks": 0.0826
+        },
+        "ig": {
+          "tokens_per_sentence": 48.72,
+          "ratio": 1.809,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.934,
+          "chars_per_token": 2.781,
+          "words_in_window": 66180,
+          "lone_marks": 0.0031
+        },
+        "ha": {
+          "tokens_per_sentence": 46.88,
+          "ratio": 1.741,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.877,
+          "chars_per_token": 2.96,
+          "words_in_window": 68197,
+          "lone_marks": 0.0
+        },
+        "sw": {
+          "tokens_per_sentence": 38.96,
+          "ratio": 1.447,
+          "usd_per_1k": 0.0,
+          "tokens_per_word": 1.841,
+          "chars_per_token": 3.517,
+          "words_in_window": 69535,
+          "lone_marks": 0.0
+        }
+      },
+      "example_tokens": {
+        "en": 23,
+        "yo": 58,
+        "ig": 46,
+        "ha": 38,
+        "sw": 31
+      }
+    }
+  ]
+}

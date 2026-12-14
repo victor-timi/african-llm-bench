@@ -1,0 +1,29 @@
+---
+import DocIcon from "@/components/docs/DocIcon.astro";
+import { GROUP_ORDER, docHref, type DocEntry } from "@/components/docs/docsNav";
+import { copy } from "@/copy/en";
+interface Props { entries: DocEntry[]; current: string }
+const { entries, current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<nav aria-label={copy.docs.title} class="flex flex-col gap-5">
+  {GROUP_ORDER.map((group) => (
+    <div class="flex flex-col gap-0.5">
+      <p class="eyebrow px-3 pb-1.5 text-fg-faint">{copy.docs.groups[group]}</p>
+      {entries.filter((e) => e.data.group === group).map((e) => {
+        const on = e.id === current;
+        return (
+          <a href={docHref(base, e.id)} aria-current={on ? "page" : undefined}
+            class:list={["fx group flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium",
+              on ? "bg-raised text-fg" : "text-fg-muted hover:bg-raised hover:text-fg"]}>
+            <span class:list={["fx grid size-7 flex-none place-items-center rounded-lg",
+              on ? "bg-accent-fill text-on-accent" : "bg-raised text-fg-muted group-hover:bg-raised-2 group-hover:text-fg"]}>
+              <DocIcon name={e.data.icon} class="size-3.5" />
+            </span>
+            {e.data.title}
+          </a>
+        );
+      })}
+    </div>
+  ))}
+</nav>

@@ -1,0 +1,25 @@
+---
+import { docHref, type DocEntry } from "@/components/docs/docsNav";
+import { copy } from "@/copy/en";
+import { ICONS } from "@/components/Badge";
+interface Props { previous?: DocEntry; next?: DocEntry }
+const { previous, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const links = [
+  previous && { entry: previous, label: copy.docs.previous, end: false },
+  next && { entry: next, label: copy.docs.next, end: true },
+].filter(Boolean) as { entry: DocEntry; label: string; end: boolean }[];
+---
+<nav class="mt-16 grid gap-4 sm:grid-cols-2">
+  {links.map((l) => (
+    <a href={docHref(base, l.entry.id)} class:list={["card fx group flex items-center gap-4 pt-4 hover:bg-raised", l.end ? "sm:col-start-2 flex-row-reverse text-right" : ""]}>
+      <span class="fx grid size-11 flex-none place-items-center rounded-full bg-raised group-hover:bg-accent-fill group-hover:text-on-accent">
+        <svg viewBox="0 0 16 16" class:list={["size-5", !l.end && "rotate-180"]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONS.arrow} /></svg>
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col gap-1.5" class:list={[l.end ? "items-end" : "items-start"]}>
+        <span class="inline-flex h-7 items-center rounded-full bg-raised px-2.5 text-sm font-semibold text-fg-muted">{l.label}</span>
+        <span class="fx font-display text-2xl group-hover:text-accent">{l.entry.data.title}</span>
+      </span>
+    </a>
+  ))}
+</nav>

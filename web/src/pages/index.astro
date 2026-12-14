@@ -1,0 +1,21 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+import AppWindow from "@/components/AppWindow.astro";
+import { HeadlineCharts } from "@/components/HeadlineCharts";
+import { LeaderboardExplorer } from "@/components/leaderboard/LeaderboardExplorer";
+import { loadHistory, loadLeaderboard } from "@/lib/data";
+import { copy } from "@/copy/en";
+const data = loadLeaderboard();
+const history = loadHistory();
+---
+<TextPage view="leaderboard">
+  {data && (
+    <>
+      <LeaderboardExplorer client:load data={data} history={history} />
+      <section class="mt-16 flex flex-col gap-6" aria-labelledby="glance">
+        <h2 id="glance" class="title">{copy.text.glance}</h2>
+        <AppWindow preview={Boolean(data.preview)}><HeadlineCharts client:visible data={data} /></AppWindow>
+      </section>
+    </>
+  )}
+</TextPage>

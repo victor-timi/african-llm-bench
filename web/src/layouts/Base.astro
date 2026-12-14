@@ -1,0 +1,39 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
+import ThemeScript from "@/components/theme/ThemeScript.astro";
+import Analytics from "@/components/analytics/Analytics.astro";
+import ShareMeta from "@/components/share/ShareMeta.astro";
+import Fonts from "@/components/theme/Fonts.astro";
+import { copy } from "@/copy/en";
+import { StarPrompt } from "@/components/github/StarPrompt";
+import { GITHUB_REPO, repoStars } from "@/lib/github";
+interface Props { title?: string }
+const { title = copy.meta.title } = Astro.props;
+const stars = GITHUB_REPO ? await repoStars(GITHUB_REPO) : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <ShareMeta title={title} />
+    <meta name="theme-color" content="#f4f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1d16" media="(prefers-color-scheme: dark)" />
+    <ThemeScript />
+    <Fonts />
+    <ClientRouter />
+    <Analytics />
+  </head>
+  <body class="antialiased">
+    <slot />
+    {GITHUB_REPO && <StarPrompt client:idle repo={GITHUB_REPO} stars={stars} />}
+    <script>
+      import "@/components/motion/reveal";
+      import "@/components/theme/theme";
+      import "@/components/motion/externalLinks";
+    </script>
+  </body>
+</html>

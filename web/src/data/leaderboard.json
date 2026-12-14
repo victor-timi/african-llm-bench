@@ -1,0 +1,4661 @@
+{
+ "schema": 1,
+ "version": "0.1.0",
+ "run_date": "2026-12-14",
+ "preview": false,
+ "languages": [
+  {
+   "code": "yo",
+   "name": "Yorùbá"
+  },
+  {
+   "code": "ig",
+   "name": "Igbo"
+  },
+  {
+   "code": "ha",
+   "name": "Hausa"
+  },
+  {
+   "code": "pcm",
+   "name": "Nigerian Pidgin"
+  },
+  {
+   "code": "sw",
+   "name": "Kiswahili"
+  }
+ ],
+ "groups": [
+  "knowledge",
+  "reasoning",
+  "understanding",
+  "translation",
+  "writing"
+ ],
+ "judge": {
+  "name": "gemini-3.8-flash",
+  "label": "Gemini 3.8 Flash"
+ },
+ "temperature": 0.0,
+ "items_per_task": {
+  "afrimmlu": 50,
+  "afrixnli": 50,
+  "afrimgsm": 50,
+  "belebele": 50,
+  "masakhanews": 50,
+  "afrisenti": 50,
+  "masakhaner": 50,
+  "flores": 50,
+  "writing": 50
+ },
+ "models": [
+  {
+   "name": "gemini-4-hydrogen",
+   "label": "Gemini 4 Hydrogen",
+   "org": "Google",
+   "slug": "google/gemini-4-hydrogen",
+   "open_weights": false,
+   "thinking": true,
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 84.0,
+      "se": 4.32
+     },
+     "ig": {
+      "score": 90.67,
+      "se": 3.4
+     },
+     "ha": {
+      "score": 82.67,
+      "se": 4.48
+     },
+     "pcm": null,
+     "sw": {
+      "score": 94.67,
+      "se": 2.6
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 78.0,
+      "se": 4.9
+     },
+     "ig": {
+      "score": 82.5,
+      "se": 4.5
+     },
+     "ha": {
+      "score": 74.0,
+      "se": 5.22
+     },
+     "pcm": null,
+     "sw": {
+      "score": 79.5,
+      "se": 4.76
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 82.47,
+      "se": 3.55
+     },
+     "ig": {
+      "score": 66.5,
+      "se": 4.44
+     },
+     "ha": {
+      "score": 77.0,
+      "se": 3.86
+     },
+     "pcm": {
+      "score": 83.47,
+      "se": 3.52
+     },
+     "sw": {
+      "score": 67.43,
+      "se": 4.3
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 43.64,
+      "se": null
+     },
+     "ig": {
+      "score": 56.62,
+      "se": null
+     },
+     "ha": {
+      "score": 58.4,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 67.26,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 99.67,
+      "se": null
+     },
+     "ig": {
+      "score": 100.0,
+      "se": null
+     },
+     "ha": {
+      "score": 100.0,
+      "se": null
+     },
+     "pcm": {
+      "score": 100.0,
+      "se": null
+     },
+     "sw": {
+      "score": 99.67,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 77.56,
+     "se": 1.49
+    },
+    "ig": {
+     "score": 79.26,
+     "se": 1.44
+    },
+    "ha": {
+     "score": 78.41,
+     "se": 1.58
+    },
+    "pcm": {
+     "score": 91.73,
+     "se": 1.76
+    },
+    "sw": {
+     "score": 81.71,
+     "se": 1.38
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 88.0,
+     "se": 1.89
+    },
+    "reasoning": {
+     "score": 78.5,
+     "se": 2.43
+    },
+    "understanding": {
+     "score": 75.37,
+     "se": 1.77
+    },
+    "translation": {
+     "score": 56.48,
+     "se": null
+    },
+    "writing": {
+     "score": 99.87,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 81.73,
+    "se": 0.69
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 6.9355,
+    "cost_per_1k": 3.4678,
+    "thinking_per_item": 367.1,
+    "output_per_item": 423.2,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.9867,
+     "fluency": 4.98,
+     "correctness": 5.0,
+     "naturalness": 4.98,
+     "lang_match": 1.0,
+     "tone_ratio": 0.8085,
+     "human": null
+    },
+    "ig": {
+     "judge": 5.0,
+     "fluency": 5.0,
+     "correctness": 5.0,
+     "naturalness": 5.0,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 5.0,
+     "fluency": 5.0,
+     "correctness": 5.0,
+     "naturalness": 5.0,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 5.0,
+     "fluency": 5.0,
+     "correctness": 5.0,
+     "naturalness": 5.0,
+     "lang_match": 0.84,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.9867,
+     "fluency": 4.98,
+     "correctness": 5.0,
+     "naturalness": 4.98,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 1
+  },
+  {
+   "name": "gpt-6.2-sol",
+   "label": "GPT-6.2 Sol",
+   "org": "OpenAI",
+   "slug": "openai/gpt-6.2-sol",
+   "open_weights": false,
+   "thinking": true,
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 81.33,
+      "se": 4.62
+     },
+     "ig": {
+      "score": 89.33,
+      "se": 3.58
+     },
+     "ha": {
+      "score": 82.67,
+      "se": 4.48
+     },
+     "pcm": null,
+     "sw": {
+      "score": 94.67,
+      "se": 2.56
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 74.0,
+      "se": 5.22
+     },
+     "ig": {
+      "score": 78.5,
+      "se": 4.88
+     },
+     "ha": {
+      "score": 75.0,
+      "se": 5.15
+     },
+     "pcm": null,
+     "sw": {
+      "score": 82.0,
+      "se": 4.53
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 83.68,
+      "se": 3.44
+     },
+     "ig": {
+      "score": 65.87,
+      "se": 4.49
+     },
+     "ha": {
+      "score": 74.93,
+      "se": 4.0
+     },
+     "pcm": {
+      "score": 81.5,
+      "se": 3.63
+     },
+     "sw": {
+      "score": 70.57,
+      "se": 4.27
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 40.18,
+      "se": null
+     },
+     "ig": {
+      "score": 51.68,
+      "se": null
+     },
+     "ha": {
+      "score": 55.5,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 61.34,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 98.5,
+      "se": null
+     },
+     "ig": {
+      "score": 98.67,
+      "se": null
+     },
+     "ha": {
+      "score": 100.0,
+      "se": null
+     },
+     "pcm": {
+      "score": 99.17,
+      "se": null
+     },
+     "sw": {
+      "score": 99.33,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 75.54,
+     "se": 1.55
+    },
+    "ig": {
+     "score": 76.81,
+     "se": 1.51
+    },
+    "ha": {
+     "score": 77.62,
+     "se": 1.58
+    },
+    "pcm": {
+     "score": 90.34,
+     "se": 1.81
+    },
+    "sw": {
+     "score": 81.58,
+     "se": 1.35
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 87.0,
+     "se": 1.95
+    },
+    "reasoning": {
+     "score": 77.38,
+     "se": 2.48
+    },
+    "understanding": {
+     "score": 75.31,
+     "se": 1.78
+    },
+    "translation": {
+     "score": 52.17,
+     "se": null
+    },
+    "writing": {
+     "score": 99.13,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 80.38,
+    "se": 0.7
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 1.3616,
+    "cost_per_1k": 0.6808,
+    "thinking_per_item": 0.1,
+    "output_per_item": 39.3,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.94,
+     "fluency": 4.94,
+     "correctness": 4.98,
+     "naturalness": 4.9,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7764,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.9467,
+     "fluency": 4.92,
+     "correctness": 4.98,
+     "naturalness": 4.94,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 5.0,
+     "fluency": 5.0,
+     "correctness": 5.0,
+     "naturalness": 5.0,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9667,
+     "fluency": 4.96,
+     "correctness": 5.0,
+     "naturalness": 4.94,
+     "lang_match": 0.68,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.9733,
+     "fluency": 4.98,
+     "correctness": 4.96,
+     "naturalness": 4.98,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 1
+  },
+  {
+   "name": "claude-sonnet-5.5",
+   "label": "Claude Sonnet 5.5",
+   "org": "Anthropic",
+   "slug": "anthropic/claude-sonnet-5.5",
+   "open_weights": false,
+   "thinking": true,
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 82.67,
+      "se": 4.48
+     },
+     "ig": {
+      "score": 85.33,
+      "se": 4.17
+     },
+     "ha": {
+      "score": 82.67,
+      "se": 4.47
+     },
+     "pcm": null,
+     "sw": {
+      "score": 90.67,
+      "se": 3.38
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 77.5,
+      "se": 4.95
+     },
+     "ig": {
+      "score": 75.5,
+      "se": 5.1
+     },
+     "ha": {
+      "score": 80.5,
+      "se": 4.7
+     },
+     "pcm": null,
+     "sw": {
+      "score": 83.5,
+      "se": 4.39
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 79.4,
+      "se": 3.84
+     },
+     "ig": {
+      "score": 65.5,
+      "se": 4.49
+     },
+     "ha": {
+      "score": 68.17,
+      "se": 4.43
+     },
+     "pcm": {
+      "score": 76.6,
+      "se": 4.02
+     },
+     "sw": {
+      "score": 64.81,
+      "se": 4.52
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 42.98,
+      "se": null
+     },
+     "ig": {
+      "score": 51.44,
+      "se": null
+     },
+     "ha": {
+      "score": 57.23,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 67.27,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 98.67,
+      "se": null
+     },
+     "ig": {
+      "score": 86.5,
+      "se": null
+     },
+     "ha": {
+      "score": 99.33,
+      "se": null
+     },
+     "pcm": {
+      "score": 99.17,
+      "se": null
+     },
+     "sw": {
+      "score": 99.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 76.24,
+     "se": 1.54
+    },
+    "ig": {
+     "score": 72.85,
+     "se": 1.59
+    },
+    "ha": {
+     "score": 77.58,
+     "se": 1.57
+    },
+    "pcm": {
+     "score": 87.88,
+     "se": 2.01
+    },
+    "sw": {
+     "score": 81.08,
+     "se": 1.43
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 85.34,
+     "se": 2.07
+    },
+    "reasoning": {
+     "score": 79.25,
+     "se": 2.4
+    },
+    "understanding": {
+     "score": 70.9,
+     "se": 1.91
+    },
+    "translation": {
+     "score": 54.73,
+     "se": null
+    },
+    "writing": {
+     "score": 96.57,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 79.13,
+    "se": 0.73
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 4.4301,
+    "cost_per_1k": 2.215,
+    "thinking_per_item": 0.0,
+    "output_per_item": 172.2,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.9467,
+     "fluency": 4.94,
+     "correctness": 5.0,
+     "naturalness": 4.9,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7867,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.46,
+     "fluency": 4.3,
+     "correctness": 4.88,
+     "naturalness": 4.2,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.9733,
+     "fluency": 4.96,
+     "correctness": 4.98,
+     "naturalness": 4.98,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9667,
+     "fluency": 4.96,
+     "correctness": 5.0,
+     "naturalness": 4.94,
+     "lang_match": 0.8,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.9667,
+     "fluency": 4.96,
+     "correctness": 4.98,
+     "naturalness": 4.96,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 1
+  },
+  {
+   "name": "kimi-k3.1-pro",
+   "label": "Kimi K3.1 Pro",
+   "org": "Moonshot AI",
+   "slug": "moonshotai/kimi-k3.1-pro",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.253,
+   "price_out": 8.1,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 57.33,
+      "se": 6.22
+     },
+     "ig": {
+      "score": 66.67,
+      "se": 5.73
+     },
+     "ha": {
+      "score": 77.33,
+      "se": 4.96
+     },
+     "pcm": null,
+     "sw": {
+      "score": 92.0,
+      "se": 3.17
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 60.5,
+      "se": 5.92
+     },
+     "ig": {
+      "score": 63.0,
+      "se": 5.84
+     },
+     "ha": {
+      "score": 64.5,
+      "se": 5.77
+     },
+     "pcm": null,
+     "sw": {
+      "score": 78.0,
+      "se": 4.86
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 78.1,
+      "se": 3.88
+     },
+     "ig": {
+      "score": 60.64,
+      "se": 4.52
+     },
+     "ha": {
+      "score": 65.16,
+      "se": 4.52
+     },
+     "pcm": {
+      "score": 79.54,
+      "se": 3.74
+     },
+     "sw": {
+      "score": 62.56,
+      "se": 4.47
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 38.83,
+      "se": null
+     },
+     "ig": {
+      "score": 44.66,
+      "se": null
+     },
+     "ha": {
+      "score": 56.34,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 66.71,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 69.67,
+      "se": null
+     },
+     "ig": {
+      "score": 85.17,
+      "se": null
+     },
+     "ha": {
+      "score": 90.83,
+      "se": null
+     },
+     "pcm": {
+      "score": 97.67,
+      "se": null
+     },
+     "sw": {
+      "score": 96.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 60.89,
+     "se": 1.88
+    },
+    "ig": {
+     "score": 64.03,
+     "se": 1.87
+    },
+    "ha": {
+     "score": 70.83,
+     "se": 1.77
+    },
+    "pcm": {
+     "score": 88.61,
+     "se": 1.87
+    },
+    "sw": {
+     "score": 79.09,
+     "se": 1.46
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 73.33,
+     "se": 2.58
+    },
+    "reasoning": {
+     "score": 66.5,
+     "se": 2.81
+    },
+    "understanding": {
+     "score": 69.2,
+     "se": 1.9
+    },
+    "translation": {
+     "score": 51.63,
+     "se": null
+    },
+    "writing": {
+     "score": 87.9,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 72.69,
+    "se": 0.79
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 2.8921,
+    "cost_per_1k": 1.446,
+    "thinking_per_item": 91.5,
+    "output_per_item": 172.3,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 3.7867,
+     "fluency": 3.64,
+     "correctness": 4.32,
+     "naturalness": 3.4,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7919,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.4067,
+     "fluency": 4.3,
+     "correctness": 4.8,
+     "naturalness": 4.12,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.6333,
+     "fluency": 4.5,
+     "correctness": 4.9,
+     "naturalness": 4.5,
+     "lang_match": 0.96,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9067,
+     "fluency": 4.88,
+     "correctness": 5.0,
+     "naturalness": 4.84,
+     "lang_match": 0.66,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.8467,
+     "fluency": 4.76,
+     "correctness": 4.96,
+     "naturalness": 4.82,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 4
+  },
+  {
+   "name": "deepseek-v4-flash",
+   "label": "DeepSeek V4.1 Flash",
+   "org": "DeepSeek",
+   "slug": "deepseek/deepseek-v4.1-flash",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.05,
+   "price_out": 0.48,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 53.33,
+      "se": 6.36
+     },
+     "ig": {
+      "score": 61.33,
+      "se": 6.05
+     },
+     "ha": {
+      "score": 65.33,
+      "se": 5.79
+     },
+     "pcm": null,
+     "sw": {
+      "score": 88.0,
+      "se": 3.79
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 57.0,
+      "se": 6.05
+     },
+     "ig": {
+      "score": 70.0,
+      "se": 5.44
+     },
+     "ha": {
+      "score": 60.5,
+      "se": 5.92
+     },
+     "pcm": null,
+     "sw": {
+      "score": 73.5,
+      "se": 5.23
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 77.01,
+      "se": 3.89
+     },
+     "ig": {
+      "score": 55.29,
+      "se": 4.67
+     },
+     "ha": {
+      "score": 63.48,
+      "se": 4.58
+     },
+     "pcm": {
+      "score": 74.29,
+      "se": 4.03
+     },
+     "sw": {
+      "score": 63.28,
+      "se": 4.51
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 38.96,
+      "se": null
+     },
+     "ig": {
+      "score": 51.33,
+      "se": null
+     },
+     "ha": {
+      "score": 57.01,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 67.09,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 86.0,
+      "se": null
+     },
+     "ig": {
+      "score": 93.67,
+      "se": null
+     },
+     "ha": {
+      "score": 93.33,
+      "se": null
+     },
+     "pcm": {
+      "score": 98.33,
+      "se": null
+     },
+     "sw": {
+      "score": 97.83,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 62.46,
+     "se": 1.92
+    },
+    "ig": {
+     "score": 66.32,
+     "se": 1.88
+    },
+    "ha": {
+     "score": 67.93,
+     "se": 1.89
+    },
+    "pcm": {
+     "score": 86.31,
+     "se": 2.02
+    },
+    "sw": {
+     "score": 77.94,
+     "se": 1.58
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 67.0,
+     "se": 2.79
+    },
+    "reasoning": {
+     "score": 65.25,
+     "se": 2.83
+    },
+    "understanding": {
+     "score": 66.67,
+     "se": 1.94
+    },
+    "translation": {
+     "score": 53.6,
+     "se": null
+    },
+    "writing": {
+     "score": 93.83,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 72.19,
+    "se": 0.83
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.08,
+    "cost_per_1k": 0.04,
+    "thinking_per_item": 0.0,
+    "output_per_item": 65.4,
+    "no_answer_pct": 0.05
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.44,
+     "fluency": 4.42,
+     "correctness": 4.76,
+     "naturalness": 4.14,
+     "lang_match": 1.0,
+     "tone_ratio": 0.8136,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.7467,
+     "fluency": 4.72,
+     "correctness": 4.92,
+     "naturalness": 4.6,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.7333,
+     "fluency": 4.72,
+     "correctness": 4.86,
+     "naturalness": 4.62,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9333,
+     "fluency": 4.9,
+     "correctness": 5.0,
+     "naturalness": 4.9,
+     "lang_match": 0.62,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.9133,
+     "fluency": 4.86,
+     "correctness": 5.0,
+     "naturalness": 4.88,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 4
+  },
+  {
+   "name": "deepseek-v4.1-flash-1214",
+   "label": "DeepSeek V4.1 Flash 1214",
+   "org": "DeepSeek",
+   "slug": "deepseek/deepseek-v4.1-flash-1214",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.15,
+   "price_out": 0.6,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 56.0,
+      "se": 6.26
+     },
+     "ig": {
+      "score": 58.67,
+      "se": 6.15
+     },
+     "ha": {
+      "score": 62.67,
+      "se": 5.93
+     },
+     "pcm": null,
+     "sw": {
+      "score": 82.67,
+      "se": 4.39
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 58.0,
+      "se": 6.01
+     },
+     "ig": {
+      "score": 67.0,
+      "se": 5.64
+     },
+     "ha": {
+      "score": 66.5,
+      "se": 5.67
+     },
+     "pcm": null,
+     "sw": {
+      "score": 76.0,
+      "se": 5.05
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 75.51,
+      "se": 3.98
+     },
+     "ig": {
+      "score": 53.66,
+      "se": 4.72
+     },
+     "ha": {
+      "score": 66.49,
+      "se": 4.43
+     },
+     "pcm": {
+      "score": 73.88,
+      "se": 4.09
+     },
+     "sw": {
+      "score": 67.48,
+      "se": 4.43
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 38.33,
+      "se": null
+     },
+     "ig": {
+      "score": 49.62,
+      "se": null
+     },
+     "ha": {
+      "score": 55.77,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 66.07,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 80.83,
+      "se": null
+     },
+     "ig": {
+      "score": 93.5,
+      "se": null
+     },
+     "ha": {
+      "score": 95.83,
+      "se": null
+     },
+     "pcm": {
+      "score": 97.67,
+      "se": null
+     },
+     "sw": {
+      "score": 96.83,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 61.73,
+     "se": 1.91
+    },
+    "ig": {
+     "score": 64.49,
+     "se": 1.92
+    },
+    "ha": {
+     "score": 69.45,
+     "se": 1.86
+    },
+    "pcm": {
+     "score": 85.78,
+     "se": 2.04
+    },
+    "sw": {
+     "score": 77.81,
+     "se": 1.6
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 65.0,
+     "se": 2.87
+    },
+    "reasoning": {
+     "score": 66.88,
+     "se": 2.8
+    },
+    "understanding": {
+     "score": 67.4,
+     "se": 1.94
+    },
+    "translation": {
+     "score": 52.45,
+     "se": null
+    },
+    "writing": {
+     "score": 92.93,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 71.85,
+    "se": 0.84
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.1375,
+    "cost_per_1k": 0.0688,
+    "thinking_per_item": 0.0,
+    "output_per_item": 71.6,
+    "no_answer_pct": 0.1
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.2333,
+     "fluency": 4.18,
+     "correctness": 4.64,
+     "naturalness": 3.88,
+     "lang_match": 1.0,
+     "tone_ratio": 0.8186,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.74,
+     "fluency": 4.72,
+     "correctness": 4.94,
+     "naturalness": 4.56,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.8333,
+     "fluency": 4.82,
+     "correctness": 4.92,
+     "naturalness": 4.76,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9067,
+     "fluency": 4.9,
+     "correctness": 5.0,
+     "naturalness": 4.82,
+     "lang_match": 0.54,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.8733,
+     "fluency": 4.86,
+     "correctness": 4.96,
+     "naturalness": 4.8,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 72.54,
+     "se": 0.93
+    },
+    "heldout": {
+     "score": 69.3,
+     "se": 1.86
+    }
+   },
+   "rank": 4
+  },
+  {
+   "name": "claude-haiku-5.5",
+   "label": "Claude Haiku 5.5",
+   "org": "Anthropic",
+   "slug": "anthropic/claude-haiku-5.5",
+   "open_weights": false,
+   "thinking": false,
+   "price_in": 0.1,
+   "price_out": 0.5,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 49.33,
+      "se": 6.42
+     },
+     "ig": {
+      "score": 54.67,
+      "se": 6.31
+     },
+     "ha": {
+      "score": 68.0,
+      "se": 5.67
+     },
+     "pcm": null,
+     "sw": {
+      "score": 78.67,
+      "se": 4.86
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 63.5,
+      "se": 5.82
+     },
+     "ig": {
+      "score": 61.0,
+      "se": 5.72
+     },
+     "ha": {
+      "score": 67.0,
+      "se": 5.64
+     },
+     "pcm": null,
+     "sw": {
+      "score": 79.0,
+      "se": 4.83
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 77.67,
+      "se": 3.88
+     },
+     "ig": {
+      "score": 60.33,
+      "se": 4.58
+     },
+     "ha": {
+      "score": 60.63,
+      "se": 4.62
+     },
+     "pcm": {
+      "score": 70.05,
+      "se": 4.34
+     },
+     "sw": {
+      "score": 63.16,
+      "se": 4.48
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 36.54,
+      "se": null
+     },
+     "ig": {
+      "score": 44.94,
+      "se": null
+     },
+     "ha": {
+      "score": 54.35,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 66.57,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 92.67,
+      "se": null
+     },
+     "ig": {
+      "score": 62.83,
+      "se": null
+     },
+     "ha": {
+      "score": 87.83,
+      "se": null
+     },
+     "pcm": {
+      "score": 98.0,
+      "se": null
+     },
+     "sw": {
+      "score": 98.83,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 63.94,
+     "se": 1.9
+    },
+    "ig": {
+     "score": 56.75,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 67.56,
+     "se": 1.85
+    },
+    "pcm": {
+     "score": 84.03,
+     "se": 2.17
+    },
+    "sw": {
+     "score": 77.25,
+     "se": 1.64
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 62.67,
+     "se": 2.92
+    },
+    "reasoning": {
+     "score": 67.62,
+     "se": 2.76
+    },
+    "understanding": {
+     "score": 66.37,
+     "se": 1.96
+    },
+    "translation": {
+     "score": 50.6,
+     "se": null
+    },
+    "writing": {
+     "score": 88.03,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 69.91,
+    "se": 0.85
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.154,
+    "cost_per_1k": 0.077,
+    "thinking_per_item": 0.0,
+    "output_per_item": 105.1,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.7067,
+     "fluency": 4.68,
+     "correctness": 4.92,
+     "naturalness": 4.52,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7956,
+     "human": null
+    },
+    "ig": {
+     "judge": 3.5133,
+     "fluency": 3.32,
+     "correctness": 4.3,
+     "naturalness": 2.92,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.5133,
+     "fluency": 4.34,
+     "correctness": 4.88,
+     "naturalness": 4.32,
+     "lang_match": 0.92,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.92,
+     "fluency": 4.92,
+     "correctness": 4.98,
+     "naturalness": 4.86,
+     "lang_match": 0.94,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.9533,
+     "fluency": 4.92,
+     "correctness": 5.0,
+     "naturalness": 4.94,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 4
+  },
+  {
+   "name": "deepseek-v4-pro",
+   "label": "DeepSeek V4 Pro",
+   "org": "DeepSeek",
+   "slug": "deepseek/deepseek-v4-pro",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.89,
+   "price_out": 1.507,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 44.0,
+      "se": 6.53
+     },
+     "ig": {
+      "score": 57.33,
+      "se": 6.22
+     },
+     "ha": {
+      "score": 65.33,
+      "se": 5.79
+     },
+     "pcm": null,
+     "sw": {
+      "score": 84.0,
+      "se": 4.26
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 43.0,
+      "se": 5.77
+     },
+     "ig": {
+      "score": 46.5,
+      "se": 5.95
+     },
+     "ha": {
+      "score": 51.5,
+      "se": 6.06
+     },
+     "pcm": null,
+     "sw": {
+      "score": 56.0,
+      "se": 5.44
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 68.74,
+      "se": 4.4
+     },
+     "ig": {
+      "score": 60.65,
+      "se": 4.68
+     },
+     "ha": {
+      "score": 62.13,
+      "se": 4.62
+     },
+     "pcm": {
+      "score": 76.84,
+      "se": 3.98
+     },
+     "sw": {
+      "score": 61.69,
+      "se": 4.46
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 39.8,
+      "se": null
+     },
+     "ig": {
+      "score": 53.7,
+      "se": null
+     },
+     "ha": {
+      "score": 57.51,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 68.0,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 90.5,
+      "se": null
+     },
+     "ig": {
+      "score": 94.33,
+      "se": null
+     },
+     "ha": {
+      "score": 94.5,
+      "se": null
+     },
+     "pcm": {
+      "score": 100.0,
+      "se": null
+     },
+     "sw": {
+      "score": 97.0,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 57.21,
+     "se": 1.95
+    },
+    "ig": {
+     "score": 62.5,
+     "se": 1.96
+    },
+    "ha": {
+     "score": 66.19,
+     "se": 1.91
+    },
+    "pcm": {
+     "score": 88.42,
+     "se": 1.99
+    },
+    "sw": {
+     "score": 73.34,
+     "se": 1.64
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 62.66,
+     "se": 2.88
+    },
+    "reasoning": {
+     "score": 49.25,
+     "se": 2.9
+    },
+    "understanding": {
+     "score": 66.01,
+     "se": 1.98
+    },
+    "translation": {
+     "score": 54.75,
+     "se": null
+    },
+    "writing": {
+     "score": 95.27,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 69.53,
+    "se": 0.85
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.4939,
+    "cost_per_1k": 0.2469,
+    "thinking_per_item": 0.0,
+    "output_per_item": 62.3,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 4.62,
+     "fluency": 4.6,
+     "correctness": 4.82,
+     "naturalness": 4.44,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7961,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.7733,
+     "fluency": 4.76,
+     "correctness": 4.86,
+     "naturalness": 4.7,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.78,
+     "fluency": 4.74,
+     "correctness": 4.86,
+     "naturalness": 4.74,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 5.0,
+     "fluency": 5.0,
+     "correctness": 5.0,
+     "naturalness": 5.0,
+     "lang_match": 0.86,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.88,
+     "fluency": 4.86,
+     "correctness": 4.96,
+     "naturalness": 4.82,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 4
+  },
+  {
+   "name": "muse-glimmer-30b",
+   "label": "Muse Glimmer 30B",
+   "org": "Meta",
+   "slug": "meta/muse-glimmer-30b",
+   "open_weights": true,
+   "thinking": true,
+   "price_in": 0.3,
+   "price_out": 1.2,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 56.0,
+      "se": 6.23
+     },
+     "ig": {
+      "score": 70.67,
+      "se": 5.5
+     },
+     "ha": {
+      "score": 68.0,
+      "se": 5.67
+     },
+     "pcm": null,
+     "sw": {
+      "score": 82.67,
+      "se": 4.47
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 58.0,
+      "se": 6.03
+     },
+     "ig": {
+      "score": 62.0,
+      "se": 5.87
+     },
+     "ha": {
+      "score": 61.5,
+      "se": 5.87
+     },
+     "pcm": null,
+     "sw": {
+      "score": 74.0,
+      "se": 5.14
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 75.74,
+      "se": 4.01
+     },
+     "ig": {
+      "score": 57.04,
+      "se": 4.77
+     },
+     "ha": {
+      "score": 64.28,
+      "se": 4.53
+     },
+     "pcm": {
+      "score": 76.93,
+      "se": 3.94
+     },
+     "sw": {
+      "score": 62.11,
+      "se": 4.49
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 33.54,
+      "se": null
+     },
+     "ig": {
+      "score": 49.72,
+      "se": null
+     },
+     "ha": {
+      "score": 54.79,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 63.84,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 49.5,
+      "se": null
+     },
+     "ig": {
+      "score": 91.0,
+      "se": null
+     },
+     "ha": {
+      "score": 77.67,
+      "se": null
+     },
+     "pcm": {
+      "score": 95.33,
+      "se": null
+     },
+     "sw": {
+      "score": 87.83,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 54.56,
+     "se": 1.91
+    },
+    "ig": {
+     "score": 66.09,
+     "se": 1.87
+    },
+    "ha": {
+     "score": 65.25,
+     "se": 1.87
+    },
+    "pcm": {
+     "score": 86.13,
+     "se": 1.97
+    },
+    "sw": {
+     "score": 74.09,
+     "se": 1.63
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 69.34,
+     "se": 2.75
+    },
+    "reasoning": {
+     "score": 63.88,
+     "se": 2.87
+    },
+    "understanding": {
+     "score": 67.22,
+     "se": 1.95
+    },
+    "translation": {
+     "score": 50.47,
+     "se": null
+    },
+    "writing": {
+     "score": 80.27,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 69.22,
+    "se": 0.83
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.724,
+    "cost_per_1k": 0.362,
+    "thinking_per_item": 0.0,
+    "output_per_item": 249.4,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.98,
+     "fluency": 2.54,
+     "correctness": 3.88,
+     "naturalness": 2.52,
+     "lang_match": 1.0,
+     "tone_ratio": 0.2088,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.64,
+     "fluency": 4.6,
+     "correctness": 4.86,
+     "naturalness": 4.46,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.1067,
+     "fluency": 4.02,
+     "correctness": 4.54,
+     "naturalness": 3.76,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.8133,
+     "fluency": 4.74,
+     "correctness": 4.98,
+     "naturalness": 4.72,
+     "lang_match": 0.68,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.5133,
+     "fluency": 4.46,
+     "correctness": 4.8,
+     "naturalness": 4.28,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 5
+  },
+  {
+   "name": "glm-5.3",
+   "label": "GLM-5.3",
+   "org": "Z.ai",
+   "slug": "z-ai/glm-5.3",
+   "open_weights": true,
+   "thinking": true,
+   "price_in": 0.0697,
+   "price_out": 1.4,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 54.67,
+      "se": 6.32
+     },
+     "ig": {
+      "score": 62.67,
+      "se": 5.93
+     },
+     "ha": {
+      "score": 69.33,
+      "se": 5.57
+     },
+     "pcm": null,
+     "sw": {
+      "score": 82.67,
+      "se": 4.48
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 64.0,
+      "se": 5.8
+     },
+     "ig": {
+      "score": 69.5,
+      "se": 5.5
+     },
+     "ha": {
+      "score": 67.0,
+      "se": 5.64
+     },
+     "pcm": null,
+     "sw": {
+      "score": 77.5,
+      "se": 4.95
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 62.2,
+      "se": 4.49
+     },
+     "ig": {
+      "score": 67.51,
+      "se": 4.34
+     },
+     "ha": {
+      "score": 64.4,
+      "se": 4.47
+     },
+     "pcm": {
+      "score": 73.78,
+      "se": 4.12
+     },
+     "sw": {
+      "score": 65.32,
+      "se": 4.5
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 36.36,
+      "se": null
+     },
+     "ig": {
+      "score": 51.06,
+      "se": null
+     },
+     "ha": {
+      "score": 55.59,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 63.87,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 41.5,
+      "se": null
+     },
+     "ig": {
+      "score": 75.33,
+      "se": null
+     },
+     "ha": {
+      "score": 72.17,
+      "se": null
+     },
+     "pcm": {
+      "score": 99.67,
+      "se": null
+     },
+     "sw": {
+      "score": 80.67,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 51.75,
+     "se": 1.94
+    },
+    "ig": {
+     "score": 65.21,
+     "se": 1.84
+    },
+    "ha": {
+     "score": 65.7,
+     "se": 1.82
+    },
+    "pcm": {
+     "score": 86.72,
+     "se": 2.06
+    },
+    "sw": {
+     "score": 74.01,
+     "se": 1.61
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 67.34,
+     "se": 2.81
+    },
+    "reasoning": {
+     "score": 69.5,
+     "se": 2.74
+    },
+    "understanding": {
+     "score": 66.64,
+     "se": 1.96
+    },
+    "translation": {
+     "score": 51.72,
+     "se": null
+    },
+    "writing": {
+     "score": 73.87,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 68.68,
+    "se": 0.83
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.251,
+    "cost_per_1k": 0.1255,
+    "thinking_per_item": 21.9,
+    "output_per_item": 80.7,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.66,
+     "fluency": 2.52,
+     "correctness": 3.28,
+     "naturalness": 2.18,
+     "lang_match": 1.0,
+     "tone_ratio": 0.787,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.0133,
+     "fluency": 3.8,
+     "correctness": 4.52,
+     "naturalness": 3.72,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 3.8867,
+     "fluency": 3.58,
+     "correctness": 4.56,
+     "naturalness": 3.52,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9867,
+     "fluency": 4.98,
+     "correctness": 5.0,
+     "naturalness": 4.98,
+     "lang_match": 0.66,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.2267,
+     "fluency": 4.0,
+     "correctness": 4.74,
+     "naturalness": 3.94,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 6
+  },
+  {
+   "name": "gemma-4-31b",
+   "label": "Gemma 4 31B",
+   "org": "Google",
+   "slug": "google/gemma-4-31b-it",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.2,
+   "price_out": 0.4,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 45.33,
+      "se": 6.32
+     },
+     "ig": {
+      "score": 54.67,
+      "se": 6.23
+     },
+     "ha": {
+      "score": 64.0,
+      "se": 5.92
+     },
+     "pcm": null,
+     "sw": {
+      "score": 88.0,
+      "se": 3.79
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 69.0,
+      "se": 5.49
+     },
+     "ig": {
+      "score": 63.0,
+      "se": 5.79
+     },
+     "ha": {
+      "score": 64.5,
+      "se": 5.77
+     },
+     "pcm": null,
+     "sw": {
+      "score": 73.0,
+      "se": 5.22
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 70.69,
+      "se": 4.29
+     },
+     "ig": {
+      "score": 58.85,
+      "se": 4.59
+     },
+     "ha": {
+      "score": 65.78,
+      "se": 4.54
+     },
+     "pcm": {
+      "score": 80.87,
+      "se": 3.73
+     },
+     "sw": {
+      "score": 64.38,
+      "se": 4.53
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 36.41,
+      "se": null
+     },
+     "ig": {
+      "score": 44.39,
+      "se": null
+     },
+     "ha": {
+      "score": 52.52,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 65.35,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 55.83,
+      "se": null
+     },
+     "ig": {
+      "score": 49.33,
+      "se": null
+     },
+     "ha": {
+      "score": 83.33,
+      "se": null
+     },
+     "pcm": {
+      "score": 99.33,
+      "se": null
+     },
+     "sw": {
+      "score": 92.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 55.45,
+     "se": 1.88
+    },
+    "ig": {
+     "score": 54.05,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 66.03,
+     "se": 1.89
+    },
+    "pcm": {
+     "score": 90.1,
+     "se": 1.86
+    },
+    "sw": {
+     "score": 76.58,
+     "se": 1.58
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 63.0,
+     "se": 2.83
+    },
+    "reasoning": {
+     "score": 67.38,
+     "se": 2.79
+    },
+    "understanding": {
+     "score": 68.11,
+     "se": 1.94
+    },
+    "translation": {
+     "score": 49.67,
+     "se": null
+    },
+    "writing": {
+     "score": 76.0,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 68.44,
+    "se": 0.82
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.1203,
+    "cost_per_1k": 0.0601,
+    "thinking_per_item": 0.0,
+    "output_per_item": 65.4,
+    "no_answer_pct": 0.05
+   },
+   "writing": {
+    "yo": {
+     "judge": 3.2333,
+     "fluency": 3.0,
+     "correctness": 3.94,
+     "naturalness": 2.76,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7655,
+     "human": null
+    },
+    "ig": {
+     "judge": 2.9733,
+     "fluency": 2.56,
+     "correctness": 3.98,
+     "naturalness": 2.38,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.3333,
+     "fluency": 4.14,
+     "correctness": 4.76,
+     "naturalness": 4.1,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9733,
+     "fluency": 4.96,
+     "correctness": 5.0,
+     "naturalness": 4.96,
+     "lang_match": 0.58,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.6867,
+     "fluency": 4.62,
+     "correctness": 4.84,
+     "naturalness": 4.6,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 7
+  },
+  {
+   "name": "mistral-large-4",
+   "label": "Mistral Large 4",
+   "org": "Mistral AI",
+   "slug": "mistralai/mistral-large-4-0",
+   "open_weights": false,
+   "thinking": true,
+   "price_in": 0.7,
+   "price_out": 2.1,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 33.33,
+      "se": 6.11
+     },
+     "ig": {
+      "score": 49.33,
+      "se": 6.11
+     },
+     "ha": {
+      "score": 60.0,
+      "se": 6.1
+     },
+     "pcm": null,
+     "sw": {
+      "score": 77.33,
+      "se": 5.01
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 46.0,
+      "se": 6.29
+     },
+     "ig": {
+      "score": 61.5,
+      "se": 5.87
+     },
+     "ha": {
+      "score": 60.5,
+      "se": 5.94
+     },
+     "pcm": null,
+     "sw": {
+      "score": 72.0,
+      "se": 5.31
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 66.76,
+      "se": 4.44
+     },
+     "ig": {
+      "score": 56.91,
+      "se": 4.63
+     },
+     "ha": {
+      "score": 58.28,
+      "se": 4.72
+     },
+     "pcm": {
+      "score": 67.57,
+      "se": 4.4
+     },
+     "sw": {
+      "score": 53.89,
+      "se": 4.81
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 35.57,
+      "se": null
+     },
+     "ig": {
+      "score": 44.74,
+      "se": null
+     },
+     "ha": {
+      "score": 51.17,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 64.17,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 60.83,
+      "se": null
+     },
+     "ig": {
+      "score": 75.0,
+      "se": null
+     },
+     "ha": {
+      "score": 81.29,
+      "se": null
+     },
+     "pcm": {
+      "score": 98.17,
+      "se": null
+     },
+     "sw": {
+      "score": 93.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 48.5,
+     "se": 1.97
+    },
+    "ig": {
+     "score": 57.5,
+     "se": 1.93
+    },
+    "ha": {
+     "score": 62.25,
+     "se": 1.95
+    },
+    "pcm": {
+     "score": 82.87,
+     "se": 2.2
+    },
+    "sw": {
+     "score": 72.11,
+     "se": 1.75
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 55.0,
+     "se": 2.93
+    },
+    "reasoning": {
+     "score": 60.0,
+     "se": 2.93
+    },
+    "understanding": {
+     "score": 60.68,
+     "se": 2.06
+    },
+    "translation": {
+     "score": 48.91,
+     "se": null
+    },
+    "writing": {
+     "score": 81.69,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 64.65,
+    "se": 0.88
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 6.4187,
+    "cost_per_1k": 3.2093,
+    "thinking_per_item": 1431.2,
+    "output_per_item": 1470.8,
+    "no_answer_pct": 10.75
+   },
+   "writing": {
+    "yo": {
+     "judge": 3.4333,
+     "fluency": 3.4,
+     "correctness": 4.0,
+     "naturalness": 2.9,
+     "lang_match": 0.98,
+     "tone_ratio": 0.7615,
+     "human": null
+    },
+    "ig": {
+     "judge": 4.0,
+     "fluency": 3.72,
+     "correctness": 4.68,
+     "naturalness": 3.6,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 4.2517,
+     "fluency": 4.102,
+     "correctness": 4.7347,
+     "naturalness": 3.9184,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.9267,
+     "fluency": 4.94,
+     "correctness": 4.94,
+     "naturalness": 4.9,
+     "lang_match": 0.88,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.7267,
+     "fluency": 4.66,
+     "correctness": 4.92,
+     "naturalness": 4.6,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 12
+  },
+  {
+   "name": "mimo-v2.6-pro",
+   "label": "MiMo V2.6 Pro",
+   "org": "Xiaomi",
+   "slug": "xiaomi/mimo-v2.6-pro",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.435,
+   "price_out": 0.87,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 38.67,
+      "se": 6.64
+     },
+     "ig": {
+      "score": 46.67,
+      "se": 6.51
+     },
+     "ha": {
+      "score": 62.67,
+      "se": 5.93
+     },
+     "pcm": null,
+     "sw": {
+      "score": 78.67,
+      "se": 4.82
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 44.5,
+      "se": 6.32
+     },
+     "ig": {
+      "score": 57.5,
+      "se": 6.04
+     },
+     "ha": {
+      "score": 48.5,
+      "se": 6.24
+     },
+     "pcm": null,
+     "sw": {
+      "score": 71.0,
+      "se": 5.38
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 75.9,
+      "se": 4.01
+     },
+     "ig": {
+      "score": 56.17,
+      "se": 4.71
+     },
+     "ha": {
+      "score": 59.85,
+      "se": 4.71
+     },
+     "pcm": {
+      "score": 71.87,
+      "se": 4.21
+     },
+     "sw": {
+      "score": 62.77,
+      "se": 4.48
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 35.35,
+      "se": null
+     },
+     "ig": {
+      "score": 37.78,
+      "se": null
+     },
+     "ha": {
+      "score": 52.08,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 65.98,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 25.17,
+      "se": null
+     },
+     "ig": {
+      "score": 30.83,
+      "se": null
+     },
+     "ha": {
+      "score": 62.17,
+      "se": null
+     },
+     "pcm": {
+      "score": 87.0,
+      "se": null
+     },
+     "sw": {
+      "score": 91.5,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 43.92,
+     "se": 2.0
+    },
+    "ig": {
+     "score": 45.79,
+     "se": 2.01
+    },
+    "ha": {
+     "score": 57.05,
+     "se": 1.96
+    },
+    "pcm": {
+     "score": 79.44,
+     "se": 2.1
+    },
+    "sw": {
+     "score": 73.98,
+     "se": 1.7
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 56.67,
+     "se": 3.01
+    },
+    "reasoning": {
+     "score": 55.38,
+     "se": 3.0
+    },
+    "understanding": {
+     "score": 65.31,
+     "se": 1.98
+    },
+    "translation": {
+     "score": 47.8,
+     "se": null
+    },
+    "writing": {
+     "score": 59.33,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 60.04,
+    "se": 0.88
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.5367,
+    "cost_per_1k": 0.2684,
+    "thinking_per_item": 0.0,
+    "output_per_item": 219.6,
+    "no_answer_pct": 2.4
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.0067,
+     "fluency": 2.0,
+     "correctness": 2.4,
+     "naturalness": 1.62,
+     "lang_match": 0.98,
+     "tone_ratio": 0.7618,
+     "human": null
+    },
+    "ig": {
+     "judge": 2.2333,
+     "fluency": 2.16,
+     "correctness": 2.74,
+     "naturalness": 1.8,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 3.4867,
+     "fluency": 3.36,
+     "correctness": 4.24,
+     "naturalness": 2.86,
+     "lang_match": 0.94,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.48,
+     "fluency": 4.3,
+     "correctness": 4.98,
+     "naturalness": 4.16,
+     "lang_match": 0.44,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.66,
+     "fluency": 4.62,
+     "correctness": 4.84,
+     "naturalness": 4.52,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 13
+  },
+  {
+   "name": "qwen4-35b-a3b",
+   "label": "Qwen4 35B A3B",
+   "org": "Alibaba",
+   "slug": "qwen/qwen4-35b-a3b",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.024,
+   "price_out": 0.144,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 34.67,
+      "se": 6.65
+     },
+     "ig": {
+      "score": 49.33,
+      "se": 6.38
+     },
+     "ha": {
+      "score": 50.67,
+      "se": 6.12
+     },
+     "pcm": null,
+     "sw": {
+      "score": 62.67,
+      "se": 5.77
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 54.0,
+      "se": 6.11
+     },
+     "ig": {
+      "score": 60.5,
+      "se": 5.9
+     },
+     "ha": {
+      "score": 61.5,
+      "se": 5.78
+     },
+     "pcm": null,
+     "sw": {
+      "score": 75.5,
+      "se": 5.11
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 60.54,
+      "se": 4.64
+     },
+     "ig": {
+      "score": 52.92,
+      "se": 4.48
+     },
+     "ha": {
+      "score": 54.0,
+      "se": 4.8
+     },
+     "pcm": {
+      "score": 74.55,
+      "se": 3.98
+     },
+     "sw": {
+      "score": 62.94,
+      "se": 4.48
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 34.95,
+      "se": null
+     },
+     "ig": {
+      "score": 44.87,
+      "se": null
+     },
+     "ha": {
+      "score": 49.15,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 61.2,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 37.0,
+      "se": null
+     },
+     "ig": {
+      "score": 50.17,
+      "se": null
+     },
+     "ha": {
+      "score": 42.17,
+      "se": null
+     },
+     "pcm": {
+      "score": 90.83,
+      "se": null
+     },
+     "sw": {
+      "score": 53.33,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 44.23,
+     "se": 2.03
+    },
+    "ig": {
+     "score": 51.56,
+     "se": 1.96
+    },
+    "ha": {
+     "score": 51.5,
+     "se": 1.94
+    },
+    "pcm": {
+     "score": 82.69,
+     "se": 1.99
+    },
+    "sw": {
+     "score": 63.13,
+     "se": 1.78
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 49.34,
+     "se": 3.12
+    },
+    "reasoning": {
+     "score": 62.88,
+     "se": 2.87
+    },
+    "understanding": {
+     "score": 60.99,
+     "se": 2.01
+    },
+    "translation": {
+     "score": 47.54,
+     "se": null
+    },
+    "writing": {
+     "score": 54.7,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 58.62,
+    "se": 0.87
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0348,
+    "cost_per_1k": 0.0174,
+    "thinking_per_item": 0.0,
+    "output_per_item": 89.2,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.48,
+     "fluency": 2.36,
+     "correctness": 3.14,
+     "naturalness": 1.94,
+     "lang_match": 1.0,
+     "tone_ratio": 0.7847,
+     "human": null
+    },
+    "ig": {
+     "judge": 3.0067,
+     "fluency": 2.82,
+     "correctness": 3.64,
+     "naturalness": 2.56,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 2.6867,
+     "fluency": 2.44,
+     "correctness": 3.48,
+     "naturalness": 2.14,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.6333,
+     "fluency": 4.5,
+     "correctness": 4.88,
+     "naturalness": 4.52,
+     "lang_match": 0.8,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 3.1333,
+     "fluency": 2.8,
+     "correctness": 3.96,
+     "naturalness": 2.64,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 13
+  },
+  {
+   "name": "nllb-200-3.3b",
+   "label": "NLLB-200 3.3B",
+   "org": "Meta",
+   "slug": "nllb-200-3.3b",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": null,
+     "ig": null,
+     "ha": null,
+     "pcm": null,
+     "sw": null
+    },
+    "reasoning": {
+     "yo": null,
+     "ig": null,
+     "ha": null,
+     "pcm": null,
+     "sw": null
+    },
+    "understanding": {
+     "yo": null,
+     "ig": null,
+     "ha": null,
+     "pcm": null,
+     "sw": null
+    },
+    "translation": {
+     "yo": {
+      "score": 35.46,
+      "se": null
+     },
+     "ig": {
+      "score": 52.37,
+      "se": null
+     },
+     "ha": {
+      "score": 56.46,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 63.31,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": null,
+     "ig": null,
+     "ha": null,
+     "pcm": null,
+     "sw": null
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 35.46,
+     "se": null
+    },
+    "ig": {
+     "score": 52.37,
+     "se": null
+    },
+    "ha": {
+     "score": 56.46,
+     "se": null
+    },
+    "pcm": null,
+    "sw": {
+     "score": 63.31,
+     "se": null
+    }
+   },
+   "groups": {
+    "knowledge": null,
+    "reasoning": null,
+    "understanding": null,
+    "translation": {
+     "score": 51.9,
+     "se": null
+    },
+    "writing": null
+   },
+   "overall": {
+    "score": 51.9,
+    "se": null
+   },
+   "usage": {
+    "items": 200,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 39.3,
+    "no_answer_pct": 0.0
+   },
+   "writing": {
+    "yo": {
+     "judge": null,
+     "fluency": null,
+     "correctness": null,
+     "naturalness": null,
+     "lang_match": null,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ig": {
+     "judge": null,
+     "fluency": null,
+     "correctness": null,
+     "naturalness": null,
+     "lang_match": null,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": null,
+     "fluency": null,
+     "correctness": null,
+     "naturalness": null,
+     "lang_match": null,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": null,
+     "fluency": null,
+     "correctness": null,
+     "naturalness": null,
+     "lang_match": null,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": null,
+     "fluency": null,
+     "correctness": null,
+     "naturalness": null,
+     "lang_match": null,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 15
+  },
+  {
+   "name": "gemma-4-e4b",
+   "label": "Gemma 4 E4B",
+   "org": "Google",
+   "slug": "gemma4:e4b",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 26.67,
+      "se": 6.23
+     },
+     "ig": {
+      "score": 34.67,
+      "se": 6.6
+     },
+     "ha": {
+      "score": 54.67,
+      "se": 6.29
+     },
+     "pcm": null,
+     "sw": {
+      "score": 77.33,
+      "se": 4.99
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 35.0,
+      "se": 5.29
+     },
+     "ig": {
+      "score": 35.0,
+      "se": 5.64
+     },
+     "ha": {
+      "score": 52.5,
+      "se": 6.13
+     },
+     "pcm": null,
+     "sw": {
+      "score": 69.5,
+      "se": 5.51
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 64.76,
+      "se": 4.45
+     },
+     "ig": {
+      "score": 50.49,
+      "se": 4.81
+     },
+     "ha": {
+      "score": 57.77,
+      "se": 4.7
+     },
+     "pcm": {
+      "score": 67.69,
+      "se": 4.39
+     },
+     "sw": {
+      "score": 56.16,
+      "se": 4.67
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 27.14,
+      "se": null
+     },
+     "ig": {
+      "score": 29.21,
+      "se": null
+     },
+     "ha": {
+      "score": 43.44,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 60.25,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 17.67,
+      "se": null
+     },
+     "ig": {
+      "score": 5.17,
+      "se": null
+     },
+     "ha": {
+      "score": 44.33,
+      "se": null
+     },
+     "pcm": {
+      "score": 80.17,
+      "se": null
+     },
+     "sw": {
+      "score": 76.33,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 34.25,
+     "se": 1.86
+    },
+    "ig": {
+     "score": 30.91,
+     "se": 1.99
+    },
+    "ha": {
+     "score": 50.54,
+     "se": 1.99
+    },
+    "pcm": {
+     "score": 73.93,
+     "se": 2.19
+    },
+    "sw": {
+     "score": 67.91,
+     "se": 1.76
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 48.34,
+     "se": 3.03
+    },
+    "reasoning": {
+     "score": 48.0,
+     "se": 2.83
+    },
+    "understanding": {
+     "score": 59.37,
+     "se": 2.06
+    },
+    "translation": {
+     "score": 40.01,
+     "se": null
+    },
+    "writing": {
+     "score": 44.73,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 51.51,
+    "se": 0.88
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 654.3,
+    "no_answer_pct": 0.45
+   },
+   "writing": {
+    "yo": {
+     "judge": 1.7067,
+     "fluency": 1.8,
+     "correctness": 2.14,
+     "naturalness": 1.18,
+     "lang_match": 0.96,
+     "tone_ratio": 0.7532,
+     "human": null
+    },
+    "ig": {
+     "judge": 1.2067,
+     "fluency": 1.1,
+     "correctness": 1.48,
+     "naturalness": 1.04,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 2.7733,
+     "fluency": 2.62,
+     "correctness": 3.56,
+     "naturalness": 2.14,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 4.2067,
+     "fluency": 3.98,
+     "correctness": 4.9,
+     "naturalness": 3.74,
+     "lang_match": 0.2,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.0533,
+     "fluency": 3.88,
+     "correctness": 4.62,
+     "naturalness": 3.66,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 51.66,
+     "se": 0.98
+    },
+    "heldout": {
+     "score": 51.81,
+     "se": 1.85
+    }
+   },
+   "rank": 15
+  },
+  {
+   "name": "tiny-aya-earth",
+   "label": "Tiny Aya Earth",
+   "org": "Cohere",
+   "slug": "tiny-aya-earth",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 26.67,
+      "se": 6.6
+     },
+     "ig": {
+      "score": 41.33,
+      "se": 6.48
+     },
+     "ha": {
+      "score": 46.67,
+      "se": 6.51
+     },
+     "pcm": null,
+     "sw": {
+      "score": 56.0,
+      "se": 6.1
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 29.0,
+      "se": 6.29
+     },
+     "ig": {
+      "score": 32.5,
+      "se": 6.26
+     },
+     "ha": {
+      "score": 29.0,
+      "se": 6.32
+     },
+     "pcm": null,
+     "sw": {
+      "score": 38.5,
+      "se": 6.37
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 48.7,
+      "se": 4.63
+     },
+     "ig": {
+      "score": 38.2,
+      "se": 4.64
+     },
+     "ha": {
+      "score": 52.18,
+      "se": 4.78
+     },
+     "pcm": {
+      "score": 61.06,
+      "se": 4.55
+     },
+     "sw": {
+      "score": 47.32,
+      "se": 4.39
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 31.17,
+      "se": null
+     },
+     "ig": {
+      "score": 42.08,
+      "se": null
+     },
+     "ha": {
+      "score": 48.93,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 59.3,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 34.33,
+      "se": null
+     },
+     "ig": {
+      "score": 54.5,
+      "se": null
+     },
+     "ha": {
+      "score": 60.0,
+      "se": null
+     },
+     "pcm": {
+      "score": 29.17,
+      "se": null
+     },
+     "sw": {
+      "score": 73.33,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 33.97,
+     "se": 2.05
+    },
+    "ig": {
+     "score": 41.72,
+     "se": 2.03
+    },
+    "ha": {
+     "score": 47.36,
+     "se": 2.05
+    },
+    "pcm": {
+     "score": 45.12,
+     "se": 2.27
+    },
+    "sw": {
+     "score": 54.89,
+     "se": 1.97
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 42.67,
+     "se": 3.21
+    },
+    "reasoning": {
+     "score": 32.25,
+     "se": 3.16
+    },
+    "understanding": {
+     "score": 49.49,
+     "se": 2.06
+    },
+    "translation": {
+     "score": 45.37,
+     "se": null
+    },
+    "writing": {
+     "score": 50.27,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 44.61,
+    "se": 0.93
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 105.2,
+    "no_answer_pct": 0.8
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.3733,
+     "fluency": 2.62,
+     "correctness": 2.68,
+     "naturalness": 1.82,
+     "lang_match": 0.94,
+     "tone_ratio": 0.7697,
+     "human": null
+    },
+    "ig": {
+     "judge": 3.18,
+     "fluency": 3.4,
+     "correctness": 3.36,
+     "naturalness": 2.78,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 3.4,
+     "fluency": 3.6,
+     "correctness": 3.62,
+     "naturalness": 2.98,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 2.1667,
+     "fluency": 1.22,
+     "correctness": 4.14,
+     "naturalness": 1.14,
+     "lang_match": 0.08,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 3.9333,
+     "fluency": 3.98,
+     "correctness": 4.24,
+     "naturalness": 3.58,
+     "lang_match": 0.96,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 45.03,
+     "se": 1.03
+    },
+    "heldout": {
+     "score": 44.15,
+     "se": 2.02
+    }
+   },
+   "rank": 17
+  },
+  {
+   "name": "command-a-plus",
+   "label": "Command A+",
+   "org": "Cohere",
+   "slug": "cohere/command-a-plus",
+   "open_weights": false,
+   "thinking": true,
+   "price_in": 0.3,
+   "price_out": 1.5,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 37.33,
+      "se": 6.62
+     },
+     "ig": {
+      "score": 34.67,
+      "se": 6.65
+     },
+     "ha": {
+      "score": 30.67,
+      "se": 6.66
+     },
+     "pcm": null,
+     "sw": {
+      "score": 72.0,
+      "se": 5.43
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 32.0,
+      "se": 6.01
+     },
+     "ig": {
+      "score": 32.5,
+      "se": 5.3
+     },
+     "ha": {
+      "score": 22.0,
+      "se": 6.15
+     },
+     "pcm": null,
+     "sw": {
+      "score": 60.0,
+      "se": 5.96
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 59.97,
+      "se": 4.68
+     },
+     "ig": {
+      "score": 51.62,
+      "se": 4.76
+     },
+     "ha": {
+      "score": 48.46,
+      "se": 4.9
+     },
+     "pcm": {
+      "score": 62.31,
+      "se": 4.55
+     },
+     "sw": {
+      "score": 64.56,
+      "se": 4.51
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 25.0,
+      "se": null
+     },
+     "ig": {
+      "score": 31.06,
+      "se": null
+     },
+     "ha": {
+      "score": 23.61,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 55.1,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 21.5,
+      "se": null
+     },
+     "ig": {
+      "score": 7.67,
+      "se": null
+     },
+     "ha": {
+      "score": 1.0,
+      "se": null
+     },
+     "pcm": {
+      "score": 42.0,
+      "se": null
+     },
+     "sw": {
+      "score": 40.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 35.16,
+     "se": 2.02
+    },
+    "ig": {
+     "score": 31.5,
+     "se": 1.95
+    },
+    "ha": {
+     "score": 25.15,
+     "se": 2.06
+    },
+    "pcm": {
+     "score": 52.16,
+     "se": 2.27
+    },
+    "sw": {
+     "score": 58.37,
+     "se": 1.85
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 43.67,
+     "se": 3.18
+    },
+    "reasoning": {
+     "score": 36.62,
+     "se": 2.93
+    },
+    "understanding": {
+     "score": 57.38,
+     "se": 2.09
+    },
+    "translation": {
+     "score": 33.69,
+     "se": null
+    },
+    "writing": {
+     "score": 22.47,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 40.47,
+    "se": 0.91
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 2.1527,
+    "cost_per_1k": 1.0763,
+    "thinking_per_item": 580.7,
+    "output_per_item": 685.7,
+    "no_answer_pct": 3.6
+   },
+   "writing": {
+    "yo": {
+     "judge": 1.86,
+     "fluency": 1.78,
+     "correctness": 2.42,
+     "naturalness": 1.38,
+     "lang_match": 0.92,
+     "tone_ratio": 0.0492,
+     "human": null
+    },
+    "ig": {
+     "judge": 1.3067,
+     "fluency": 1.38,
+     "correctness": 1.5,
+     "naturalness": 1.04,
+     "lang_match": 0.74,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 1.04,
+     "fluency": 1.0,
+     "correctness": 1.12,
+     "naturalness": 1.0,
+     "lang_match": 0.36,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 2.68,
+     "fluency": 1.64,
+     "correctness": 4.86,
+     "naturalness": 1.54,
+     "lang_match": 0.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 2.6067,
+     "fluency": 2.5,
+     "correctness": 3.26,
+     "naturalness": 2.06,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": null,
+    "heldout": null
+   },
+   "rank": 18
+  },
+  {
+   "name": "n-atlas",
+   "label": "N-ATLaS",
+   "org": "Awarri",
+   "slug": "n-atlas",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 21.33,
+      "se": 6.55
+     },
+     "ig": {
+      "score": 24.0,
+      "se": 6.6
+     },
+     "ha": {
+      "score": 44.0,
+      "se": 6.44
+     },
+     "pcm": null,
+     "sw": {
+      "score": 18.67,
+      "se": 6.44
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 29.5,
+      "se": 6.32
+     },
+     "ig": {
+      "score": 29.5,
+      "se": 6.32
+     },
+     "ha": {
+      "score": 35.0,
+      "se": 6.37
+     },
+     "pcm": null,
+     "sw": {
+      "score": 10.5,
+      "se": 5.77
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 58.09,
+      "se": 4.36
+     },
+     "ig": {
+      "score": 44.94,
+      "se": 4.74
+     },
+     "ha": {
+      "score": 50.05,
+      "se": 4.83
+     },
+     "pcm": {
+      "score": 45.62,
+      "se": 4.69
+     },
+     "sw": {
+      "score": 53.45,
+      "se": 4.77
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 32.65,
+      "se": null
+     },
+     "ig": {
+      "score": 43.93,
+      "se": null
+     },
+     "ha": {
+      "score": 51.94,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 31.22,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 46.5,
+      "se": null
+     },
+     "ig": {
+      "score": 53.17,
+      "se": null
+     },
+     "ha": {
+      "score": 62.0,
+      "se": null
+     },
+     "pcm": {
+      "score": 14.17,
+      "se": null
+     },
+     "sw": {
+      "score": 3.06,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 37.61,
+     "se": 2.02
+    },
+    "ig": {
+     "score": 39.11,
+     "se": 2.06
+    },
+    "ha": {
+     "score": 48.6,
+     "se": 2.05
+    },
+    "pcm": {
+     "score": 29.89,
+     "se": 2.35
+    },
+    "sw": {
+     "score": 23.38,
+     "se": 1.98
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 27.0,
+     "se": 3.25
+    },
+    "reasoning": {
+     "score": 26.12,
+     "se": 3.1
+    },
+    "understanding": {
+     "score": 50.43,
+     "se": 2.09
+    },
+    "translation": {
+     "score": 39.94,
+     "se": null
+    },
+    "writing": {
+     "score": 35.78,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 35.72,
+    "se": 0.94
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 146.2,
+    "no_answer_pct": 1.5
+   },
+   "writing": {
+    "yo": {
+     "judge": 2.86,
+     "fluency": 2.72,
+     "correctness": 3.54,
+     "naturalness": 2.32,
+     "lang_match": 1.0,
+     "tone_ratio": 0.3276,
+     "human": null
+    },
+    "ig": {
+     "judge": 3.1267,
+     "fluency": 3.28,
+     "correctness": 3.48,
+     "naturalness": 2.62,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 3.48,
+     "fluency": 3.38,
+     "correctness": 4.12,
+     "naturalness": 2.94,
+     "lang_match": 0.92,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 1.5667,
+     "fluency": 1.0,
+     "correctness": 2.7,
+     "naturalness": 1.0,
+     "lang_match": 0.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 1.1224,
+     "fluency": 1.0,
+     "correctness": 1.3673,
+     "naturalness": 1.0,
+     "lang_match": 0.18,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 36.18,
+     "se": 1.04
+    },
+    "heldout": {
+     "score": 33.76,
+     "se": 2.06
+    }
+   },
+   "rank": 19
+  },
+  {
+   "name": "sunflower-32b",
+   "label": "Sunflower 32B",
+   "org": "Sunbird",
+   "slug": "sunflower-32b",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 3.33,
+      "se": 5.82
+     },
+     "ig": {
+      "score": 13.33,
+      "se": 6.35
+     },
+     "ha": {
+      "score": 12.0,
+      "se": 6.31
+     },
+     "pcm": null,
+     "sw": {
+      "score": 41.33,
+      "se": 6.53
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 8.0,
+      "se": 5.46
+     },
+     "ig": {
+      "score": 13.0,
+      "se": 5.48
+     },
+     "ha": {
+      "score": 5.5,
+      "se": 5.33
+     },
+     "pcm": null,
+     "sw": {
+      "score": 48.5,
+      "se": 6.28
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 31.4,
+      "se": 4.23
+     },
+     "ig": {
+      "score": 31.42,
+      "se": 4.34
+     },
+     "ha": {
+      "score": 25.93,
+      "se": 4.71
+     },
+     "pcm": {
+      "score": 43.91,
+      "se": 4.41
+     },
+     "sw": {
+      "score": 44.86,
+      "se": 4.8
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 10.79,
+      "se": null
+     },
+     "ig": {
+      "score": 14.71,
+      "se": null
+     },
+     "ha": {
+      "score": 16.01,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 61.37,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 0.5,
+      "se": null
+     },
+     "ig": {
+      "score": 0.67,
+      "se": null
+     },
+     "ha": {
+      "score": 1.67,
+      "se": null
+     },
+     "pcm": {
+      "score": 4.33,
+      "se": null
+     },
+     "sw": {
+      "score": 82.17,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 10.8,
+     "se": 1.81
+    },
+    "ig": {
+     "score": 14.63,
+     "se": 1.89
+    },
+    "ha": {
+     "score": 12.22,
+     "se": 1.9
+    },
+    "pcm": {
+     "score": 24.12,
+     "se": 2.21
+    },
+    "sw": {
+     "score": 55.65,
+     "se": 2.05
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 17.5,
+     "se": 3.13
+    },
+    "reasoning": {
+     "score": 18.75,
+     "se": 2.82
+    },
+    "understanding": {
+     "score": 35.5,
+     "se": 2.01
+    },
+    "translation": {
+     "score": 25.72,
+     "se": null
+    },
+    "writing": {
+     "score": 17.87,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 23.48,
+    "se": 0.88
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 151.8,
+    "no_answer_pct": 1.4
+   },
+   "writing": {
+    "yo": {
+     "judge": 1.02,
+     "fluency": 1.0,
+     "correctness": 1.06,
+     "naturalness": 1.0,
+     "lang_match": 0.02,
+     "tone_ratio": 0.0252,
+     "human": null
+    },
+    "ig": {
+     "judge": 1.0267,
+     "fluency": 1.0,
+     "correctness": 1.08,
+     "naturalness": 1.0,
+     "lang_match": 0.3,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 1.0667,
+     "fluency": 1.0,
+     "correctness": 1.2,
+     "naturalness": 1.0,
+     "lang_match": 0.02,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 1.1733,
+     "fluency": 1.0,
+     "correctness": 1.52,
+     "naturalness": 1.0,
+     "lang_match": 0.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.2867,
+     "fluency": 4.56,
+     "correctness": 4.22,
+     "naturalness": 4.08,
+     "lang_match": 0.98,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 24.13,
+     "se": 0.99
+    },
+    "heldout": {
+     "score": 21.89,
+     "se": 1.89
+    }
+   },
+   "rank": 20
+  },
+  {
+   "name": "sunflower-14b",
+   "label": "Sunflower 14B",
+   "org": "Sunbird",
+   "slug": "sunflower-14b",
+   "open_weights": true,
+   "thinking": false,
+   "price_in": 0.0,
+   "price_out": 0.0,
+   "cells": {
+    "knowledge": {
+     "yo": {
+      "score": 0.67,
+      "se": 5.77
+     },
+     "ig": {
+      "score": 4.67,
+      "se": 5.88
+     },
+     "ha": {
+      "score": 4.0,
+      "se": 5.98
+     },
+     "pcm": null,
+     "sw": {
+      "score": 38.67,
+      "se": 6.29
+     }
+    },
+    "reasoning": {
+     "yo": {
+      "score": 3.0,
+      "se": 5.14
+     },
+     "ig": {
+      "score": 8.5,
+      "se": 5.42
+     },
+     "ha": {
+      "score": 5.0,
+      "se": 5.36
+     },
+     "pcm": null,
+     "sw": {
+      "score": 36.0,
+      "se": 6.37
+     }
+    },
+    "understanding": {
+     "yo": {
+      "score": 32.06,
+      "se": 4.24
+     },
+     "ig": {
+      "score": 27.12,
+      "se": 4.03
+     },
+     "ha": {
+      "score": 32.34,
+      "se": 4.71
+     },
+     "pcm": {
+      "score": 44.13,
+      "se": 4.41
+     },
+     "sw": {
+      "score": 48.75,
+      "se": 4.69
+     }
+    },
+    "translation": {
+     "yo": {
+      "score": 14.09,
+      "se": null
+     },
+     "ig": {
+      "score": 15.0,
+      "se": null
+     },
+     "ha": {
+      "score": 15.76,
+      "se": null
+     },
+     "pcm": null,
+     "sw": {
+      "score": 60.57,
+      "se": null
+     }
+    },
+    "writing": {
+     "yo": {
+      "score": 0.0,
+      "se": null
+     },
+     "ig": {
+      "score": 0.67,
+      "se": null
+     },
+     "ha": {
+      "score": 0.67,
+      "se": null
+     },
+     "pcm": {
+      "score": 0.67,
+      "se": null
+     },
+     "sw": {
+      "score": 79.0,
+      "se": null
+     }
+    }
+   },
+   "langs": {
+    "yo": {
+     "score": 9.96,
+     "se": 1.76
+    },
+    "ig": {
+     "score": 11.19,
+     "se": 1.79
+    },
+    "ha": {
+     "score": 11.55,
+     "se": 1.86
+    },
+    "pcm": {
+     "score": 22.4,
+     "se": 2.21
+    },
+    "sw": {
+     "score": 52.6,
+     "se": 2.02
+    }
+   },
+   "groups": {
+    "knowledge": {
+     "score": 12.0,
+     "se": 2.99
+    },
+    "reasoning": {
+     "score": 13.12,
+     "se": 2.8
+    },
+    "understanding": {
+     "score": 36.88,
+     "se": 1.98
+    },
+    "translation": {
+     "score": 26.36,
+     "se": null
+    },
+    "writing": {
+     "score": 16.2,
+     "se": null
+    }
+   },
+   "overall": {
+    "score": 21.54,
+    "se": 0.87
+   },
+   "usage": {
+    "items": 2000,
+    "cost_usd": 0.0,
+    "cost_per_1k": 0.0,
+    "thinking_per_item": 0.0,
+    "output_per_item": 88.8,
+    "no_answer_pct": 0.2
+   },
+   "writing": {
+    "yo": {
+     "judge": 1.0,
+     "fluency": 1.0,
+     "correctness": 1.0,
+     "naturalness": 1.0,
+     "lang_match": 0.06,
+     "tone_ratio": 0.0207,
+     "human": null
+    },
+    "ig": {
+     "judge": 1.0267,
+     "fluency": 1.0,
+     "correctness": 1.08,
+     "naturalness": 1.0,
+     "lang_match": 0.44,
+     "tone_ratio": null,
+     "human": null
+    },
+    "ha": {
+     "judge": 1.0267,
+     "fluency": 1.0,
+     "correctness": 1.08,
+     "naturalness": 1.0,
+     "lang_match": 0.06,
+     "tone_ratio": null,
+     "human": null
+    },
+    "pcm": {
+     "judge": 1.0267,
+     "fluency": 1.0,
+     "correctness": 1.08,
+     "naturalness": 1.0,
+     "lang_match": 0.0,
+     "tone_ratio": null,
+     "human": null
+    },
+    "sw": {
+     "judge": 4.16,
+     "fluency": 4.5,
+     "correctness": 3.98,
+     "naturalness": 4.0,
+     "lang_match": 1.0,
+     "tone_ratio": null,
+     "human": null
+    }
+   },
+   "splits": {
+    "public": {
+     "score": 21.61,
+     "se": 0.97
+    },
+    "heldout": {
+     "score": 22.36,
+     "se": 1.86
+    }
+   },
+   "rank": 20
+  }
+ ]
+}

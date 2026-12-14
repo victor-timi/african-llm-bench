@@ -1,0 +1,58 @@
+name: Request a model
+description: Ask for a model to be added to the benchmark.
+title: "Model request: "
+labels: ["model request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each model added is run on every task and language, so a request needs enough detail to find the exact model and its price.
+  - type: input
+    id: model
+    attributes:
+      label: Model name
+      description: The exact name and size, as the maker publishes it.
+      placeholder: Example Model 70B Instruct
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Maker
+      description: The company, lab or community that trained it.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The model card, Hugging Face page or OpenRouter page.
+      placeholder: https://huggingface.co/...
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Open or closed
+      description: Open means the weights can be downloaded.
+      options:
+        - Open weights
+        - Closed, available through an API
+    validations:
+      required: true
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: Languages it claims to support
+      description: Tick the ones the maker names. Leave all empty if it names none.
+      options:
+        - label: Yorùbá
+        - label: Igbo
+        - label: Hausa
+        - label: Nigerian Pidgin
+        - label: Kiswahili
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: Anything that helps, such as training data in these languages or a published result.

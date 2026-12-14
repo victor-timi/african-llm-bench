@@ -1,0 +1,5 @@
+{
+  "n-atlas": "n-atlas: cannot reach http://localhost:11434/v1/chat/completions: timed out",
+  "sunflower-14b": "sunflower-14b: cannot reach http://localhost:11434/v1/chat/completions: timed out",
+  "sunflower-32b": "sunflower-32b: cannot reach http://localhost:11434/v1/chat/completions: timed out"
+}

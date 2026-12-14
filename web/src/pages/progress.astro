@@ -1,0 +1,8 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+import { ProgressPanel } from "@/components/progress/ProgressPanel";
+import { loadHistory, loadLeaderboard } from "@/lib/data";
+const data = loadLeaderboard();
+const history = loadHistory();
+---
+<TextPage view="progress">{data && <ProgressPanel client:load history={history} data={data} />}</TextPage>

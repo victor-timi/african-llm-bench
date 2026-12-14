@@ -1,0 +1,10 @@
+{
+  "model": "kimi-k3.1-pro",
+  "label": "Kimi K3.1 Pro",
+  "org": "Moonshot AI",
+  "open_weights": true,
+  "status": "pending",
+  "method": "api",
+  "sentences": 200,
+  "note": "needs the paid count (--confirm)"
+}

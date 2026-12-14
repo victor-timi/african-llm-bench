@@ -1,0 +1,7 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+import { CostChooser } from "@/components/cost/CostChooser";
+import { loadLeaderboard } from "@/lib/data";
+const data = loadLeaderboard();
+---
+<TextPage view="cost">{data && <CostChooser client:load data={data} />}</TextPage>

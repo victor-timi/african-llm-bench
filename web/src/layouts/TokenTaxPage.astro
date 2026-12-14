@@ -1,0 +1,23 @@
+---
+import SectionPage from "@/layouts/SectionPage.astro";
+import SectionTitleBar from "@/components/section/SectionTitleBar.astro";
+import { TaxScoreboard } from "@/components/tokentax/TaxScoreboard";
+import { TAX_VIEWS, type TaxView } from "@/components/tokentax/views";
+import { copy, fill } from "@/copy/en";
+import { formatDate } from "@/lib/format";
+import { loadTokenTax } from "@/lib/tokenTax";
+interface Props { view: TaxView }
+const { view } = Astro.props;
+const data = loadTokenTax();
+const current = TAX_VIEWS.find((v) => v.key === view);
+const title = view === "leaderboard" ? copy.tokenTax.pageTitle : fill(copy.tokenTax.viewTitle, { view: current?.label ?? "" });
+const badge = fill(copy.tokenTax.counted, { date: data?.date ? formatDate(data.date) : "" });
+---
+<SectionPage nav="tokens" title={title} views={TAX_VIEWS} view={view} root="token-tax/" tabsLabel={copy.tokenTax.views} ready={Boolean(data)}>
+  {data && (
+    <SectionTitleBar slot="hero" badge={badge} title={copy.tokenTax.title} lead={copy.tokenTax.lead} docs="docs/token-tax/">
+      <TaxScoreboard client:visible transition:persist="tax-scoreboard" data={data} />
+    </SectionTitleBar>
+  )}
+  <slot />
+</SectionPage>

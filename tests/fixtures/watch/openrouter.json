@@ -1,0 +1,16 @@
+{"data": [
+ {"id": "z-ai/glm-5.3", "name": "Z.ai: GLM 5.3", "created": 1796000000, "context_length": 200000, "hugging_face_id": "zai-org/GLM-5.3",
+  "pricing": {"prompt": "0.00000007", "completion": "0.0000014"}, "architecture": {"output_modalities": ["text"]}},
+ {"id": "z-ai/glm-5.4", "name": "Z.ai: GLM 5.4", "created": 1797200000, "context_length": 262144, "hugging_face_id": "zai-org/GLM-5.4",
+  "pricing": {"prompt": "0.0000001", "completion": "0.0000016"}, "architecture": {"output_modalities": ["text"]}},
+ {"id": "openai/gpt-6.3-astra", "name": "OpenAI: GPT-6.3 Astra", "created": 1797100000, "context_length": 1050000, "hugging_face_id": null,
+  "pricing": {"prompt": "0.000008", "completion": "0.00004"}, "architecture": {"output_modalities": ["text"]}},
+ {"id": "openai/gpt-6.3-astra:batch", "name": "OpenAI: GPT-6.3 Astra (batch)", "created": 1797100000, "hugging_face_id": null,
+  "pricing": {"prompt": "0.000004", "completion": "0.00002"}, "architecture": {"output_modalities": ["text"]}},
+ {"id": "~google/gemini-latest", "name": "Google: Gemini Latest", "created": 1797100000, "hugging_face_id": null,
+  "pricing": {"prompt": "0.000001", "completion": "0.000004"}, "architecture": {"output_modalities": ["text"]}},
+ {"id": "google/image-maker", "name": "Google: Image Maker", "created": 1797100000, "hugging_face_id": null,
+  "pricing": {"prompt": "0.000001", "completion": "0.000004"}, "architecture": {"output_modalities": ["image", "text"]}},
+ {"id": "acme/old-model", "name": "Acme: Old Model", "created": 1700000000, "hugging_face_id": null,
+  "pricing": {"prompt": "0.000001", "completion": "0.000002"}, "architecture": {"output_modalities": ["text"]}}
+]}

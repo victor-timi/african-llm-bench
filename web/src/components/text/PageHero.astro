@@ -1,0 +1,27 @@
+---
+import { Badge } from "@/components/Badge";
+import { SubscribeBox } from "@/components/subscribe/SubscribeBox";
+import { SUBSCRIBE_PREVIEW, SUBSCRIBE_URL } from "@/lib/subscribe";
+import { copy } from "@/copy/en";
+interface Props { badge: string; title: string; lead: string; /** The Methodology link, under the site base. */ docs?: string }
+const { badge, title, lead, docs = "docs/" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const BOOK = "M2.5 4.5h4.5a1 1 0 011 1v7a1.5 1.5 0 00-1.5-1.5H2.5zM13.5 4.5H9a1 1 0 00-1 1v7a1.5 1.5 0 011.5-1.5h4z";
+---
+<div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,30rem)] lg:items-center lg:gap-16">
+  <div class="flex min-w-0 flex-col gap-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <Badge tone="accent" icon="clock">{badge}</Badge>
+      <a href={`${base}${docs}`}
+        class="fx flex h-8 items-center gap-1.5 rounded-full bg-raised px-3 text-sm font-semibold text-fg outline-none hover:bg-raised-2 focus-visible:bg-raised-2">
+        <svg viewBox="0 0 16 16" class="size-4 text-accent" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={BOOK} /></svg>
+        {copy.text.measured}
+      </a>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h1 class="display-2">{title}</h1>
+      <p class="lede">{lead}</p>
+    </div>
+  </div>
+  {(SUBSCRIBE_URL || SUBSCRIBE_PREVIEW) && <SubscribeBox client:load transition:persist="subscribe-top" url={SUBSCRIBE_URL} />}
+</div>

@@ -1,0 +1,30 @@
+---
+import Sidebar from "@/components/docs/Sidebar.astro";
+import DocIcon from "@/components/docs/DocIcon.astro";
+import type { DocEntry } from "@/components/docs/docsNav";
+import { copy } from "@/copy/en";
+interface Props { entries: DocEntry[]; entry: DocEntry }
+const { entries, entry } = Astro.props;
+---
+<details data-docs-menu class="group relative z-30 mb-8 lg:hidden">
+  <summary class="rule-top fx flex cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-raised focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+    <span class="tile grid size-9 flex-none place-items-center rounded-control"><DocIcon name={entry.data.icon} class="size-4" /></span>
+    <span class="flex min-w-0 flex-1 flex-col">
+      <span class="text-sm text-fg-muted">{copy.docs.menu}</span>
+      <span class="font-semibold">{entry.data.title}</span>
+    </span>
+    <span class="grid size-7 flex-none place-items-center rounded-full bg-raised-2 text-fg-muted transition-[background-color,color,rotate] duration-(--dur-base) ease-out-soft group-hover:bg-accent-fill group-hover:text-on-accent group-open:rotate-180 group-open:bg-accent-fill group-open:text-on-accent">
+      <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+    </span>
+  </summary>
+  <div data-sheet-scrim class="fixed inset-0 z-40 bg-(--color-scrim) backdrop-blur-sm md:hidden" aria-hidden="true" />
+  <div data-sheet class="menu-pop panel absolute inset-x-0 top-full z-50 mt-2 flex max-h-[70vh] flex-col overflow-hidden shadow-[var(--shadow-float)] max-md:fixed max-md:top-auto max-md:bottom-0 max-md:mt-0 max-md:max-h-[80vh] max-md:rounded-b-none max-md:rounded-t-[26px] max-md:pb-[env(safe-area-inset-bottom)]">
+    <span class="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-raised-2 md:hidden" aria-hidden="true" />
+    <p class="label mt-2 flex-none bg-sunken px-5 py-3 shadow-[inset_0_-1px_0_var(--color-line)] md:hidden">{copy.docs.menu}</p>
+    <div class="overflow-y-auto overscroll-contain p-3 [&_a]:max-md:min-h-12"><Sidebar entries={entries} current={entry.id} /></div>
+  </div>
+</details>
+<script>
+  import { bindDocsMenu } from "@/components/docs/docsMenu";
+  document.addEventListener("astro:page-load", bindDocsMenu);
+</script>

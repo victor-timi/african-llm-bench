@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily new-model watch, rendered and installed by `make watch-install`, which fills in @REPO@, @UV@ and @HOUR@. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.albench.watch</string>
+  <key>WorkingDirectory</key>
+  <string>@REPO@</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/nice</string>
+    <string>-n</string>
+    <string>19</string>
+    <string>@UV@</string>
+    <string>run</string>
+    <string>albench</string>
+    <string>watch</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>@HOUR@</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@REPO@/data/watch/watch.log</string>
+  <key>StandardErrorPath</key>
+  <string>@REPO@/data/watch/watch.log</string>
+</dict>
+</plist>

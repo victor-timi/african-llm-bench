@@ -1,0 +1,10 @@
+{
+  "model": "gemini-4-hydrogen",
+  "label": "Gemini 4 Hydrogen",
+  "org": "Google",
+  "open_weights": false,
+  "status": "pending",
+  "method": "api",
+  "sentences": 200,
+  "note": "needs the paid count (--confirm)"
+}

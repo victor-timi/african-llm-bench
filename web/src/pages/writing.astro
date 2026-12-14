@@ -1,0 +1,7 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+import { WritingPanel } from "@/components/WritingPanel";
+import { loadLeaderboard } from "@/lib/data";
+const data = loadLeaderboard();
+---
+<TextPage view="writing">{data && <WritingPanel client:load data={data} />}</TextPage>

@@ -1,0 +1,15 @@
+---
+import { copy } from "@/copy/en";
+interface Props { preview: boolean }
+const { preview } = Astro.props;
+---
+<div id="charts" data-reveal class="flex scroll-mt-28 flex-col gap-8">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <span class="font-mono text-sm tracking-[0.08em] text-fg-faint uppercase">{copy.hero.windowPath}</span>
+    <span class:list={["inline-flex h-7 items-center gap-2 rounded-full px-3 text-sm font-medium", preview ? "bg-gold-soft text-gold" : "bg-ok-soft text-ok"]}>
+      <span class="size-2 rounded-full bg-current" aria-hidden="true" />
+      {preview ? copy.hero.windowPreview : copy.hero.windowLive}
+    </span>
+  </div>
+  <slot />
+</div>

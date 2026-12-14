@@ -1,0 +1,126 @@
+/* Design tokens. Light ("Atlas", a plain white page with white cards, forest ink and sand controls) is the default; [data-theme="dark"] ("Forest") overrides. One lime accent. */
+@theme static {
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-raised: #ece3d1;
+  --color-raised-2: #e2d6bf;
+  --color-sunken: #f9f4ea;
+  --color-fg: #13211a;
+  --color-fg-muted: #2d3328;
+  --color-fg-faint: #474a3c;
+  --color-line: rgb(74 56 24 / 0.13);
+  --color-line-strong: rgb(14 26 20 / 0.9);
+  --color-accent: #1f6b3a;
+  --color-accent-fill: #d4f36a;
+  --color-accent-hover: #c6ea4f;
+  --color-accent-soft: rgb(212 243 106 / 0.35);
+  --color-accent-wash: rgb(212 243 106 / 0.7);
+  --color-accent-line: rgb(58 106 18 / 0.35);
+  --color-on-accent: #11281d;
+  --color-accent-on-ink: #d4f36a; /* Accent on an ink (bg-fg) fill, e.g. the active tab number. */
+  --color-ink: #13211a; /* Fixed dark ink in both themes, for marks on lime. */
+  --color-head: #13211a; /* Table header band. */
+  --color-on-head: #f6f8f1;
+  --color-gold: #3a6a12;
+  --color-gold-soft: rgb(212 243 106 / 0.35);
+  --color-ok: #1d6b3a;
+  --color-ok-soft: rgb(29 107 58 / 0.1);
+  --color-bad: #b3261e;
+  --color-bad-soft: rgb(179 38 30 / 0.08);
+  --color-glass: rgb(255 255 255 / 0.86);
+  /* Seven-step single-hue heat scale (lime to forest), each step with an ink that clears 4.5:1 on it. */
+  --color-heat-1: #e6f7a0; --color-heat-2: #cdeb6c; --color-heat-3: #a9d64f; --color-heat-4: #74b043;
+  --color-heat-5: #2f7a35; --color-heat-6: #23683a; --color-heat-7: #123f2b;
+  --color-on-heat-1: #11281d; --color-on-heat-2: #11281d; --color-on-heat-3: #11281d; --color-on-heat-4: #11281d;
+  --color-on-heat-5: #ffffff; --color-on-heat-6: #ffffff; --color-on-heat-7: #ffffff;
+  --color-shade: rgb(74 56 24 / 0.08);
+  --color-pattern: rgb(58 106 18 / 0.12);
+  --color-scrim: rgb(8 20 14 / 0.42);
+
+  --color-series-1: #257de0;
+  --color-series-2: #a87300;
+  --color-series-3: #e0478a;
+  --color-series-4: #6a4ce2;
+  --color-series-5: #0a8698;
+  --color-series-6: #4f8f00;
+  --color-series-7: #b03aa8;
+  --color-series-8: #c8304a;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  /* Figures: the body face at weight, tabular, so every score lines up. */
+  --font-figure: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* Text in the five languages: a face that stacks dot-below and tone marks correctly. */
+  --font-african: "Noto Sans Display", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px var(--color-shade), 0 10px 28px -14px var(--color-shade);
+  --shadow-float: 0 24px 60px -16px var(--color-shade), 0 4px 12px var(--color-shade);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 560ms;
+}
+
+:root {
+  color-scheme: light;
+  /* The page background: plain white. */
+  --page-bg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: radial-gradient(60% 40% at 85% 0%, rgb(212 243 106 / 0.08), transparent 65%), linear-gradient(180deg, #0f2119, #0d1d16);
+  --color-page: #0d1d16;
+  --color-surface: #13281f;
+  --color-raised: #1a3429;
+  --color-raised-2: #224033;
+  --color-sunken: #0a1711;
+  --color-fg: #f1f5ea;
+  --color-fg-muted: #e4eadf;
+  --color-fg-faint: #cbd4c6;
+  --color-line: rgb(241 245 234 / 0.1);
+  --color-line-strong: rgb(241 245 234 / 0.8);
+  --color-accent: #d4f36a;
+  --color-accent-fill: #d4f36a;
+  --color-accent-hover: #e0f88c;
+  --color-accent-soft: rgb(212 243 106 / 0.14);
+  --color-accent-wash: rgb(212 243 106 / 0.4);
+  --color-accent-line: rgb(212 243 106 / 0.4);
+  --color-on-accent: #0d1d16;
+  --color-accent-on-ink: #1f6b3a;
+  --color-head: #050d09;
+  --color-on-head: #f1f5ea;
+  --color-gold: #d4f36a;
+  --color-gold-soft: rgb(212 243 106 / 0.14);
+  --color-ok: #8fdca8;
+  --color-ok-soft: rgb(143 220 168 / 0.14);
+  --color-bad: #ff9585;
+  --color-bad-soft: rgb(255 149 133 / 0.14);
+  --color-glass: rgb(13 29 22 / 0.86);
+  --color-heat-1: #1f4a33; --color-heat-2: #2f6a3a; --color-heat-3: #3a7834; --color-heat-4: #74a93f;
+  --color-heat-5: #9fc848; --color-heat-6: #c2e25a; --color-heat-7: #ddf58a;
+  --color-on-heat-1: #ffffff; --color-on-heat-2: #ffffff; --color-on-heat-3: #ffffff; --color-on-heat-4: #0d1d16;
+  --color-on-heat-5: #0d1d16; --color-on-heat-6: #0d1d16; --color-on-heat-7: #0d1d16;
+  --color-shade: rgb(0 0 0 / 0.4);
+  --color-pattern: rgb(212 243 106 / 0.08);
+
+  --color-series-1: #338ced;
+  --color-series-2: #d28e05;
+  --color-series-3: #e24d8b;
+  --color-series-4: #9887ef;
+  --color-series-5: #1aa9bd;
+  --color-series-6: #6fae1f;
+  --color-series-7: #d65fd0;
+  --color-series-8: #ee6273;
+
+  --shadow-card: 0 1px 2px var(--color-shade), 0 14px 36px -14px var(--color-shade);
+  --shadow-float: 0 28px 70px -18px var(--color-shade), 0 4px 14px var(--color-shade);
+}
+
+/* Heights the pinned bars stack under. */
+:root { --nav-h: 64px; --strip-h: 60px; --tabs-h: 49px; }

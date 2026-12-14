@@ -1,0 +1,16 @@
+---
+import PageHero from "@/components/text/PageHero.astro";
+import { UpdatesTicker } from "@/components/text/UpdatesTicker";
+import updates from "@/data/updates.json";
+import { copy } from "@/copy/en";
+interface Props { badge: string; title: string; lead: string; docs?: string }
+const { badge, title, lead, docs } = Astro.props;
+---
+<div data-title-bar class="flex flex-col gap-8 pt-8 lg:pt-12">
+  <PageHero badge={badge} title={title} lead={lead} docs={docs} />
+  <slot />
+  <div class="flex min-h-[7.5rem] min-w-0 items-center gap-4 rounded-[18px] bg-sunken px-3 py-3 sm:min-h-14">
+    <span class="flex-none rounded-full bg-head px-3 py-1 text-sm font-semibold text-on-head">{copy.text.latest}</span>
+    <UpdatesTicker client:load transition:persist="updates-ticker" updates={updates} />
+  </div>
+</div>

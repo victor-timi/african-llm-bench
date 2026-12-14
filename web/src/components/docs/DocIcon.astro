@@ -1,0 +1,8 @@
+---
+import { DOC_ICONS } from "@/components/docs/icons";
+interface Props { name: string; class?: string }
+const { name, class: className = "size-4" } = Astro.props;
+---
+<svg viewBox="0 0 16 16" class={className} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={DOC_ICONS[name] ?? DOC_ICONS.tasks} />
+</svg>

@@ -1,0 +1,44 @@
+---
+import { copy } from "@/copy/en";
+const choices = [
+  { key: "system", label: copy.theme.system, icon: "M2.5 3.5h11v7h-11zM6 13.5h4M8 10.5v3" },
+  { key: "light", label: copy.theme.light, icon: "M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" },
+  { key: "dark", label: copy.theme.dark, icon: "M13 9.5A5.5 5.5 0 016.5 3a5.5 5.5 0 106.5 6.5z" },
+];
+---
+<div role="group" aria-label={copy.theme.label} class="theme-switch relative hidden grid-cols-3 rounded-full bg-raised p-1 md:grid">
+  <span class="theme-pill absolute top-1 left-1 size-8 rounded-full bg-surface shadow-card" aria-hidden="true" />
+  {choices.map((c) => (
+    <button type="button" data-theme-choice={c.key} aria-label={c.label} title={c.label} aria-pressed="false"
+      class="fx relative grid size-8 place-items-center rounded-full text-fg-faint hover:text-fg aria-pressed:text-accent">
+      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon} /></svg>
+    </button>
+  ))}
+</div>
+
+<div data-theme-menu class="relative size-10 flex-none md:hidden">
+  <div role="group" aria-label={copy.theme.label} class="theme-stack absolute top-0 left-0 z-40 flex w-10 flex-col overflow-hidden rounded-full bg-raised">
+    {choices.map((c) => (
+      <button type="button" data-theme-choice={c.key} data-theme-stack-item aria-label={c.label} title={c.label} aria-pressed="false"
+        class="theme-item fx grid size-10 aria-pressed:pb-2 flex-none place-items-center rounded-full text-fg-muted outline-none hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-fill focus-visible:ring-inset aria-pressed:text-accent">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon} /></svg>
+      </button>
+    ))}
+  </div>
+  <span class="theme-caret pointer-events-none absolute bottom-1.5 left-1/2 z-50 -translate-x-1/2 text-accent" aria-hidden="true">
+    <svg viewBox="0 0 16 6" class="h-1.5 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1.5l6 3 6-3" /></svg>
+  </span>
+</div>
+
+<style>
+  .theme-pill { transition: translate var(--dur-base) var(--ease-spring); }
+  :global(html[data-theme-pref="light"]) .theme-pill { translate: 2rem 0; }
+  :global(html[data-theme-pref="dark"]) .theme-pill { translate: 4rem 0; }
+
+  /* Phones: the current theme sits on top; opening grows the pill down to show the other two. */
+  .theme-stack { height: 2.5rem; transition: height var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out-soft), background-color var(--dur-base) var(--ease-out-soft); }
+  [data-theme-menu][data-open] .theme-stack { height: 7.5rem; background: var(--color-surface); box-shadow: var(--shadow-float); }
+  .theme-item[aria-pressed="true"] { order: -1; }
+  .theme-caret { transition: rotate var(--dur-base) var(--ease-spring), opacity var(--dur-base) var(--ease-out-soft); }
+  [data-theme-menu][data-open] .theme-caret { rotate: 180deg; opacity: 0; }
+</style>

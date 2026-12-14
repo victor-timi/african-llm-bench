@@ -1,0 +1,22 @@
+---
+---
+<!-- Runs before paint so the saved or system theme shows with no flash; reapplied after each page swap. -->
+<script is:inline>
+  (() => {
+    const read = () => { try { return localStorage.getItem("theme") || "system"; } catch { return "system"; } };
+    const query = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const pref = read();
+      const root = document.documentElement;
+      root.dataset.theme = pref === "dark" || (pref === "system" && query.matches) ? "dark" : "light";
+      root.dataset.themePref = pref;
+      root.classList.add("js");
+    };
+    apply();
+    if (!window.__themeBound) {
+      window.__themeBound = true;
+      document.addEventListener("astro:after-swap", apply);
+      query.addEventListener("change", () => { if (read() === "system") apply(); });
+    }
+  })();
+</script>

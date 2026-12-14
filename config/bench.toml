@@ -1,0 +1,374 @@
+# African LLM Bench configuration.
+#
+# Every model is reached through an OpenAI-compatible chat completions
+# endpoint. Slugs and prices were checked against openrouter.ai/api/v1/models on 2026-12-12 (Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Carbon and Haiku 5.5 added the same day); recheck before a paid run,
+# check each slug and its input and output price per million tokens on
+# https://openrouter.ai/models, then set confirmed = true on that model.
+# `albench run` refuses models that are not confirmed.
+#
+# Thinking. Each model may set `reasoning`, the OpenRouter request object
+# (https://openrouter.ai/docs/guides/best-practices/reasoning-tokens):
+#   { enabled = false }   no thinking, where the model allows it
+#   { effort = "low" }    a small thinking budget (about 20% of max_tokens)
+#   { max_tokens = 1024 } a fixed thinking budget
+#   { exclude = true }    think, but leave the thinking text out of the reply
+#   {}                    send nothing (local servers)
+# Models without one use [run].reasoning. Whether thinking can be switched off
+# comes from `reasoning.mandatory` on openrouter.ai/api/v1/models (checked 2026-12-12).
+#
+# batch = true marks a model with a batch variant on OpenRouter. `--batch`
+# sends those models through the Batch API at about half price; the rest run
+# one request at a time as usual.
+#
+# Optional per model: reasoning_tokens_per_item = <n> adds hidden thinking
+# tokens to the estimate for models that reason before answering (billed as
+# output). Measure it from a --limit 5 run: results/models.csv and every
+# item's usage record carry the reasoning tokens the provider reported.
+
+[endpoints.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+
+[endpoints.local]
+# Ollama serves an OpenAI-compatible API on /v1. For LM Studio use
+# http://localhost:1234/v1 instead.
+base_url = "http://localhost:11434/v1"
+api_key_env = "LOCAL_API_KEY"
+api_key_optional = true
+# Seconds per request. A 32B model on a laptop needs about 20 minutes to reach the
+# 8,192-token maths limit, so this must exceed that or a long answer is retried forever.
+timeout_s = 1800
+
+[endpoints.nllb]
+# ~/Models/tools/nllb_server.py: NLLB-200 behind an OpenAI-style endpoint, translation prompts only.
+base_url = "http://127.0.0.1:8007/v1"
+api_key_env = "LOCAL_API_KEY"
+api_key_optional = true
+# Seconds per request; large local models can take minutes on one long answer.
+timeout_s = 900
+
+[run]
+temperature = 0.0
+# --limit draws a random sample with a seed, the same for every model and run. The seed is private:
+# ALBENCH_SAMPLE_SEED in .env. Without it the sample uses seed 0, so public runs draw different items.
+# Spending cap: a run stops before any step that would take total OpenRouter spend past it (USD). Batches still
+# running are reserved at what their models really cost so far, plus a margin. Set ALBENCH_SPEND_CAP_USD in .env
+# (or spend_cap_usd here); a paid run without a cap is refused.
+# Thinking for models that do not set their own `reasoning`.
+reasoning = { effort = "low" }
+# Rough characters per token, used only by `albench estimate`. African
+# languages tokenise worse than English on most tokenizers, so the ratio is lower.
+chars_per_token = { en = 4.0, yo = 2.5, ig = 2.5, ha = 3.0, pcm = 3.5, sw = 3.0 }
+
+# Output limit per call by task. It covers thinking and the answer together, so
+# a model that thinks first still has room to answer; maths needs the most.
+[run.max_tokens]
+default = 4096
+afrimgsm = 8192
+writing = 6144
+
+# Output tokens expected per item, used only by `albench estimate`.
+[run.expected_output_tokens]
+afrimmlu = 8
+afrixnli = 8
+belebele = 8
+masakhanews = 8
+afrisenti = 8
+masakhaner = 60
+afrimgsm = 200
+flores = 80
+writing = 400
+judge = 120
+
+# Items per language when the dataset is not downloaded yet, used only by
+# `albench estimate`. Counts come from each dataset's test split.
+#
+# Licences: MasakhaNEWS and MasakhaNER 2.0 dataset cards state "CC 4.0
+# Non-Commercial" (their Hub metadata says afl-3.0). AfriSenti's card states
+# CC BY 4.0 (the masakhane/afrisenti metadata says cc-by-nc-sa-2.0). Treat all
+# three as research and non-commercial use only; see README.
+[run.fallback_items]
+afrimmlu = 500
+afrixnli = 600
+afrimgsm = 250
+belebele = 900
+masakhanews = 450    # 305 (pcm) to 637 (ha) articles
+afrisenti = 3700     # 748 (sw) to 5303 (ha) tweets
+masakhaner = 1850    # 1613 (pcm) to 2181 (ig) sentences
+flores = 2024   # 1012 devtest sentences, both directions
+writing = 50
+
+[judge]
+name = "gemini-3.8-flash"
+label = "Gemini 3.8 Flash"
+org = "Google"
+open_weights = false
+endpoint = "openrouter"
+slug = "google/gemini-3.8-flash"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 0.825
+output_per_million = 4.125
+confirmed = true
+
+[[models]]
+name = "kimi-k3.1-pro"
+label = "Kimi K3.1 Pro"
+org = "Moonshot AI"
+open_weights = true
+endpoint = "openrouter"
+slug = "moonshotai/kimi-k3.1-pro"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { enabled = false }
+input_per_million = 0.253
+output_per_million = 8.1
+confirmed = true
+
+[[models]]
+name = "deepseek-v4-pro"
+label = "DeepSeek V4 Pro"
+org = "DeepSeek"
+open_weights = true
+endpoint = "openrouter"
+slug = "deepseek/deepseek-v4-pro"
+reasoning = { enabled = false }
+input_per_million = 0.89
+output_per_million = 1.507
+confirmed = true
+
+[[models]]
+name = "deepseek-v4.1-flash-1214"
+label = "DeepSeek V4.1 Flash 1214"
+org = "DeepSeek"
+open_weights = true
+endpoint = "openrouter"
+slug = "deepseek/deepseek-v4.1-flash-1214"
+reasoning = { enabled = false }
+input_per_million = 0.15
+output_per_million = 0.60
+confirmed = true
+
+[[models]]
+name = "deepseek-v4-flash"
+label = "DeepSeek V4.1 Flash"
+org = "DeepSeek"
+open_weights = true
+endpoint = "openrouter"
+slug = "deepseek/deepseek-v4.1-flash"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { enabled = false }
+input_per_million = 0.05
+output_per_million = 0.48
+confirmed = true
+
+[[models]]
+name = "qwen4-35b-a3b"
+label = "Qwen4 35B A3B"
+org = "Alibaba"
+open_weights = true
+endpoint = "openrouter"
+slug = "qwen/qwen4-35b-a3b"
+reasoning = { enabled = false }
+input_per_million = 0.024
+output_per_million = 0.144
+confirmed = true
+
+[[models]]
+name = "glm-5.3"
+label = "GLM-5.3"
+org = "Z.ai"
+open_weights = true
+endpoint = "openrouter"
+slug = "z-ai/glm-5.3"
+batch = false                      # openrouter fails glm batches at the provider, so it is asked one by one
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 0.0697
+output_per_million = 1.4
+confirmed = true
+
+[[models]]
+name = "mimo-v2.6-pro"
+label = "MiMo V2.6 Pro"
+org = "Xiaomi"
+open_weights = true
+endpoint = "openrouter"
+slug = "xiaomi/mimo-v2.6-pro"
+reasoning = { enabled = false }
+input_per_million = 0.435
+output_per_million = 0.87
+confirmed = true
+
+[[models]]
+name = "claude-haiku-5.5"
+label = "Claude Haiku 5.5"
+org = "Anthropic"
+open_weights = false
+endpoint = "openrouter"
+slug = "anthropic/claude-haiku-5.5"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { enabled = false }
+input_per_million = 0.1
+output_per_million = 0.5
+confirmed = true
+
+[[models]]
+name = "claude-sonnet-5.5"
+label = "Claude Sonnet 5.5"
+org = "Anthropic"
+open_weights = false
+endpoint = "openrouter"
+slug = "anthropic/claude-sonnet-5.5"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 2.0
+output_per_million = 10.0
+confirmed = true
+
+[[models]]
+name = "gpt-6.2-sol"
+label = "GPT-6.2 Sol"
+org = "OpenAI"
+open_weights = false
+endpoint = "openrouter"
+slug = "openai/gpt-6.2-sol"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 2.0
+output_per_million = 10.0
+confirmed = true
+
+[[models]]
+name = "gemini-4-hydrogen"
+label = "Gemini 4 Hydrogen"
+org = "Google"
+open_weights = false
+endpoint = "openrouter"
+slug = "google/gemini-4-hydrogen"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 1.5
+output_per_million = 7.5
+confirmed = true
+
+[[models]]
+name = "gemma-4-31b"
+label = "Gemma 4 31B"
+org = "Google"
+open_weights = true
+endpoint = "openrouter"
+slug = "google/gemma-4-31b-it"
+reasoning = { enabled = false }
+input_per_million = 0.2
+output_per_million = 0.4
+confirmed = true
+
+[[models]]
+name = "muse-glimmer-30b"
+label = "Muse Glimmer 30B"
+org = "Meta"
+open_weights = true
+endpoint = "openrouter"
+slug = "meta/muse-glimmer-30b"
+batch = true                       # half-price batch variant on OpenRouter
+reasoning = { effort = "low" }     # thinking is mandatory
+input_per_million = 0.3
+output_per_million = 1.2
+confirmed = true
+
+[[models]]
+name = "command-a-plus"
+label = "Command A+"
+org = "Cohere"
+open_weights = false
+endpoint = "openrouter"
+slug = "cohere/command-a-plus"
+reasoning = { effort = "low" }
+input_per_million = 0.3
+output_per_million = 1.5
+confirmed = true
+
+[[models]]
+name = "mistral-large-4"
+label = "Mistral Large 4"
+org = "Mistral AI"
+open_weights = false
+endpoint = "openrouter"
+slug = "mistralai/mistral-large-4-0"
+reasoning = { effort = "low" }
+input_per_million = 0.7
+output_per_million = 2.1
+confirmed = true
+
+[[models]]
+name = "n-atlas"
+label = "N-ATLaS"
+org = "Awarri"
+open_weights = true
+endpoint = "local"
+# The model name your local server uses, for example after importing the
+# N-ATLaS GGUF into Ollama. Local runs cost nothing.
+slug = "n-atlas"
+reasoning = {}                     # local servers get no reasoning field
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true
+
+[[models]]
+name = "gemma-4-e4b"
+label = "Gemma 4 E4B"
+org = "Google"
+open_weights = true
+endpoint = "local"
+slug = "gemma4:e4b"
+reasoning = {}
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true
+
+[[models]]
+name = "tiny-aya-earth"
+label = "Tiny Aya Earth"
+org = "Cohere"
+open_weights = true
+endpoint = "local"
+slug = "tiny-aya-earth"
+reasoning = {}
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true
+
+[[models]]
+name = "sunflower-14b"
+label = "Sunflower 14B"
+org = "Sunbird"
+open_weights = true
+endpoint = "local"
+slug = "sunflower-14b"
+reasoning = {}
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true
+
+[[models]]
+name = "sunflower-32b"
+label = "Sunflower 32B"
+org = "Sunbird"
+open_weights = true
+endpoint = "local"
+slug = "sunflower-32b"
+reasoning = {}
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true
+
+[[models]]
+name = "nllb-200-3.3b"
+label = "NLLB-200 3.3B"
+org = "Meta"
+open_weights = true
+endpoint = "nllb"
+slug = "nllb-200-3.3b"
+reasoning = {}
+input_per_million = 0.0
+output_per_million = 0.0
+confirmed = true

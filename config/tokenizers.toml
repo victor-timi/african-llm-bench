@@ -1,0 +1,19 @@
+# Where each model's tokenizer comes from, for the token tax (albench token-tax).
+# "hf:<repo>" fetches tokenizer.json from that Hugging Face repo (HF_TOKEN for gated repos);
+# "hf:<repo>:<file>" fetches another file. Only the tokenizer file is downloaded, never weights.
+# Models not listed here are counted through OpenRouter with one-token calls (paid, --confirm).
+"deepseek-v4-pro" = "hf:deepseek-ai/DeepSeek-V4-Pro"
+"deepseek-v4-flash" = "hf:deepseek-ai/DeepSeek-V4.1-Flash"
+"deepseek-v4.1-flash-1214" = "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214"
+"qwen4-35b-a3b" = "hf:Qwen/Qwen4-35B-A3B:tokenizer-compat/tokenizer.json"
+"glm-5.3" = "hf:zai-org/GLM-5.3"
+"mimo-v2.6-pro" = "hf:XiaomiMiMo/MiMo-V2.6-Pro-RL"
+"gemma-4-31b" = "hf:google/gemma-4-31B-it"
+"gemma-4-e4b" = "hf:google/gemma-4-E4B-it"
+"muse-glimmer-30b" = "hf:meta-models/Muse-Glimmer-30B"
+"command-a-plus" = "hf:CohereLabs/command-a-plus-05-2026-bf16"
+"mistral-large-4" = "hf:mistralai/Mistral-Large-4-1T-A52B"
+"n-atlas" = "hf:NCAIR1/N-ATLaS"
+"tiny-aya-earth" = "hf:CohereLabs/tiny-aya-earth"
+"sunflower-14b" = "hf:Sunbird/Sunflower-14B"
+"sunflower-32b" = "hf:Sunbird/Sunflower-32B"

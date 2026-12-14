@@ -1,0 +1,226 @@
+[
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "chrf++_en-xx",
+  "value": 26.1493,
+  "n": 22
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "chrf++_xx-en",
+  "value": 44.7685,
+  "n": 28
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "input_tokens",
+  "value": 2147.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "output_tokens",
+  "value": 2134.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "reasoning_tokens",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "cost_usd",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "yo",
+  "metric": "no_answer_rate",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "chrf++_en-xx",
+  "value": 43.9528,
+  "n": 22
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "chrf++_xx-en",
+  "value": 60.7845,
+  "n": 28
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "input_tokens",
+  "value": 2055.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "output_tokens",
+  "value": 2010.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "reasoning_tokens",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "cost_usd",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ig",
+  "metric": "no_answer_rate",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "chrf++_en-xx",
+  "value": 54.0737,
+  "n": 22
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "chrf++_xx-en",
+  "value": 58.8386,
+  "n": 28
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "input_tokens",
+  "value": 1909.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "output_tokens",
+  "value": 1910.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "reasoning_tokens",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "cost_usd",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "ha",
+  "metric": "no_answer_rate",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "chrf++_en-xx",
+  "value": 61.0895,
+  "n": 22
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "chrf++_xx-en",
+  "value": 65.5209,
+  "n": 28
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "input_tokens",
+  "value": 1846.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "output_tokens",
+  "value": 1810.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "reasoning_tokens",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "cost_usd",
+  "value": 0.0,
+  "n": 50
+ },
+ {
+  "model": "nllb-200-3.3b",
+  "task": "flores",
+  "lang": "sw",
+  "metric": "no_answer_rate",
+  "value": 0.0,
+  "n": 50
+ }
+]

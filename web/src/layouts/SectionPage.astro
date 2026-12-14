@@ -1,0 +1,40 @@
+---
+import Base from "@/layouts/Base.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import EmptyState from "@/components/EmptyState.astro";
+import PreviewBanner from "@/components/PreviewBanner.astro";
+import ViewIntro from "@/components/text/ViewIntro.astro";
+import { SectionTabs, type SectionView } from "@/components/section/SectionTabs";
+interface Props {
+  nav: "text" | "tokens";
+  title: string;
+  views: readonly SectionView[];
+  view: string;
+  /** Where the section's first view lives, under the site base. */
+  root: string;
+  tabsLabel: string;
+  ready: boolean;
+  preview?: boolean;
+}
+const { nav, title, views, view, root, tabsLabel, ready, preview = false } = Astro.props;
+const current = views.find((v) => v.key === view);
+const first = views[0]?.key;
+---
+<Base title={title}>
+  {preview && <PreviewBanner />}
+  <Nav current={nav} />
+  {ready ? (
+    <main class="shell flex flex-col gap-6" transition:animate="fade">
+      <slot name="hero" />
+      <SectionTabs client:load views={views} current={view} base={`${import.meta.env.BASE_URL}${root}`} label={tabsLabel} />
+      {view !== first && current && <ViewIntro title={current.title} lead={current.lead} />}
+      <slot />
+    </main>
+  ) : <EmptyState />}
+  <Footer />
+</Base>
+<script>
+  import { keepTabsOnSwitch } from "@/lib/keepTabs";
+  keepTabsOnSwitch();
+</script>

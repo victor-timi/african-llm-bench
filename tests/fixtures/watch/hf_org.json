@@ -1,0 +1,10 @@
+[
+ {"id": "zai-org/GLM-5.4", "likes": 800, "downloads": 20000, "gated": false, "createdAt": "2026-12-09T10:00:00.000Z",
+  "tags": ["text-generation"], "siblings": [{"rfilename": "tokenizer.json"}]},
+ {"id": "zai-org/GLM-5.4-Air", "likes": 0, "downloads": 0, "gated": "manual", "createdAt": "2026-12-13T10:00:00.000Z",
+  "tags": ["text-generation"], "safetensors": {"total": 106000000000}, "siblings": [{"rfilename": "tokenizer.json"}]},
+ {"id": "zai-org/GLM-5.4-FP8", "likes": 50, "downloads": 900, "gated": false, "createdAt": "2026-12-09T10:00:00.000Z",
+  "tags": ["text-generation", "fp8"], "siblings": []},
+ {"id": "zai-org/GLM-5.3", "likes": 900, "downloads": 90000, "gated": false, "createdAt": "2026-11-20T10:00:00.000Z",
+  "tags": ["text-generation"], "siblings": [{"rfilename": "tokenizer.json"}]}
+]

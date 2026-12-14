@@ -1,0 +1,63 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python and tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Downloaded datasets and response cache (rebuilt on demand)
+data/raw/
+data/langid/
+data/tokenizers/
+# New-model watch: seen list, token tax queue, dated reports and log
+data/watch/
+cache/
+
+# Private test material: writing questions and per-item answers (they would reveal the held-out split)
+data/writing/
+results/*/items/
+
+# Smoke runs and rater pages with answers
+results/smoke/
+results/rating/
+
+# Private work log and agent settings
+.progress/
+.tasks/
+.claude/
+CLAUDE.local.md
+
+# Leaderboard site
+web/node_modules/
+web/dist/
+web/.astro/
+web/src/data/preview.json
+web/src/data/preview-history.json
+results/*.log
+results/*.sh
+results/*.py
+
+# Technical report build output and the Hugging Face release files (both rebuilt from results)
+paper/generated/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+hf/out/
+
+# Trial, smoke and probe runs; only the runs the leaderboard is built from are published
+results/smoke*/
+results/test-*/
+results/*-probe/
+results/*-answers/
+results/local-answers-*/
+results/sample-50-direct/

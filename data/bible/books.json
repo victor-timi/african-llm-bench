@@ -1,0 +1,992 @@
+{
+ "_note": "Chapter counts per book. names.en lists English names and abbreviations. Native-language book names (yo, ig, ha, pcm, sw) are left empty for native speakers to add; citations with an unlisted book name are reported as unverified, not as errors.",
+ "books": [
+  {
+   "book": "Genesis",
+   "chapters": 50,
+   "names": {
+    "en": [
+     "Genesis",
+     "Gen"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Exodus",
+   "chapters": 40,
+   "names": {
+    "en": [
+     "Exodus",
+     "Exod",
+     "Ex"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Leviticus",
+   "chapters": 27,
+   "names": {
+    "en": [
+     "Leviticus",
+     "Lev"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Numbers",
+   "chapters": 36,
+   "names": {
+    "en": [
+     "Numbers",
+     "Num"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Deuteronomy",
+   "chapters": 34,
+   "names": {
+    "en": [
+     "Deuteronomy",
+     "Deut"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Joshua",
+   "chapters": 24,
+   "names": {
+    "en": [
+     "Joshua",
+     "Josh"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Judges",
+   "chapters": 21,
+   "names": {
+    "en": [
+     "Judges",
+     "Judg"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Ruth",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "Ruth"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Samuel",
+   "chapters": 31,
+   "names": {
+    "en": [
+     "1 Samuel",
+     "1 Sam"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Samuel",
+   "chapters": 24,
+   "names": {
+    "en": [
+     "2 Samuel",
+     "2 Sam"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Kings",
+   "chapters": 22,
+   "names": {
+    "en": [
+     "1 Kings",
+     "1 Kgs"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Kings",
+   "chapters": 25,
+   "names": {
+    "en": [
+     "2 Kings",
+     "2 Kgs"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Chronicles",
+   "chapters": 29,
+   "names": {
+    "en": [
+     "1 Chronicles",
+     "1 Chr"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Chronicles",
+   "chapters": 36,
+   "names": {
+    "en": [
+     "2 Chronicles",
+     "2 Chr"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Ezra",
+   "chapters": 10,
+   "names": {
+    "en": [
+     "Ezra"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Nehemiah",
+   "chapters": 13,
+   "names": {
+    "en": [
+     "Nehemiah",
+     "Neh"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Esther",
+   "chapters": 10,
+   "names": {
+    "en": [
+     "Esther",
+     "Esth"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Job",
+   "chapters": 42,
+   "names": {
+    "en": [
+     "Job"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Psalms",
+   "chapters": 150,
+   "names": {
+    "en": [
+     "Psalms",
+     "Psalm",
+     "Ps",
+     "Psa"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Proverbs",
+   "chapters": 31,
+   "names": {
+    "en": [
+     "Proverbs",
+     "Prov"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Ecclesiastes",
+   "chapters": 12,
+   "names": {
+    "en": [
+     "Ecclesiastes",
+     "Eccl"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Song of Solomon",
+   "chapters": 8,
+   "names": {
+    "en": [
+     "Song of Solomon",
+     "Song of Songs",
+     "Song"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Isaiah",
+   "chapters": 66,
+   "names": {
+    "en": [
+     "Isaiah",
+     "Isa"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Jeremiah",
+   "chapters": 52,
+   "names": {
+    "en": [
+     "Jeremiah",
+     "Jer"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Lamentations",
+   "chapters": 5,
+   "names": {
+    "en": [
+     "Lamentations",
+     "Lam"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Ezekiel",
+   "chapters": 48,
+   "names": {
+    "en": [
+     "Ezekiel",
+     "Ezek"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Daniel",
+   "chapters": 12,
+   "names": {
+    "en": [
+     "Daniel",
+     "Dan"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Hosea",
+   "chapters": 14,
+   "names": {
+    "en": [
+     "Hosea",
+     "Hos"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Joel",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "Joel"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Amos",
+   "chapters": 9,
+   "names": {
+    "en": [
+     "Amos"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Obadiah",
+   "chapters": 1,
+   "names": {
+    "en": [
+     "Obadiah",
+     "Obad"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Jonah",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "Jonah"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Micah",
+   "chapters": 7,
+   "names": {
+    "en": [
+     "Micah",
+     "Mic"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Nahum",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "Nahum",
+     "Nah"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Habakkuk",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "Habakkuk",
+     "Hab"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Zephaniah",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "Zephaniah",
+     "Zeph"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Haggai",
+   "chapters": 2,
+   "names": {
+    "en": [
+     "Haggai",
+     "Hag"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Zechariah",
+   "chapters": 14,
+   "names": {
+    "en": [
+     "Zechariah",
+     "Zech"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Malachi",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "Malachi",
+     "Mal"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Matthew",
+   "chapters": 28,
+   "names": {
+    "en": [
+     "Matthew",
+     "Matt",
+     "Mt"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Mark",
+   "chapters": 16,
+   "names": {
+    "en": [
+     "Mark",
+     "Mk"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Luke",
+   "chapters": 24,
+   "names": {
+    "en": [
+     "Luke",
+     "Lk"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "John",
+   "chapters": 21,
+   "names": {
+    "en": [
+     "John",
+     "Jn"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Acts",
+   "chapters": 28,
+   "names": {
+    "en": [
+     "Acts"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Romans",
+   "chapters": 16,
+   "names": {
+    "en": [
+     "Romans",
+     "Rom"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Corinthians",
+   "chapters": 16,
+   "names": {
+    "en": [
+     "1 Corinthians",
+     "1 Cor"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Corinthians",
+   "chapters": 13,
+   "names": {
+    "en": [
+     "2 Corinthians",
+     "2 Cor"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Galatians",
+   "chapters": 6,
+   "names": {
+    "en": [
+     "Galatians",
+     "Gal"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Ephesians",
+   "chapters": 6,
+   "names": {
+    "en": [
+     "Ephesians",
+     "Eph"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Philippians",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "Philippians",
+     "Phil"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Colossians",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "Colossians",
+     "Col"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Thessalonians",
+   "chapters": 5,
+   "names": {
+    "en": [
+     "1 Thessalonians",
+     "1 Thess"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Thessalonians",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "2 Thessalonians",
+     "2 Thess"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Timothy",
+   "chapters": 6,
+   "names": {
+    "en": [
+     "1 Timothy",
+     "1 Tim"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Timothy",
+   "chapters": 4,
+   "names": {
+    "en": [
+     "2 Timothy",
+     "2 Tim"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Titus",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "Titus",
+     "Tit"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Philemon",
+   "chapters": 1,
+   "names": {
+    "en": [
+     "Philemon",
+     "Phlm"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Hebrews",
+   "chapters": 13,
+   "names": {
+    "en": [
+     "Hebrews",
+     "Heb"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "James",
+   "chapters": 5,
+   "names": {
+    "en": [
+     "James",
+     "Jas"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 Peter",
+   "chapters": 5,
+   "names": {
+    "en": [
+     "1 Peter",
+     "1 Pet"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 Peter",
+   "chapters": 3,
+   "names": {
+    "en": [
+     "2 Peter",
+     "2 Pet"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "1 John",
+   "chapters": 5,
+   "names": {
+    "en": [
+     "1 John",
+     "1 Jn"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "2 John",
+   "chapters": 1,
+   "names": {
+    "en": [
+     "2 John",
+     "2 Jn"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "3 John",
+   "chapters": 1,
+   "names": {
+    "en": [
+     "3 John",
+     "3 Jn"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Jude",
+   "chapters": 1,
+   "names": {
+    "en": [
+     "Jude"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  },
+  {
+   "book": "Revelation",
+   "chapters": 22,
+   "names": {
+    "en": [
+     "Revelation",
+     "Rev"
+    ],
+    "yo": [],
+    "ig": [],
+    "ha": [],
+    "pcm": [],
+    "sw": []
+   }
+  }
+ ]
+}

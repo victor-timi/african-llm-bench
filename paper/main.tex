@@ -1,0 +1,189 @@
+% African LLM Bench: technical report.
+% Every number in the results comes from generated/*.tex, written by build_tables.py (`make paper`).
+\documentclass[11pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[numbers,sort]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated/macros}
+
+\newcommand{\Bench}{African LLM Bench}
+\newcommand{\Yo}{Yor\`ub\'a}
+
+\title{\Bench: A Maintained Leaderboard of Language Models for \Yo, Igbo, Hausa, Nigerian Pidgin and Kiswahili, with Cost and Token Tax}
+\author{Victor Timi}
+\date{Results of \RunDate}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\Yo, Igbo, Hausa, Nigerian Pidgin and Kiswahili are widely spoken across West and East Africa, yet anyone choosing a language model for them has no maintained, comparable view of how current models perform, what they cost, or how much more they charge per sentence than in English.
+We present \Bench, an open and rerunnable benchmark and leaderboard that scores \NumScored{} models on knowledge, reasoning, language understanding, translation and open-ended writing in these \NumLanguages{} languages, using AfriMMLU, AfriXNLI, AfriMGSM, Belebele, MasakhaNEWS, AfriSenti, MasakhaNER~2.0 and FLORES+, plus private writing questions rated by an AI judge.
+Every score carries a 95\% margin and ranks are tied when margins overlap; about one item in five is held out under a private key to expose models trained on the public items.
+Beside accuracy we report measured cost per 1,000 answers and a token tax: how many more tokens each tokenizer needs for the same sentences than for English.
+In this run \RankOneModels{} share the top rank (best overall \TopScore{} for \TopModel{}), the best open-weight model, \TopOpenModel{}, trails by \OpenGap{} points, and counted tokenizers need between \TaxMinRatio{} and \TaxMaxRatio{} times as many tokens as English on average, so a \Yo{} context window holds about \YoWindowShare\% as many words as an English one.
+Code, scores and the token tax are released openly.
+\end{abstract}
+
+\section{Introduction}
+
+Benchmarks for African languages have grown quickly. IrokoBench~\citep{adelani2025irokobench} and AfroBench~\citep{ojo2023afrobench} brought human-translated knowledge, inference and maths tests and large multi-task evaluations, and Belebele~\citep{bandarkar2024belebele} and FLORES~\citep{goyal2022flores101,nllb2022} cover reading comprehension and translation in many languages. These are papers with a fixed set of models: the models evaluated are, by the time of publication, often superseded. General leaderboards such as HELM~\citep{liang2023helm} and the Open LLM Leaderboard~\citep{openllmleaderboard} are maintained, but they do not report these languages.
+
+Three questions a practitioner asks are therefore unanswered in one place.
+First, which current model, open or closed, is strongest in a given language and task?
+Second, what does it cost to run, once hidden thinking tokens and failed answers are counted?
+Third, how much more does the same content cost in the language than in English, because the tokenizer splits it into more pieces~\citep{petrov2023tokenizers,ahia2023cost}?
+
+\Bench{} answers all three for \Yo{} (\texttt{yo}), Igbo (\texttt{ig}), Hausa (\texttt{ha}), Nigerian Pidgin (\texttt{pcm}) and Kiswahili (\texttt{sw}). Its contributions are:
+\begin{itemize}
+  \item a rerunnable runner that asks every model the same seeded sample through an OpenAI-compatible chat API, caches every answer, and scores knowledge, reasoning, understanding, translation and writing on one 0 to 100 scale above chance (Section~\ref{sec:method});
+  \item a private held-out share of the items, scored separately, so a gap between public and held-out scores can flag contamination~\citep{sainz2023contamination};
+  \item measured cost per 1,000 answers and no-answer rates, including thinking tokens;
+  \item a token tax for each model with a public tokenizer or a provider count: ratio to English, tokens per word, characters per token, the share of lone tone-mark tokens, and the effect on how much text fits in a context window;
+  \item a public leaderboard and released result files, rebuilt on each run.
+\end{itemize}
+
+\section{Related work}
+
+\paragraph{African language benchmarks.}
+IrokoBench~\citep{adelani2025irokobench} translated subsets of MMLU~\citep{hendrycks2021mmlu}, XNLI~\citep{conneau2018xnli} and MGSM~\citep{shi2023mgsm} into many African languages as AfriMMLU, AfriXNLI and AfriMGSM, and showed a large gap between proprietary and open models. AfroBench~\citep{ojo2023afrobench} evaluates many tasks and languages, and its tasks are available in the lm-evaluation-harness~\citep{lmevalharness}. Belebele~\citep{bandarkar2024belebele} is a parallel reading comprehension set built on FLORES passages. FLORES-101 and FLORES-200~\citep{goyal2022flores101,nllb2022}, now maintained as FLORES+~\citep{floresplus,oldi2024findings}, are the standard translation test sets. Masakhane's MasakhaNEWS~\citep{adelani2023masakhanews}, AfriSenti~\citep{muhammad2023afrisenti} and MasakhaNER~2.0~\citep{adelani2022masakhaner2} cover news topics, tweet sentiment and named entities, and are among the few sets that include Nigerian Pidgin.
+
+\paragraph{Leaderboards.}
+HELM~\citep{liang2023helm} reports many metrics, including cost and efficiency, over a broad set of scenarios. The Open LLM Leaderboard~\citep{openllmleaderboard} ranks open models on English benchmarks with log-likelihood scoring, and Chatbot Arena~\citep{chiang2024arena} ranks chat models by human preference. None of them reports the five languages here, and none reports the per-language token tax.
+
+\paragraph{Tokenization cost.}
+\citet{petrov2023tokenizers} and \citet{ahia2023cost} showed that the same content costs many more tokens in some languages, which raises price and latency and shortens the usable context. \Bench{} measures this for current tokenizers on the same sentences used for translation, and ties it to each model's list price.
+
+\paragraph{Model judges.}
+Using a model to grade open answers scales well but brings biases~\citep{zheng2023judge}, including a preference for text like the judge's own~\citep{panickssery2024selfpref}. We report the judge as one signal and plan blind native-speaker ratings beside it.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Tasks, datasets and licences}
+
+Table~\ref{tab:datasets} lists the datasets. They are grouped into knowledge (AfriMMLU, Belebele), reasoning (AfriXNLI, AfriMGSM), understanding (MasakhaNEWS, AfriSenti, MasakhaNER~2.0), translation (FLORES+ devtest, both directions) and writing. Nigerian Pidgin has no knowledge, reasoning or translation set in these sources, so it is scored on understanding and writing only. A missing group is left out of a mean, never counted as zero.
+
+IrokoBench is Apache~2.0; Belebele and FLORES+ are CC~BY-SA~4.0. The MasakhaNEWS and MasakhaNER~2.0 cards state a non-commercial CC~4.0 licence while their Hub metadata disagrees, and AfriSenti's card and mirror disagree; we treat all three as research use and never republish their text.
+
+\input{generated/tab_datasets}
+
+\subsection{Sampling and the held-out split}
+
+Each run draws a seeded random sample of \ItemsPerTask{} items per task and language. The generator depends only on the seed and the task, so every model gets the same items on every run and cached answers are reused; parallel datasets get the same item ids in every language, so languages are compared on the same questions; and AfriMMLU, which is stored sorted by subject, is sampled across subjects. The seed used for published runs is private, so the published sample cannot be redrawn exactly; anyone can run the full sets or their own sample with the released runner.
+
+About one sampled item in five is held out. A private key and a hash of the task and item id decide which, so the choice cannot be worked out from the public data. Every model answers both parts in the same run; the two parts are scored separately and the held-out answers are never published. A model that scores much higher on the public items than on the held-out ones has likely seen the test.
+
+\subsection{Prompts}
+
+All prompts are in English with the content in the target language. Multiple-choice items list lettered options and end with ``Answer with the letter of the correct option only''. AfriMGSM asks for step-by-step working and a final line ``Answer: <number>''. MasakhaNEWS gives the headline and the first 1,000 characters of the article. MasakhaNER asks for the entities as strict JSON with person, organisation, location and date lists. FLORES+ asks for the translation only. Writing prompts ask for a short helpful paragraph in the target language. Every model runs at temperature 0. Thinking is switched off where the provider allows it and set to low effort where it is mandatory; the output limit covers thinking and answer together.
+
+\subsection{Scoring}
+
+The parser takes the last explicit answer in a reply, ignoring any thinking block. An empty reply, a reply with only thinking, or one cut off at the output limit is recorded as no answer: it counts as not correct and is reported as its own rate. Named entities are scored by entity-level micro F1 on type and text; translation by chrF++~\citep{popovic2015chrf,popovic2017chrfpp} through sacreBLEU~\citep{post2018sacrebleu}, averaged over the two directions.
+
+Each raw score becomes a 0 to 100 score above chance, $100 \cdot (r - c)/(1 - c)$ for a raw accuracy $r$ and chance $c$ (one over the number of options), clipped at zero. A group is the mean of its datasets, a language the mean of its groups, and the overall score the mean of the languages. The margin is $1.96$ standard errors, from the binomial standard error of each proportion combined through the means; translation and writing have no margin yet. A model's rank is one plus the number of models whose whole margin sits above its own, so overlapping models share a rank.
+
+The lm-evaluation-harness scores AfriMMLU, AfriXNLI and Belebele by option log-likelihood, which chat APIs do not expose. Our generative scores are therefore comparable in spirit, not in value, to the harness numbers.
+
+\subsection{Writing, the judge and the right-language rate}
+
+The writing set is fifty everyday questions written for the benchmark: health, money and small business, farming, school, family, work, government services, technology, and faith and values. The questions are kept private so they cannot be trained on. Until native speakers translate and review them, each is sent in English with an instruction to answer in the target language; no machine translation is used.
+
+\JudgeLabel{}, which is not on the leaderboard, rates each answer from 1 to 5 for fluency (including orthography and diacritics), correctness and naturalness; an answer in the wrong language gets 1 for fluency and naturalness. The mean of the three marks maps to 0 to 100 as $100 \cdot (m - 1)/4$.
+
+Automatic checks run beside the judge. The right-language rate is the share of answers a light character n-gram classifier, with profiles built from Belebele and a Pidgin function-word rule, assigns to the requested language. For \Yo{} we report the share of words carrying a tone mark. On faith questions, impossible Bible citations are flagged.
+
+\subsection{Cost accounting}
+
+Cost is the token usage each provider reports, input and output including thinking tokens, times the model's list price per million tokens. We report it per 1,000 answers. Models run on the bench's own machine have no list price and are shown as local. The judge's cost is kept apart from the models'.
+
+\subsection{Token tax}
+
+The token tax uses \TaxSentences{} FLORES+ sentences with the same ids in English and in \Yo, Igbo, Hausa and Kiswahili (FLORES+ has no Nigerian Pidgin). Tokens are counted with each model's public tokenizer file where one exists, or, for closed models, as the input tokens the provider bills for a one-token reply less the chat wrapper's own tokens. Special tokens are left out. For each model and language we report:
+\begin{itemize}
+  \item the ratio of tokens to the English tokens for the same sentences;
+  \item tokens per whitespace word and characters per token;
+  \item the share of tokens that consist only of combining marks, such as a \Yo{} tone mark split from its vowel (tokenizer counts only);
+  \item the words that fit in a \WindowTokens{}-token context window, as a share of English;
+  \item the input cost per 1,000 sentences at the model's list price.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Overall}
+
+Table~\ref{tab:overall} and Figure~\ref{fig:overall} give the overall and group scores for the \NumScored{} scored models. \RankOneModels{} share rank one; \TopModel{} has the highest overall score, \TopScore{}~\textpm~\TopMargin. The best open-weight model is \TopOpenModel{} at \TopOpenScore{}, \OpenGap{} points behind. Cost per 1,000 answers among priced models runs from \$\CostMin{} (\CostMinModel) to \$\CostMax{} (\CostMaxModel). Results for \PendingModels{} are still running and appear as pending.
+
+\input{generated/tab_overall}
+\input{generated/fig_overall}
+
+\subsection{By language and task}
+
+Table~\ref{tab:languages} gives each model's score per language, and Table~\ref{tab:translation} the translation scores in each direction.
+
+\input{generated/tab_languages}
+\input{generated/tab_translation}
+
+\subsection{Writing}
+
+Table~\ref{tab:writing} gives the judge marks and right-language rates. The language most often answered in the wrong language, averaged over models, is \WeakestRLLang{}, where \WeakestRLRate\% of answers are detected in the requested language. For Nigerian Pidgin this partly reflects the detector, which can read Pidgin as English (Section~\ref{sec:limits}).
+
+\input{generated/tab_writing}
+
+\subsection{Held-out items}
+
+\input{generated/tab_splits}
+
+\subsection{Token tax}
+
+Table~\ref{tab:tokentax} and Figure~\ref{fig:tokentax} give the ratio to English for the \TaxCounted{} counted models. The mean over the four languages runs from \TaxMinRatio{} (\TaxMinModel) to \TaxMaxRatio{} (\TaxMaxModel). \TaxTopLang{} is the most expensive language on average (\TaxTopLangRatio{} times English) and \TaxLowLang{} the least (\TaxLowLangRatio). Table~\ref{tab:tokenshape} shows why: in \Yo{}, \YoLoneMarks\% of tokens are a lone tone mark or accent on average, and the same context window holds only about \YoWindowShare\% as many words as in English. Counts for \TaxPendingModels{} are pending.
+
+\input{generated/tab_tokentax}
+\input{generated/tab_tokenshape}
+\input{generated/fig_tokentax}
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item Multiple-choice items are answered as a letter in a chat reply rather than scored by option log-likelihood, so values differ from papers that used the harness.
+  \item Instructions are in English with content in the target language; in-language instructions may score differently.
+  \item The sample is \ItemsPerTask{} items per task and language, which leaves margins of several points on single cells; the overall score, averaged over many cells, is the most reliable number. Translation and writing have no margin yet.
+  \item Nigerian Pidgin has no knowledge, reasoning or translation data in the sources used, and is absent from FLORES+, so it has no token tax.
+  \item MasakhaNEWS prompts carry only the opening of each article.
+  \item The writing questions are still in English; native translations, and blind native-speaker ratings, are not in this run.
+  \item The language detector is a light heuristic; short answers, names and code-mixed text can be misread, and Pidgin detection depends on a word list.
+  \item The judge has its own biases and its own weaknesses in these languages, and it may share a provider, and so a style, with some evaluated models.
+  \item Switching thinking off may lower the scores of models built to think. Each model's setting is published with the results.
+  \item Costs use list prices at the time of the run; provider prices change.
+  \item Closed-model token counts depend on each provider's billing and chat wrapper; tokenizer-file counts are exact for the published tokenizer only.
+\end{itemize}
+
+\section{Ethics and data use}
+
+The benchmark publishes scores, never dataset text, with one exception: the FLORES+ sentences behind the token tax examples, republished unchanged under CC~BY-SA~4.0 with credit. AfriSenti is built from tweets, and tweet text is never republished. Scores on the non-commercial sets are research results. Held-out items and all per-item answers stay private so the held-out split keeps its value. The writing questions are private and are never machine translated for a published run. Some evaluated models carry non-commercial licences; we publish their scores but readers should check each model's licence before use. The datasets come from the Masakhane community, the IrokoBench, AfriSenti and MasakhaNER authors, and Meta's Belebele and FLORES teams, and the benchmark depends on their work. Native-speaker raters, when recruited, see answers blind and are credited by their consent.
+
+\section{Availability}
+
+The runner (Apache~2.0), the scores (CC~BY~4.0) and the token tax results are released with the leaderboard. Rerunning \texttt{make paper} after a new run rebuilds every table and number in this report.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

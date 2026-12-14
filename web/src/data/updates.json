@@ -1,0 +1,5 @@
+[
+  { "date": "2026-12-12", "kind": "Method", "text": "Thinking models are run with thinking off where possible, and every model's setting is shown." },
+  { "date": "2026-12-12", "kind": "Tasks", "text": "Nigerian Pidgin added to news topics, sentiment and named entities." },
+  { "date": "2026-12-12", "kind": "Method", "text": "Questions are a seeded random sample, the same for every model." }
+]

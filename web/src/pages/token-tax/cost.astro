@@ -1,0 +1,7 @@
+---
+import TokenTaxPage from "@/layouts/TokenTaxPage.astro";
+import { TaxCost } from "@/components/tokentax/TaxCost";
+import { loadTokenTax } from "@/lib/tokenTax";
+const data = loadTokenTax();
+---
+<TokenTaxPage view="cost">{data && <TaxCost client:load data={data} />}</TokenTaxPage>

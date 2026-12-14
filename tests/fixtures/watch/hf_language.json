@@ -1,0 +1,17 @@
+[
+ {"id": "lab/Yoruba-Chat-8B", "likes": 12, "downloads": 340, "gated": false, "createdAt": "2026-12-10T10:00:00.000Z",
+  "tags": ["transformers", "text-generation", "yo", "ha"], "safetensors": {"total": 8000000000},
+  "siblings": [{"rfilename": "config.json"}, {"rfilename": "tokenizer.json"}]},
+ {"id": "someone/Yoruba-Chat-8B-GGUF", "likes": 40, "downloads": 900, "gated": false, "createdAt": "2026-12-11T10:00:00.000Z",
+  "tags": ["gguf", "text-generation", "yo", "base_model:quantized:lab/Yoruba-Chat-8B"], "siblings": []},
+ {"id": "someone/Yoruba-Chat-8B-AWQ", "likes": 9, "downloads": 500, "gated": false, "createdAt": "2026-12-11T10:00:00.000Z",
+  "tags": ["safetensors", "text-generation", "yo"], "siblings": []},
+ {"id": "student/tiny-yo-tune", "likes": 30, "downloads": 800, "gated": false, "createdAt": "2026-12-12T10:00:00.000Z",
+  "tags": ["text-generation", "yo", "base_model:finetune:Qwen/Qwen3-0.6B"], "safetensors": {"total": 600000000}, "siblings": []},
+ {"id": "student/micro-yo", "likes": 20, "downloads": 700, "gated": false, "createdAt": "2026-12-12T10:00:00.000Z",
+  "tags": ["text-generation", "yo"], "safetensors": {"total": 15000000}, "siblings": []},
+ {"id": "student/quiet-yo-model", "likes": 0, "downloads": 3, "gated": false, "createdAt": "2026-12-13T10:00:00.000Z",
+  "tags": ["text-generation", "yo"], "siblings": []},
+ {"id": "lab/Old-Yoruba-7B", "likes": 50, "downloads": 5000, "gated": false, "createdAt": "2025-01-01T10:00:00.000Z",
+  "tags": ["text-generation", "yo"], "siblings": []}
+]

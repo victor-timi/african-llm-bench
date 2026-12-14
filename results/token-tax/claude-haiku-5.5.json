@@ -1,0 +1,10 @@
+{
+  "model": "claude-haiku-5.5",
+  "label": "Claude Haiku 5.5",
+  "org": "Anthropic",
+  "open_weights": false,
+  "status": "pending",
+  "method": "api",
+  "sentences": 200,
+  "note": "needs the paid count (--confirm)"
+}

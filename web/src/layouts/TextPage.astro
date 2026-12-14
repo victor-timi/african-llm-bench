@@ -1,0 +1,16 @@
+---
+import SectionPage from "@/layouts/SectionPage.astro";
+import TitleBar from "@/components/text/TitleBar.astro";
+import { TEXT_VIEWS, type TextView } from "@/components/text/views";
+import { copy, fill } from "@/copy/en";
+import { loadLeaderboard } from "@/lib/data";
+interface Props { view: TextView }
+const { view } = Astro.props;
+const data = loadLeaderboard();
+const current = TEXT_VIEWS.find((v) => v.key === view);
+const title = view === "leaderboard" ? copy.meta.title : fill(copy.text.pageTitle, { view: current?.label ?? "" });
+---
+<SectionPage nav="text" title={title} views={TEXT_VIEWS} view={view} root="" tabsLabel={copy.text.views} ready={Boolean(data)} preview={Boolean(data?.preview)}>
+  {data && <TitleBar slot="hero" data={data} />}
+  <slot />
+</SectionPage>

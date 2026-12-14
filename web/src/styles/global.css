@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./motion.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  html { background: var(--color-page); color: var(--color-fg); font-family: var(--font-body); font-feature-settings: "kern"; scroll-behavior: smooth; scroll-padding-top: 120px; transition: background-color var(--dur-base) var(--ease-out-soft), color var(--dur-base) var(--ease-out-soft); }
+  body { min-height: 100vh; background: var(--page-bg); background-color: var(--color-page); background-attachment: fixed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; transition: outline-offset var(--dur-fast) var(--ease-out-soft); }
+  ::selection { background: var(--color-accent-fill); color: var(--color-on-accent); }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+/* Page gutters, the same on every page. */
+@utility shell { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+/* Runs a bar edge to edge from inside the shell, keeping its content on the shell's lines. */
+@utility bleed { margin-inline: calc(clamp(1.25rem, 5vw, 5rem) * -1); padding-inline: clamp(1.25rem, 5vw, 5rem); }
+
+/* Type scale: a soft serif for headlines, the body face at weight for figures, one treatment each. */
+@utility display-1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(3.4rem, 11vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+@utility display-2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 6.2vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+@utility display-3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; font-variation-settings: "opsz" 144, "SOFT" 50; }
+@utility title { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.015em; font-variation-settings: "opsz" 48, "SOFT" 50; }
+@utility figure { font-family: var(--font-figure); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.03em; line-height: 1; }
+/* Large figures: lead scores and ranks. */
+@utility numeral { font-family: var(--font-figure); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.045em; line-height: 0.9; }
+number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflow-x: clip; }
+/* The lede under a headline. */
+/* The greeting in the hero card, and the score beside its leader. */
+@utility greeting { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.125rem, 1.4rem + 3vw, 3.25rem); line-height: 1.12; letter-spacing: -0.04em; }
+/* The hero headline shares its row with the map from 1440 up. */
+@utility hero-title { @media (width >= 90rem) { font-size: clamp(3.5rem, 5.4vw, 6.25rem); } }
+/* The greeting inside the map card. */
+@utility greeting-card { font-size: clamp(1.875rem, 1.2rem + 2.4vw, 2.25rem); }
+@utility numeral-md { font-size: 3.25rem; }
+@utility numeral-sm { font-size: 2rem; }
+@utility lede { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; color: var(--color-fg-muted); max-width: 40rem; }
+
+/* Kicker over a headline. */
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Small uppercase label over a figure. */
+@utility label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-fg-muted);
+}
+
+/* Column rules: an ink rule opening a block, a hairline between rows. */
+@utility rule-top { border-top: 1px solid var(--color-line-strong); }
+@utility hairline { border-top: 1px solid var(--color-line); }
+
+/* Icon and code tiles: a tinted square in the accent. */
+@utility tile {
+  background: linear-gradient(150deg, color-mix(in oklab, var(--color-accent-fill) 18%, transparent), color-mix(in oklab, var(--color-accent-fill) 6%, transparent));
+  color: var(--color-accent);
+}
+
+/* Fine film grain for the hero canvas. */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A white card: hairline border, soft shadow, rounded. */
+@utility card {
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px var(--color-shade), 0 12px 32px -18px var(--color-shade);
+  padding: 1.25rem;
+  @media (width >= 48rem) { padding: 1.5rem; }
+}
+
+/* A floating layer: menus, sheets, tooltips, trays. */
+@utility panel {
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+/* Standard state change: colour, fill, shadow and opacity ease; position never moves on hover. */
+@utility fx {
+  transition-property: color, background-color, border-color, box-shadow, opacity, outline-color, fill, stroke;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out-soft);
+}
+
+/* The adire dot-and-ring motif, used as a thin divider band. */
+@utility adire {
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--color-pattern) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 50%, transparent 0 13px, var(--color-pattern) 13.5px 15px, transparent 15.5px);
+  background-size: 44px 44px, 44px 44px;
+  background-position: 0 0, 22px 22px;
+}
+
+/* Hover tooltips from a data attribute, for table cells. */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 5; pointer-events: none;
+  translate: -50% 4px; opacity: 0; white-space: pre-line; width: max-content; max-width: 18rem; text-align: left; border-radius: 10px; padding: 0.45rem 0.7rem;
+  background: var(--color-fg); color: var(--color-page); font: 500 0.875rem/1.3 var(--font-body);
+  transition: opacity var(--dur-fast) var(--ease-out-soft), translate var(--dur-fast) var(--ease-out-soft);
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; }
+/* Tips on figures at a right edge open leftwards, so they never reach past their panel. */
+[data-tip].tip-end::after { left: auto; right: 0; translate: 0 4px; }
+[data-tip].tip-end:hover::after, [data-tip].tip-end:focus-visible::after { translate: 0 0; }
+
+@utility hairline-b { border-bottom: 1px solid var(--color-line); }
+
+/* Anything marked as one of the five languages uses the face that places their marks. */
+[lang="yo"], [lang="ig"], [lang="ha"], [lang="pcm"], [lang="sw"] { font-family: var(--font-african); }
+
+/* Hero map: areas ease between states, the picked pin pulses, the lens floats. */
+.map-region { transition: fill var(--dur-base) var(--ease-out-soft); }
+.map-pin { transition: r var(--dur-base) var(--ease-out-soft), fill var(--dur-base) var(--ease-out-soft); }
+.map-lens { filter: drop-shadow(0 12px 28px var(--color-shade)); }
+.pin-pulse { transform-box: fill-box; transform-origin: center; animation: pin-pulse 1.8s var(--ease-out-soft) infinite; }
+@keyframes pin-pulse { from { transform: scale(0.4); opacity: 0.55; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pin-pulse { animation: none; opacity: 0.25; } }
+
+/* Cost chooser plot: points glide when the view changes, text stays in the text inks. */
+.cost-point { transition: transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) var(--ease-out-soft); cursor: pointer; outline: none; }
+.cost-point:focus-visible .cost-dot { stroke: var(--color-fg); }
+.cost-dot { transition: r var(--dur-base) var(--ease-out-soft); }
+.cost-tick { fill: var(--color-fg-muted); font: 500 13px var(--font-mono); }
+.cost-axis { fill: var(--color-fg-muted); font: 500 13px var(--font-body); }
+.cost-label { fill: var(--color-fg); font: 600 13px var(--font-body); paint-order: stroke; stroke: var(--color-page); stroke-width: 4px; stroke-linejoin: round; }
+.cost-budget { fill: var(--color-accent); font: 700 12px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.cost-bar { transition: width var(--dur-slow) var(--ease-out-soft), background-color var(--dur-base) var(--ease-out-soft); }
+.cost-free { fill: var(--color-accent-soft); fill-opacity: 0.45; }
+.cost-over { fill: var(--color-raised); opacity: 0.55; }
+.cost-line { transition: d var(--dur-slow) var(--ease-out-soft); }
+@media (prefers-reduced-motion: reduce) { .cost-point, .cost-line { transition: none; } }
+
+/* Progress plot: lines ease when a line is followed, the end score sits in the muted ink. */
+.progress-line { transition: opacity var(--dur-base) var(--ease-out-soft), stroke-width var(--dur-base) var(--ease-out-soft); }
+.progress-end-score { fill: var(--color-fg-muted); font-family: var(--font-mono); font-weight: 500; }
+
+/* A forest sheet (subscribe and star cards) pinned at an angle, its surface curled like paper pressed to a wall. */
+.sheet-card {
+  --sub-bg: #0f3324; --sub-art: #d4f36a;
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 22px; color: #f1f5ea;
+  background:
+    radial-gradient(55% 70% at 92% 8%, rgb(212 243 106 / 0.28), transparent 62%),
+    radial-gradient(80% 90% at 0% 100%, rgb(31 120 74 / 0.45), transparent 60%),
+    #0f3324;
+  transform: perspective(1400px) rotateX(5deg) rotateY(-9deg) rotate(-1.6deg);
+  transform-origin: 30% 50%;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, -18px 34px 50px -22px rgb(6 26 17 / 0.55), -4px 8px 14px -6px rgb(6 26 17 / 0.35);
+  transition: transform var(--dur-slow) var(--ease-out-soft), box-shadow var(--dur-slow) var(--ease-out-soft);
+}
+/* The curl: light catching the raised left edge, shade where the sheet bends back on the right. */
+.sheet-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(100deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.02) 22%, transparent 48%, rgb(0 0 0 / 0.08) 78%, rgb(0 0 0 / 0.24) 100%);
+}
+.sheet-card:hover, .sheet-card:focus-within { transform: perspective(1400px) rotateX(2deg) rotateY(-4deg) rotate(-0.6deg); }
+[data-theme="dark"] .sheet-card { --sub-bg: #123b2a; background: radial-gradient(55% 70% at 92% 8%, rgb(212 243 106 / 0.24), transparent 62%), radial-gradient(80% 90% at 0% 100%, rgb(31 120 74 / 0.4), transparent 60%), #123b2a; box-shadow: 0 0 0 1px rgb(212 243 106 / 0.16) inset, -18px 34px 50px -22px rgb(0 0 0 / 0.7); }
+@media (width < 48rem) { .sheet-card { transform: perspective(1200px) rotateX(3deg) rotateY(-4deg) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .sheet-card { transition: none; } }
+/* The corner note leans the other way and less, so it reads as pinned beside the page. */
+.sheet-card.sheet-note { transform: perspective(1200px) rotateX(4deg) rotateY(7deg) rotate(1.4deg); transform-origin: 70% 50%; }
+.sheet-card.sheet-note:hover, .sheet-card.sheet-note:focus-within { transform: perspective(1200px) rotateX(1deg) rotateY(3deg) rotate(0.5deg); }
+
+/* Floating header islands: frosted pieces with no bar under them; a soft shadow arrives once the page scrolls. */
+.island { background: var(--color-glass); backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 0 0 1px var(--color-line); transition: box-shadow var(--dur-base) var(--ease-out-soft); }
+[data-islands]::before { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--color-page) 90%, transparent); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); opacity: 0; transition: opacity var(--dur-base) var(--ease-out-soft); pointer-events: none; }
+[data-scrolled][data-islands]::before { opacity: 1; }
+[data-scrolled] .island { box-shadow: 0 0 0 1px var(--color-line), var(--shadow-float); }
+
+/* The header Star button: the star fills and turns a fifth of a turn on hover, then settles. */
+.star-btn-icon { fill: transparent; transition: fill var(--dur-base) var(--ease-out-soft), rotate var(--dur-slow) var(--ease-spring), scale var(--dur-slow) var(--ease-spring); }
+.star-btn:hover .star-btn-icon, .star-btn:focus-visible .star-btn-icon { fill: currentColor; rotate: 72deg; scale: 1.15; }
+.star-btn:hover { box-shadow: 0 6px 18px -8px var(--color-accent-fill); }
+@media (prefers-reduced-motion: reduce) { .star-btn:hover .star-btn-icon { rotate: none; scale: none; } }
+
+/* Table header band: one ink strip with rounded ends and light column names; the sorted column lights up lime. */
+@utility table-head {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-on-head);
+  & th { background: var(--color-head); padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  & th:first-child { border-radius: 16px 0 0 16px; }
+  & th:last-child { border-radius: 0 16px 16px 0; }
+}
+
+/* A table row drawn as a card: a soft shadow under the whole row instead of an outline. */
+@utility lift-row { filter: drop-shadow(0 1px 1px var(--color-shade)) drop-shadow(0 8px 14px var(--color-shade)); }
+
+/* Panels that scroll inside a dialog hide the bar; a fade at the bottom shows there is more. */
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

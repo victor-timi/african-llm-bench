@@ -1,0 +1,12 @@
+---
+import SectionTitleBar from "@/components/section/SectionTitleBar.astro";
+import { Scoreboard } from "@/components/text/Scoreboard";
+import { copy, fill } from "@/copy/en";
+import type { Leaderboard } from "@/lib/data";
+import { formatDate } from "@/lib/format";
+interface Props { data: Leaderboard }
+const { data } = Astro.props;
+---
+<SectionTitleBar badge={fill(copy.text.run, { date: formatDate(data.run_date), version: data.version })} title={copy.text.title} lead={copy.text.lead}>
+  <Scoreboard client:visible transition:persist="scoreboard" data={data} />
+</SectionTitleBar>

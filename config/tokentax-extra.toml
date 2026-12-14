@@ -1,0 +1,59 @@
+# Models counted for the token tax only (free, from their public tokenizer), not run on the bench.
+# New open models found by `albench watch` land here once approved; they never trigger a paid call.
+# Fields: name (slug), label, org, input_per_million (USD list price, 0 when not hosted), tokenizer ("hf:<repo>[:<file>]").
+
+[[models]]
+name = "ergo-1.0"
+label = "Amazon Ergo"
+org = "Amazon"
+input_per_million = 1.00
+tokenizer = "hf:Amazon-FMR/Ergo"
+
+[[models]]
+name = "lingsante-3.1-air-vl"
+label = "LingSante 3.1 Air VL"
+org = "inclusionAI"
+input_per_million = 0.12
+tokenizer = "hf:inclusionAI/LingSante-3.1-air-VL"
+
+[[models]]
+name = "ling-3.2-air"
+label = "Ling 3.2 Air"
+org = "inclusionAI"
+input_per_million = 0.50
+tokenizer = "hf:inclusionAI/Ling-3.2-air"
+
+[[models]]
+name = "mimo-v2.6-flash-mopd"
+label = "MiMo V2.6 Flash MOPD"
+org = "Xiaomi"
+input_per_million = 0.50
+tokenizer = "hf:XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+
+[[models]]
+name = "inkling-2-mini"
+label = "Inkling 2 Mini"
+org = "Thinking Machines"
+input_per_million = 0.07
+tokenizer = "hf:thinkingmachines/Inkling-2-Mini"
+
+[[models]]
+name = "daisyrose-27b"
+label = "DaisyRose 27B"
+org = "RadixArk"
+input_per_million = 0.15
+tokenizer = "hf:RadixArk/DaisyRose-27B"
+
+[[models]]
+name = "hy4-flash"
+label = "Hy4 Flash"
+org = "Tencent"
+input_per_million = 0.07
+tokenizer = "hf:tencent/Hy4-flash"
+
+[[models]]
+name = "swahiliqwen3.5-9b"
+label = "SwahiliQwen3.5 9B"
+org = "SwahiliBench"
+input_per_million = 0
+tokenizer = "hf:SwahiliBench/SwahiliQwen3.5-9B"

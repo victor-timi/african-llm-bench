@@ -1,0 +1,7 @@
+---
+import TextPage from "@/layouts/TextPage.astro";
+import { LanguageGrid } from "@/components/LanguageGrid";
+import { loadLeaderboard } from "@/lib/data";
+const data = loadLeaderboard();
+---
+<TextPage view="languages">{data && <LanguageGrid client:load data={data} />}</TextPage>

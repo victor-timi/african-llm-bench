@@ -1,0 +1,40 @@
+---
+import "@/styles/global.css";
+import AfricaMark from "@/components/AfricaMark.astro";
+import Fonts from "@/components/theme/Fonts.astro";
+import { share } from "@/copy/share";
+import { drawnCards } from "@/lib/share/cards";
+import type { ShareCard } from "@/lib/share/card";
+
+/** The 1200x630 share card of one page, drawn by `make og` from the dev server; nothing here is built for production. */
+export async function getStaticPaths() {
+  return (await drawnCards()).map((card) => ({ params: { slug: card.slug }, props: { card } }));
+}
+interface Props { card: ShareCard }
+const { card } = Astro.props;
+const size = card.headline.length > 80 ? "text-[60px]" : card.headline.length > 52 ? "text-[72px]" : "text-[88px]";
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{card.headline}</title>
+    <Fonts />
+  </head>
+  <body class="m-0 antialiased">
+    <div data-card class="relative flex h-[630px] w-[1200px] flex-col overflow-hidden bg-page px-[72px] pt-[60px] pb-[96px] text-fg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4"><AfricaMark class="size-14" /><span class="font-display text-[34px] font-extrabold tracking-[-0.04em]">{share.site}</span></div>
+        <div class="flex items-center gap-2">
+          {card.eyebrow.map((e, i) => <span class={`rounded-full px-5 py-2 text-[22px] font-semibold ${i === card.eyebrow.length - 1 ? "bg-accent-fill text-on-accent" : "bg-raised text-fg"}`}>{e}</span>)}
+        </div>
+      </div>
+      <div class="flex flex-1 flex-col justify-center gap-6">
+        <h1 class={`max-w-[1040px] font-display ${size} leading-[1.02] font-semibold tracking-[-0.03em] [font-variation-settings:'opsz'_144,'SOFT'_50]`}>{card.headline}</h1>
+        <p class="max-w-[940px] text-[28px] leading-snug text-fg-muted">{card.caption}</p>
+      </div>
+      <div class="adire absolute inset-x-0 bottom-0 h-12 opacity-90" aria-hidden="true" />
+    </div>
+  </body>
+</html>

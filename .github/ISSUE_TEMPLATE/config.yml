@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How the benchmark works
+    url: https://github.com/victor-timi/african-llm-bench/tree/main/web/src/content/docs
+    about: Read the method, the task list and the licences before opening an issue.

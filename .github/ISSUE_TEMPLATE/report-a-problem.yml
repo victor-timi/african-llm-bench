@@ -1,0 +1,22 @@
+name: Report a problem
+description: A wrong score, a broken page, a data error or anything else that looks off.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The page link, model, language or task it concerns.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: Steps or a screenshot, if it helps.

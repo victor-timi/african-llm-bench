@@ -1,0 +1,7 @@
+---
+import TokenTaxPage from "@/layouts/TokenTaxPage.astro";
+import { TaxLanguages } from "@/components/tokentax/TaxLanguages";
+import { loadTokenTax } from "@/lib/tokenTax";
+const data = loadTokenTax();
+---
+<TokenTaxPage view="languages">{data && <TaxLanguages client:load data={data} />}</TokenTaxPage>

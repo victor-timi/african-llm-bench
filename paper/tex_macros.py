@@ -1,0 +1,95 @@
+"""Every number quoted in the paper's prose, as LaTeX macros computed from the data."""
+import re
+from statistics import mean
+
+from inputs import is_local, label, pending_models
+from tex_tokentax import TAX_LANGS, by_ratio, lang_mean, mean_ratio, measured, pending, window_share
+from texfmt import LANG_TEX, Z95, esc, listing, macro, num, pct
+
+
+def _items(board: dict) -> str:
+    counts = sorted(set(board.get("items_per_task", {}).values()))
+    if not counts:
+        return "pending"
+    return str(counts[0]) if len(counts) == 1 else f"{counts[0]} to {counts[-1]}"
+
+
+def _board(inputs: dict) -> str:
+    board = inputs["board"]
+    models = [m for m in board["models"] if m.get("overall")]
+    top = max(models, key=lambda m: m["overall"]["score"])
+    opened = [m for m in models if m.get("open_weights")]
+    best_open = max(opened, key=lambda m: m["overall"]["score"]) if opened else None
+    first = [esc(label(m)) for m in models if m.get("rank") == 1]
+    waiting = [esc(label(m)) for m in pending_models(inputs)]
+    out = [macro("RunDate", esc(board["run_date"])), macro("NumScored", len(models)), macro("NumPending", len(waiting)),
+           macro("PendingModels", listing(waiting)), macro("ItemsPerTask", _items(board)),
+           macro("JudgeLabel", esc(board["judge"]["label"])), macro("NumLanguages", len(board["languages"])),
+           macro("TopModel", esc(label(top))), macro("TopScore", num(top["overall"]["score"])),
+           macro("TopMargin", num(Z95 * (top["overall"].get("se") or 0))),
+           macro("NumRankOne", len(first)), macro("RankOneModels", listing(first))]
+    if best_open:
+        out += [macro("TopOpenModel", esc(label(best_open))), macro("TopOpenScore", num(best_open["overall"]["score"])),
+                macro("OpenGap", num(top["overall"]["score"] - best_open["overall"]["score"]))]
+    return "".join(out + _costs(models) + _writing(board))
+
+
+def _costs(models: list[dict]) -> list[str]:
+    paid = [m for m in models if not is_local(m) and m["usage"].get("cost_per_1k")]
+    if not paid:
+        return []
+    lo = min(paid, key=lambda m: m["usage"]["cost_per_1k"])
+    hi = max(paid, key=lambda m: m["usage"]["cost_per_1k"])
+    return [macro("CostMinModel", esc(label(lo))), macro("CostMin", num(lo["usage"]["cost_per_1k"], 2)),
+            macro("CostMaxModel", esc(label(hi))), macro("CostMax", num(hi["usage"]["cost_per_1k"], 2)),
+            macro("NumLocal", sum(is_local(m) for m in models))]
+
+
+def _writing(board: dict) -> list[str]:
+    """The language whose answers most often come back in the wrong language, averaged over models."""
+    rates = {}
+    for lang in (x["code"] for x in board["languages"]):
+        values = [(m.get("writing") or {}).get(lang, {}) or {} for m in board["models"]]
+        found = [v["lang_match"] for v in values if v.get("lang_match") is not None]
+        if found:
+            rates[lang] = mean(found)
+    if not rates:
+        return []
+    lang = min(rates, key=rates.get)
+    return [macro("WeakestRLLang", LANG_TEX[lang]), macro("WeakestRLRate", pct(rates[lang]))]
+
+
+def _tax(tax: dict) -> str:
+    counted, waiting = by_ratio(tax), pending(tax)
+    out = [macro("TaxDate", esc(tax.get("date") or "pending")), macro("TaxCounted", len(counted)),
+           macro("TaxPendingCount", len(waiting)), macro("TaxPendingModels", listing([esc(label(m)) for m in waiting]))]
+    if not counted:
+        return "".join(out)
+    lo, hi = counted[0], counted[-1]
+    per_lang = {c: lang_mean(tax, c, "ratio") for c in TAX_LANGS}
+    per_lang = {c: v for c, v in per_lang.items() if v is not None}
+    worst, best = max(per_lang, key=per_lang.get), min(per_lang, key=per_lang.get)
+    out += [macro("TaxMinModel", esc(label(lo))), macro("TaxMinRatio", num(mean_ratio(lo), 2)),
+            macro("TaxMaxModel", esc(label(hi))), macro("TaxMaxRatio", num(mean_ratio(hi), 2)),
+            macro("TaxTopLang", LANG_TEX[worst]), macro("TaxTopLangRatio", num(per_lang[worst], 2)),
+            macro("TaxLowLang", LANG_TEX[best]), macro("TaxLowLangRatio", num(per_lang[best], 2)),
+            macro("YoWindowShare", pct(window_share(tax, "yo"))), macro("YoLoneMarks", pct(lang_mean(tax, "yo", "lone_marks"), 1)),
+            macro("TaxSentences", max(m.get("sentences", 0) for m in measured(tax))),
+            macro("WindowTokens", f"{max(m.get('window') or 0 for m in measured(tax)):,}".replace(",", "{,}"))]
+    return "".join(out)
+
+
+PENDING_DEFAULTS = (
+    "TopOpenModel", "TopOpenScore", "OpenGap", "CostMinModel", "CostMin", "CostMaxModel", "CostMax", "NumLocal",
+    "WeakestRLLang", "WeakestRLRate", "TaxMinModel", "TaxMinRatio", "TaxMaxModel", "TaxMaxRatio", "TaxTopLang",
+    "TaxTopLangRatio", "TaxLowLang", "TaxLowLangRatio", "YoWindowShare", "YoLoneMarks", "TaxSentences", "WindowTokens",
+)
+
+
+def build(inputs: dict) -> str:
+    """All macros; any value the data cannot give yet reads "pending" so the paper still compiles."""
+    header = "% Generated by paper/build_tables.py from the repository's result files. Do not edit by hand.\n"
+    body = _board(inputs) + _tax(inputs["tax"])
+    defined = set(re.findall(r"\\newcommand\{\\(\w+)\}", body))
+    fallback = "".join(macro(name, "pending") for name in PENDING_DEFAULTS if name not in defined)
+    return header + body + fallback

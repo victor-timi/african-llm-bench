@@ -1,0 +1,10 @@
+{
+  "model": "gpt-6.2-sol",
+  "label": "GPT-6.2 Sol",
+  "org": "OpenAI",
+  "open_weights": false,
+  "status": "pending",
+  "method": "api",
+  "sentences": 200,
+  "note": "needs the paid count (--confirm)"
+}

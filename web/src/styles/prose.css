@@ -1,0 +1,32 @@
+/* Long-form docs text. Children of .not-prose keep their own styles. */
+.prose-bench { font-size: 1.0625rem; line-height: 1.75; color: var(--color-fg); }
+.prose-bench :where(p, ul, ol, pre, table, blockquote):not(:where(.not-prose *)) { margin: 0 0 1.25rem; }
+.prose-bench :where(p):not(:where(.not-prose *)) { color: var(--color-fg-muted); }
+.prose-bench :where(h2):not(:where(.not-prose *)) { font-family: var(--font-display); font-weight: 760; font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.035em; margin: 3.5rem 0 1rem; scroll-margin-top: 7rem; }
+.prose-bench :where(h3):not(:where(.not-prose *)) { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; margin: 2.25rem 0 0.75rem; scroll-margin-top: 7rem; }
+.prose-bench :where(h2, h3) { position: relative; }
+.prose-bench .heading-anchor { margin-left: 0.5rem; color: var(--color-fg-faint); opacity: 0; text-decoration: none; font-family: var(--font-mono); font-size: 0.8em; transition: opacity var(--dur-base), color var(--dur-base); }
+.prose-bench :where(h2, h3):hover .heading-anchor, .prose-bench .heading-anchor:focus-visible { opacity: 1; }
+.prose-bench .heading-anchor:hover { color: var(--color-accent); }
+.prose-bench :where(ul):not(:where(.not-prose *)) { list-style: disc; padding-left: 1.4rem; }
+.prose-bench :where(ol):not(:where(.not-prose *)) { list-style: decimal; padding-left: 1.4rem; }
+.prose-bench :where(li):not(:where(.not-prose *)) { margin: 0.4rem 0; color: var(--color-fg-muted); }
+.prose-bench :where(li)::marker { color: var(--color-accent); }
+.prose-bench :where(a):not(:where(.not-prose *, .heading-anchor)) { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-accent-line); text-underline-offset: 3px; transition: text-decoration-color var(--dur-base), color var(--dur-base); }
+.prose-bench :where(a):not(:where(.not-prose *, .heading-anchor)):hover { text-decoration-color: var(--color-accent); }
+.prose-bench :where(strong) { font-weight: 600; color: var(--color-fg); }
+.prose-bench :where(:not(pre) > code):not(:where(.not-prose *)) { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-raised); padding: 0.15em 0.4em; border-radius: 6px; color: var(--color-fg); }
+.prose-bench :where(pre):not(:where(.not-prose *)) { background: var(--color-sunken) !important; color: var(--color-fg); border-radius: var(--radius-card); padding: 1.25rem 1.5rem; overflow-x: auto; box-shadow: inset 0 0 0 1px var(--color-line); font-size: 0.9375rem; }
+.prose-bench :where(pre code) { font-family: var(--font-mono); }
+.prose-bench :where(pre code span) { color: var(--shiki-light); }
+:root[data-theme="dark"] .prose-bench :where(pre code span) { color: var(--shiki-dark); }
+.prose-bench :where(table):not(:where(.not-prose *)) { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; background: var(--color-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); font-size: 1rem; }
+/* Phones: the table scrolls sideways inside its card. */
+@media (max-width: 639px) { .prose-bench :where(table):not(:where(.not-prose *)) { display: block; overflow-x: auto; } }
+.prose-bench :where(th):not(:where(.not-prose *)) { text-align: left; color: var(--color-fg-muted); font-weight: 500; font-size: 0.875rem; padding: 0.85rem 1rem; background: var(--color-raised); white-space: nowrap; }
+.prose-bench :where(td):not(:where(.not-prose *)) { padding: 0.75rem 1rem; border-top: 1px solid var(--color-line); vertical-align: top; color: var(--color-fg); transition: background-color var(--dur-fast); }
+.prose-bench :where(tr:hover td):not(:where(.not-prose *)) { background: var(--color-raised); }
+.prose-bench :where(th, td):first-child { padding-left: 1.5rem; }
+.prose-bench :where(blockquote):not(:where(.not-prose *)) { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; border-radius: 16px; background: var(--color-accent-soft); }
+.prose-bench :where(blockquote p) { margin: 0 !important; color: var(--color-fg) !important; }
+.prose-bench :where(blockquote strong) { color: var(--color-accent); }

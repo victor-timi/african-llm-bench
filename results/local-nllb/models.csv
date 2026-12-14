@@ -1,0 +1,2 @@
+model,input_tokens,output_tokens,reasoning_tokens,cost_usd,no_answer_pct,knowledge_pct,news_topic_pct,sentiment_pct,ner_f1_pct,chrf_en_xx,chrf_xx_en,lang_match_pct,judge_1_to_5
+nllb-200-3.3b,7957.0,7864.0,0.0,0.0,0.0,,,,,46.32,57.48,,

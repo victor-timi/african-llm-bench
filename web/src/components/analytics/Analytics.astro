@@ -1,0 +1,7 @@
+---
+import { CF_ANALYTICS_TOKEN } from "@/lib/analytics";
+const beacon = CF_ANALYTICS_TOKEN ? JSON.stringify({ token: CF_ANALYTICS_TOKEN, spa: true }) : null;
+---
+{beacon && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon}></script>
+)}
