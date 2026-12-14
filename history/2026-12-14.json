@@ -108,21 +108,21 @@
    "slug": "moonshotai/kimi-k3.1-pro",
    "rank": 4,
    "overall": {
-    "score": 72.69,
-    "se": 0.79
+    "score": 72.29,
+    "se": 0.8
    },
    "langs": {
     "yo": {
-     "score": 60.89,
-     "se": 1.88
+     "score": 60.39,
+     "se": 1.9
     },
     "ig": {
-     "score": 64.03,
-     "se": 1.87
+     "score": 63.49,
+     "se": 1.88
     },
     "ha": {
-     "score": 70.83,
-     "se": 1.77
+     "score": 69.88,
+     "se": 1.82
     },
     "pcm": {
      "score": 88.61,
@@ -271,7 +271,7 @@
    "label": "Muse Glimmer 30B",
    "org": "Meta",
    "slug": "meta/muse-glimmer-30b",
-   "rank": 5,
+   "rank": 4,
    "overall": {
     "score": 69.22,
     "se": 0.83
