@@ -35,9 +35,9 @@
 <rect x="170" y="192" width="388.1" height="8" rx="2" fill="#00b894"><title>gpt-6.2-sol, Hausa: 84.0%</title></rect>
 <rect x="170" y="202" width="425.0" height="8" rx="2" fill="#f2a600"><title>gpt-6.2-sol, Kiswahili: 92.0%</title></rect>
 <text x="160" y="250.0" font-size="14" fill="#191919" text-anchor="end">kimi-k3.1-pro</text>
-<rect x="170" y="226" width="318.8" height="8" rx="2" fill="#257de0"><title>kimi-k3.1-pro, Yorùbá: 69.0%</title></rect>
-<rect x="170" y="236" width="337.3" height="8" rx="2" fill="#f47230"><title>kimi-k3.1-pro, Igbo: 73.0%</title></rect>
-<rect x="170" y="246" width="360.4" height="8" rx="2" fill="#00b894"><title>kimi-k3.1-pro, Hausa: 78.0%</title></rect>
+<rect x="170" y="226" width="316.5" height="8" rx="2" fill="#257de0"><title>kimi-k3.1-pro, Yorùbá: 68.5%</title></rect>
+<rect x="170" y="236" width="332.6" height="8" rx="2" fill="#f47230"><title>kimi-k3.1-pro, Igbo: 72.0%</title></rect>
+<rect x="170" y="246" width="353.4" height="8" rx="2" fill="#00b894"><title>kimi-k3.1-pro, Hausa: 76.5%</title></rect>
 <rect x="170" y="256" width="413.5" height="8" rx="2" fill="#f2a600"><title>kimi-k3.1-pro, Kiswahili: 89.5%</title></rect>
 <text x="160" y="304.0" font-size="14" fill="#191919" text-anchor="end">glm-5.3</text>
 <rect x="170" y="280" width="318.8" height="8" rx="2" fill="#257de0"><title>glm-5.3, Yorùbá: 69.0%</title></rect>

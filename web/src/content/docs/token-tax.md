@@ -25,6 +25,8 @@ For each model, the tokens for all 200 sentences in a language are divided by th
 
 Special tokens such as the start of a message are left out, so only the sentence itself is counted. Models whose tokenizer is gated, or that need a provider count, are listed as not counted yet until their count is in.
 
+When a provider refuses to read a sentence (a content filter), that one sentence is counted with the nearest public tokenizer from the same maker instead: Gemma 4 for Gemini 4 Hydrogen, which refused 1 of its 1,000 sentences.
+
 ## The cost
 
 Cost per 1,000 sentences is the average tokens per sentence, times 1,000, times the model's list input price. Output is left out, because the answer's length depends on the task rather than on the language of the question. Local models have no list price.

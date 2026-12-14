@@ -6,10 +6,10 @@ from albench.client import ChatClient
 from albench.config import BenchConfig, Model
 from albench.site.token_tax import export, export_examples, export_pieces
 from albench.spend import Budget, BudgetReached
-from albench.tokentax.counters import CounterUnavailable, hf_counter, hf_pieces, tokenizer_sources
+from albench.tokentax.counters import CounterUnavailable, hf_counter, hf_pieces, refusal_fallbacks, tokenizer_sources
 from albench.tokentax.extra import with_extras
 from albench.tokentax.measure import Counter, count_all, tax
-from albench.tokentax.paid import estimate, paid_counter
+from albench.tokentax.paid import estimate, paid_counter, refused
 from albench.tokentax.sample import example_index, sample_sentences
 from albench.tokentax.shape import WINDOW, shape
 
@@ -59,12 +59,23 @@ def paid_estimate(cfg: BenchConfig, models: list[Model], sentences: dict) -> tup
     return "\n".join(["One-token OpenRouter calls for models with no public tokenizer:", *lines, f"  total ${total:.4f}"]), total
 
 
+def _refusal_note(model: Model, source: str | None) -> str:
+    n = len(refused(model.name))
+    if not n:
+        return ""
+    return f"{n} sentence{'s' if n > 1 else ''} the provider refused to read counted with {source.removeprefix('hf:')}'s tokenizer"
+
+
 def paid_counts(cfg: BenchConfig, models: list[Model], sentences: dict, budget: Budget) -> list[dict]:
-    rows = []
+    rows, fallbacks = [], refusal_fallbacks()
     for m in models:
         budget.check(f"token tax {m.name}", estimate(cfg, m, sentences)[2])
         client = ChatClient(cfg.endpoints[m.endpoint], m)
-        rows.append(_record(m, "measured", "api", sentences, paid_counter(client, cfg.temperature, m.name)))
+        source = fallbacks.get(m.name)
+        count = paid_counter(client, cfg.temperature, m.name, fallback=hf_counter(source) if source else None)
+        row = _record(m, "measured", "api", sentences, count)
+        row["note"] = _refusal_note(m, source)
+        rows.append(row)
         print(f"{m.name}: counted through OpenRouter")
     return rows
 

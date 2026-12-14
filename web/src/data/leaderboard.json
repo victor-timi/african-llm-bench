@@ -265,8 +265,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 82.48,
+     "se": 0.75
+    },
+    "heldout": {
+     "score": 79.56,
+     "se": 1.57
+    }
    },
    "rank": 1
   },
@@ -486,8 +492,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 81.04,
+     "se": 0.77
+    },
+    "heldout": {
+     "score": 78.08,
+     "se": 1.57
+    }
    },
    "rank": 1
   },
@@ -707,8 +719,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 79.94,
+     "se": 0.81
+    },
+    "heldout": {
+     "score": 76.43,
+     "se": 1.6
+    }
    },
    "rank": 1
   },
@@ -724,16 +742,16 @@
    "cells": {
     "knowledge": {
      "yo": {
-      "score": 57.33,
-      "se": 6.22
+      "score": 56.0,
+      "se": 6.27
      },
      "ig": {
-      "score": 66.67,
-      "se": 5.73
+      "score": 64.0,
+      "se": 5.85
      },
      "ha": {
-      "score": 77.33,
-      "se": 4.96
+      "score": 73.33,
+      "se": 5.33
      },
      "pcm": null,
      "sw": {
@@ -762,16 +780,16 @@
     },
     "understanding": {
      "yo": {
-      "score": 78.1,
-      "se": 3.88
+      "score": 76.93,
+      "se": 3.95
      },
      "ig": {
       "score": 60.64,
       "se": 4.52
      },
      "ha": {
-      "score": 65.16,
-      "se": 4.52
+      "score": 64.39,
+      "se": 4.56
      },
      "pcm": {
       "score": 79.54,
@@ -826,16 +844,16 @@
    },
    "langs": {
     "yo": {
-     "score": 60.89,
-     "se": 1.88
+     "score": 60.39,
+     "se": 1.9
     },
     "ig": {
-     "score": 64.03,
-     "se": 1.87
+     "score": 63.49,
+     "se": 1.88
     },
     "ha": {
-     "score": 70.83,
-     "se": 1.77
+     "score": 69.88,
+     "se": 1.82
     },
     "pcm": {
      "score": 88.61,
@@ -848,16 +866,16 @@
    },
    "groups": {
     "knowledge": {
-     "score": 73.33,
-     "se": 2.58
+     "score": 71.33,
+     "se": 2.65
     },
     "reasoning": {
      "score": 66.5,
      "se": 2.81
     },
     "understanding": {
-     "score": 69.2,
-     "se": 1.9
+     "score": 68.81,
+     "se": 1.91
     },
     "translation": {
      "score": 51.63,
@@ -869,15 +887,15 @@
     }
    },
    "overall": {
-    "score": 72.69,
-    "se": 0.79
+    "score": 72.29,
+    "se": 0.8
    },
    "usage": {
     "items": 2000,
-    "cost_usd": 2.8921,
-    "cost_per_1k": 1.446,
-    "thinking_per_item": 91.5,
-    "output_per_item": 172.3,
+    "cost_usd": 2.1446,
+    "cost_per_1k": 1.0723,
+    "thinking_per_item": 48.8,
+    "output_per_item": 126.4,
     "no_answer_pct": 0.0
    },
    "writing": {
@@ -928,8 +946,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 72.56,
+     "se": 0.89
+    },
+    "heldout": {
+     "score": 71.58,
+     "se": 1.75
+    }
    },
    "rank": 4
   },
@@ -1149,8 +1173,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 72.65,
+     "se": 0.93
+    },
+    "heldout": {
+     "score": 70.31,
+     "se": 1.83
+    }
    },
    "rank": 4
   },
@@ -1597,8 +1627,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 70.17,
+     "se": 0.95
+    },
+    "heldout": {
+     "score": 69.33,
+     "se": 1.81
+    }
    },
    "rank": 4
   },
@@ -1818,8 +1854,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 70.07,
+     "se": 0.95
+    },
+    "heldout": {
+     "score": 67.71,
+     "se": 1.83
+    }
    },
    "rank": 4
   },
@@ -2039,10 +2081,16 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 69.66,
+     "se": 0.92
+    },
+    "heldout": {
+     "score": 67.77,
+     "se": 1.82
+    }
    },
-   "rank": 5
+   "rank": 4
   },
   {
    "name": "glm-5.3",
@@ -2260,8 +2308,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 68.9,
+     "se": 0.92
+    },
+    "heldout": {
+     "score": 68.41,
+     "se": 1.8
+    }
    },
    "rank": 6
   },
@@ -2481,8 +2535,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 69.73,
+     "se": 0.9
+    },
+    "heldout": {
+     "score": 63.98,
+     "se": 1.85
+    }
    },
    "rank": 7
   },
@@ -2702,8 +2762,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 65.09,
+     "se": 0.97
+    },
+    "heldout": {
+     "score": 63.2,
+     "se": 1.97
+    }
    },
    "rank": 12
   },
@@ -2923,8 +2989,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 60.3,
+     "se": 0.98
+    },
+    "heldout": {
+     "score": 59.96,
+     "se": 1.9
+    }
    },
    "rank": 13
   },
@@ -3144,8 +3216,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 58.93,
+     "se": 0.96
+    },
+    "heldout": {
+     "score": 57.98,
+     "se": 1.91
+    }
    },
    "rank": 13
   },
@@ -3971,8 +4049,14 @@
     }
    },
    "splits": {
-    "public": null,
-    "heldout": null
+    "public": {
+     "score": 41.0,
+     "se": 1.01
+    },
+    "heldout": {
+     "score": 39.3,
+     "se": 1.95
+    }
    },
    "rank": 18
   },

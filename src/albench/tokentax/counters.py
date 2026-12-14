@@ -16,8 +16,17 @@ class CounterUnavailable(Exception):
     """The free counter cannot run: the library is missing or the tokenizer file cannot be fetched."""
 
 
-def tokenizer_sources(path: Path = SOURCES) -> dict[str, str]:
+def _load(path: Path) -> dict:
     return tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def tokenizer_sources(path: Path = SOURCES) -> dict[str, str]:
+    return {k: v for k, v in _load(path).items() if isinstance(v, str)}
+
+
+def refusal_fallbacks(path: Path = SOURCES) -> dict[str, str]:
+    """Per model, the public tokenizer that counts a sentence its provider refuses to read."""
+    return _load(path).get("refusal_fallback", {})
 
 
 def parse_source(source: str) -> tuple[str, str]:

@@ -10,6 +10,7 @@
 "mimo-v2.6-pro" = "hf:XiaomiMiMo/MiMo-V2.6-Pro-RL"
 "gemma-4-31b" = "hf:google/gemma-4-31B-it"
 "gemma-4-e4b" = "hf:google/gemma-4-E4B-it"
+"nllb-200-3.3b" = "hf:facebook/nllb-200-3.3B"
 "muse-glimmer-30b" = "hf:meta-models/Muse-Glimmer-30B"
 "command-a-plus" = "hf:CohereLabs/command-a-plus-05-2026-bf16"
 "mistral-large-4" = "hf:mistralai/Mistral-Large-4-1T-A52B"
@@ -17,3 +18,8 @@
 "tiny-aya-earth" = "hf:CohereLabs/tiny-aya-earth"
 "sunflower-14b" = "hf:Sunbird/Sunflower-14B"
 "sunflower-32b" = "hf:Sunbird/Sunflower-32B"
+
+# A sentence the provider refuses to read (a content block) is counted with this public tokenizer instead,
+# and the model's note says how many. Gemma 4 is Google's nearest public tokenizer to Gemini 4.
+[refusal_fallback]
+"gemini-4-hydrogen" = "hf:google/gemma-4-31B-it"
