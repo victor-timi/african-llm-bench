@@ -129,6 +129,12 @@ number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflo
 .pin-pulse { transform-box: fill-box; transform-origin: center; animation: pin-pulse 1.8s var(--ease-out-soft) infinite; }
 @keyframes pin-pulse { from { transform: scale(0.4); opacity: 0.55; } to { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pin-pulse { animation: none; opacity: 0.25; } }
+/* The current section tab's bar grows from its centre and its wash fades in when a page opens. */
+.tab-bar-in { animation: tab-bar-in var(--dur-slow) var(--ease-out-soft) both; }
+.tab-wash-in { animation: tab-wash-in var(--dur-slow) var(--ease-out-soft) both; }
+@keyframes tab-bar-in { from { transform: scaleX(0); } }
+@keyframes tab-wash-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tab-bar-in, .tab-wash-in { animation: none; } }
 
 /* Cost chooser plot: points glide when the view changes, text stays in the text inks. */
 .cost-point { transition: transform var(--dur-slow) var(--ease-out-soft), opacity var(--dur-base) var(--ease-out-soft); cursor: pointer; outline: none; }

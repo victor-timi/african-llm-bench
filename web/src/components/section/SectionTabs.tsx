@@ -5,7 +5,7 @@ import { useScrollEdges } from "@/components/contents/useScrollEdges";
 
 export interface SectionView { key: string; path: string; label: string; title: string; lead: string }
 
-/** A section's views as numbered underline tabs on a full-width rule, the current one marked in the accent, one page each; on narrow screens they scroll sideways with chevrons and keep the current tab in view. */
+/** A section's views as numbered underline tabs on a full-width rule: each number in a tile, the current one lime with an accent bar and a soft wash that grow in when the page opens, one page each; on narrow screens they scroll sideways with chevrons and keep the current tab in view. */
 export function SectionTabs({ views, current, base, label }: { views: readonly SectionView[]; current: string; base: string; label: string }) {
   const strip = useRef<HTMLUListElement>(null);
   const edges = useScrollEdges(strip);
@@ -26,10 +26,15 @@ export function SectionTabs({ views, current, base, label }: { views: readonly S
           return (
             <li key={v.key} className="flex flex-none">
               <a href={`${base}${v.path}`} data-view-tab aria-current={on ? "page" : undefined}
-                className={`fx relative flex items-center gap-2 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${on ? "text-fg" : "text-fg-muted hover:text-fg"}`}>
-                <span className={`font-mono font-medium ${on ? "text-accent" : "text-fg-faint"}`} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                className={`fx group relative flex items-center gap-2.5 px-1 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${on ? "text-fg" : "text-fg-muted hover:text-fg"}`}>
+                <span className={`fx grid h-7 min-w-8 place-items-center rounded-lg px-1.5 font-mono text-sm font-medium tabular-nums ${on ? "bg-accent-fill text-on-accent shadow-card" : "bg-raised text-fg-faint group-hover:bg-raised-2 group-hover:text-fg"}`} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 {v.label}
-                <span className={`fx absolute inset-x-0 -bottom-px h-[3px] rounded-full bg-accent ${on ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
+                {on ? (
+                  <>
+                    <span className="tab-wash-in pointer-events-none absolute inset-x-0 -bottom-px h-6 rounded-t-lg bg-linear-to-t from-accent-soft to-transparent" aria-hidden="true" />
+                    <span className="tab-bar-in absolute inset-x-0 -bottom-px h-[3px] rounded-t-full bg-accent" aria-hidden="true" />
+                  </>
+                ) : null}
               </a>
             </li>
           );
