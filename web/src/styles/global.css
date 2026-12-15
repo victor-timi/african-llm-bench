@@ -104,21 +104,22 @@ number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflo
   background-position: 0 0, 22px 22px;
 }
 
+/* Nothing widens the page sideways on a phone; wide content scrolls inside its own frame. */
+html { overflow-x: clip; }
+
 /* Hover tooltips from a data attribute, for table cells. */
 [data-tip] { position: relative; }
 [data-tip]::after {
   content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 5; pointer-events: none;
-  translate: -50% 4px; opacity: 0; white-space: pre-line; width: max-content; max-width: 18rem; text-align: left; border-radius: 10px; padding: 0.45rem 0.7rem;
+  translate: -50% 4px; opacity: 0; white-space: pre-line; width: max-content; max-width: min(18rem, calc(100vw - 2.5rem)); text-align: left; border-radius: 10px; padding: 0.45rem 0.7rem;
   background: var(--color-fg); color: var(--color-page); font: 500 0.875rem/1.3 var(--font-body);
-  transition: opacity var(--dur-fast) var(--ease-out-soft), translate var(--dur-fast) var(--ease-out-soft);
+  display: none; transition: opacity var(--dur-fast) var(--ease-out-soft), translate var(--dur-fast) var(--ease-out-soft), display var(--dur-fast) allow-discrete;
 }
-[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { display: block; opacity: 1; translate: -50% 0; }
+@starting-style { [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 0; } }
 /* Tips on figures at a right edge open leftwards, so they never reach past their panel. */
 [data-tip].tip-end::after { left: auto; right: 0; translate: 0 4px; }
 [data-tip].tip-end:hover::after, [data-tip].tip-end:focus-visible::after { translate: 0 0; }
-/* Tips on a help mark open downwards, clear of the pinned bars above. */
-[data-tip].tip-below::after { bottom: auto; top: calc(100% + 8px); left: -0.75rem; z-index: 30; translate: 0 -4px; }
-[data-tip].tip-below:hover::after, [data-tip].tip-below:focus-visible::after { translate: 0 0; }
 
 @utility hairline-b { border-bottom: 1px solid var(--color-line); }
 

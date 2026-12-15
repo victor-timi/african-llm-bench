@@ -31,7 +31,7 @@ interface Props extends BoardItemProps {
 }
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
-const cell = "fx border-y border-transparent px-3 py-5 align-top text-fg group-hover:bg-sunken";
+const cell = "fx border-y border-transparent px-2 py-3 align-top md:px-3 md:py-5 text-fg group-hover:bg-sunken";
 
 /** One model's row and its detail panel; clicking anywhere on the row that is not a control opens the panel. */
 export function BoardRow({ data, m, score, columns, sort, open, move, slot, full, onOpen, onCompare }: Props) {
@@ -44,9 +44,9 @@ export function BoardRow({ data, m, score, columns, sort, open, move, slot, full
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ layout: { duration: 0.45, ease }, duration: 0.25 }}>
         <ModelCell m={m} open={open} move={move} onToggle={onOpen} />
         <td className={`${cell} ${hot("score")}`}>
-          <ScoreText score={score} className="figure text-4xl" />
+          <ScoreText score={score} className="figure text-2xl md:text-4xl" />
           {range ? <span className="ml-1.5 text-sm text-fg-faint">±{range}</span> : null}
-          {score ? <Meter value={score.score} className="mt-2.5 w-40" colour={m.rank === 1 ? "var(--color-accent-fill)" : "var(--color-fg)"} /> : null}
+          {score ? <Meter value={score.score} className="mt-2.5 w-24 md:w-40" colour={m.rank === 1 ? "var(--color-accent-fill)" : "var(--color-fg)"} /> : null}
         </td>
         {columns.map((c) => <td key={c.key} className={`${cell} ${hot(`col:${c.key}`)}`}><ScoreText score={c.score(m)} /></td>)}
         <td className={`${cell} ${hot("cost")}`}>{costLabel(m)}</td>

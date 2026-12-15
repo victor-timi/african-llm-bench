@@ -20,19 +20,19 @@ export function SectionTabs({ views, current, base, label }: { views: readonly S
     <nav aria-label={label} data-pinned-bar className="bleed sticky top-(--nav-h) z-25 border-b border-line bg-page">
       <div className="flex h-14 items-center gap-2">
       {edges.overflows ? <IconButton icon="left" label={copy.contents.earlier} disabled={edges.atStart} onClick={() => edges.step(-1)} /> : null}
-      <ul ref={strip} className="flex h-full min-w-0 flex-1 items-stretch gap-6 overflow-x-auto [scrollbar-width:none]">
+      <ul ref={strip} className="flex h-full min-w-0 flex-1 items-stretch gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none]">
         {views.map((v, i) => {
           const on = v.key === current;
           return (
             <li key={v.key} className="flex flex-none">
               <a href={`${base}${v.path}`} data-view-tab aria-current={on ? "page" : undefined}
-                className={`fx group relative flex items-center gap-2.5 px-1 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${on ? "text-fg" : "text-fg-muted hover:text-fg"}`}>
+                className={`fx group relative flex items-center gap-2.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${on ? "text-fg" : "text-fg-muted hover:text-fg"}`}>
                 <span className={`fx grid h-7 min-w-8 place-items-center rounded-lg px-1.5 font-mono text-sm font-medium tabular-nums ${on ? "bg-accent-fill text-on-accent shadow-card" : "bg-raised text-fg-faint group-hover:bg-raised-2 group-hover:text-fg"}`} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 {v.label}
                 {on ? (
                   <>
-                    <span className="tab-wash-in pointer-events-none absolute inset-x-0 -bottom-px h-6 rounded-t-lg bg-linear-to-t from-accent-soft to-transparent" aria-hidden="true" />
-                    <span className="tab-bar-in absolute inset-x-0 -bottom-px h-[3px] rounded-t-full bg-accent" aria-hidden="true" />
+                    <span className="tab-wash-in pointer-events-none absolute inset-x-0 bottom-0 h-6 rounded-t-lg bg-linear-to-t from-accent-soft to-transparent" aria-hidden="true" />
+                    <span className="tab-bar-in absolute inset-x-0 bottom-0 h-[3px] rounded-t-full bg-accent" aria-hidden="true" />
                   </>
                 ) : null}
               </a>
