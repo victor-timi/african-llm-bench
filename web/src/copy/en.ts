@@ -168,7 +168,6 @@ export const copy = {
     reset: "Reset filters",
     noMatch: "No model matches these filters",
     score: "Score",
-    sort: "Sort by",
     rank: "Rank",
     details: "Details",
     expand: "Show details for {model}",

@@ -24,7 +24,7 @@ export function TaxRow({ data, m, board }: { data: TokenTax; m: Measured; board:
     <>
       <motion.tr layout="position" onClick={onRow} className="lift-row group cursor-pointer"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ layout: { duration: 0.45, ease }, duration: 0.25 }}>
-        <td className="fx sticky left-0 z-1 rounded-l-[var(--radius-card)] border-y border-l border-transparent bg-surface py-5 pr-3 pl-4 align-top group-hover:bg-sunken">
+        <td className="fx sticky left-0 z-1 rounded-l-[var(--radius-card)] border-y border-l border-transparent bg-surface py-4 pr-2 pl-3 align-top group-hover:bg-sunken md:py-5 md:pr-3 md:pl-4">
           <TaxModelName m={m} rank={board.rank[m.model]} open={open} onToggle={() => board.toggle(m.model)} />
         </td>
         {data.languages.map((l) => (

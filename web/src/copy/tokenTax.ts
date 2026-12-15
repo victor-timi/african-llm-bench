@@ -50,7 +50,6 @@ export const tokenTax = {
   fairestIn: "Fairest in {lang}",
   ratio: "{value}x",
   average: "Average",
-  costIn: "Cost per 1,000 sentences, {lang}",
   notCounted: "Not counted yet",
   notCountedNote: "Their tokenizer is gated or only reachable through the provider, so they are counted next.",
   local: "Local",
