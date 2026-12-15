@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
+import { IconButton } from "@/components/charts/IconButton";
 import { copy, fill } from "@/copy/en";
 import { ModelList } from "@/components/progress/ModelList";
 import { Caret } from "@/components/ui/Caret";
@@ -19,7 +20,11 @@ function Sheet({ close, list }: { close: () => void; list: ListProps }) {
       <motion.div className="absolute inset-0 bg-(--color-scrim) backdrop-blur-sm" onClick={close} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
       <motion.div role="dialog" aria-modal="true" aria-label={copy.progress.models} className="relative flex max-h-[80vh] flex-col rounded-t-[26px] bg-surface pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-float)]"
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ duration: 0.32, ease }} drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }} onDragEnd={onDragEnd}>
-        <span className="mx-auto mt-2.5 mb-2 h-1.5 w-10 flex-none rounded-full bg-raised-2" aria-hidden="true" />
+        <span className="sheet-grip" aria-hidden="true" />
+        <header className="flex flex-none items-center gap-3 px-5 pt-4 pb-2">
+          <span className="min-w-0 flex-1 text-lg leading-tight font-semibold text-fg">{copy.progress.models}</span>
+          <IconButton icon="close" label={copy.compare.close} onClick={close} />
+        </header>
         <ModelList {...list} large />
       </motion.div>
     </div>,

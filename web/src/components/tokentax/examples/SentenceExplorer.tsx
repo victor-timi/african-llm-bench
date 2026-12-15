@@ -78,10 +78,10 @@ export function SentenceExplorer({ data, base }: { data: TokenTax; base: string 
           </>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="neutral" icon="list">{t.example.credit.source}</Badge>
-          <Badge tone="neutral" icon="flask">{t.example.credit.makers}</Badge>
-          <Badge tone="ok" icon="open">{t.example.credit.licence}</Badge>
-          <Badge tone="neutral" icon="ruler">{t.example.credit.shared}</Badge>
+          <Badge tone="neutral" icon="list" wrap>{t.example.credit.source}</Badge>
+          <Badge tone="neutral" icon="flask" wrap>{t.example.credit.makers}</Badge>
+          <Badge tone="ok" icon="open" wrap>{t.example.credit.licence}</Badge>
+          <Badge tone="neutral" icon="ruler" wrap>{t.example.credit.shared}</Badge>
           <a href={`${base}docs/token-tax/#licence-of-the-published-sentences`} className="fx inline-flex h-7 items-center gap-1.5 rounded-full bg-head px-3 text-sm font-medium text-on-head hover:bg-accent-fill hover:text-on-accent">
             {t.example.creditLink}<Icon name="arrow" className="size-3.5" />
           </a>

@@ -32,19 +32,18 @@ export function ChartCard({ id, title, note, height, rows, children, swatch = "v
 
   return (
     <figure id={id} className="card flex min-w-0 scroll-mt-36 flex-col gap-5 pt-5" ref={body}>
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h3 className="title flex items-center gap-3">
-            <span className="size-3 flex-none rounded-[4px]" style={{ background: swatch }} aria-hidden="true" />
-            {title}
-          </h3>
-          <p className="text-sm text-fg-muted">{note}</p>
-        </div>
-        <div className="flex shrink-0 gap-1.5">
+      {/* The note sits under the title and buttons at full width on phones, and beside the buttons from sm up. */}
+      <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 sm:gap-y-1">
+        <h3 className="title flex items-center gap-3 self-center max-sm:text-xl">
+          <span className="size-3 flex-none rounded-[4px]" style={{ background: swatch }} aria-hidden="true" />
+          {title}
+        </h3>
+        <div className="flex shrink-0 gap-1.5 sm:row-span-2">
           <IconButton label={copy.chart.table} icon={asTable ? "chart" : "table"} pressed={asTable} onClick={() => setAsTable(!asTable)} />
           <IconButton label={copy.chart.link} icon={copied ? "check" : "link"} onClick={copyLink} />
           <IconButton label={copy.chart.download} icon="image" onClick={() => body.current && downloadChart(body.current, id)} disabled={asTable} />
         </div>
+        <p className="col-span-2 text-sm text-fg-muted sm:col-span-1">{note}</p>
       </header>
       <div style={{ height }} className="relative">
         <AnimatePresence mode="wait" initial={false}>

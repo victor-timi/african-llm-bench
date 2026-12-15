@@ -31,6 +31,15 @@ export function ScrollTable({ head, children, tableClassName, headClassName = ""
   const rail = useRef<HTMLDivElement>(null);
   const edges = useScrollEdges(box);
   const [size, setSize] = useState({ width: 0, head: 0, top: 0 });
+  /** Once the last row has scrolled up under the pinned header, the header goes too, so it never floats past the table. */
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const check = () => { const b = bodyTable.current?.getBoundingClientRect(); setPast(!!b && b.bottom < pinnedBottom() + (headTable.current?.offsetHeight ?? 0) + 8); };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => { window.removeEventListener("scroll", check); window.removeEventListener("resize", check); };
+  }, []);
 
   useEffect(() => {
     const body = bodyTable.current, header = headTable.current;
@@ -57,7 +66,7 @@ export function ScrollTable({ head, children, tableClassName, headClassName = ""
 
   return (
     <div className={`scroll-table relative ${className}`} data-scrolled={edges.atStart ? undefined : ""} onMouseLeave={onMouseLeave}>
-      <div ref={headBox} className={`sticky z-20 overflow-hidden ${backdrop === "page" ? "bg-page" : "bg-surface"}`} style={{ top: size.top, marginBottom: -size.head }}>
+      <div ref={headBox} className={`sticky z-20 overflow-hidden transition-opacity duration-(--dur-base) ease-out-soft ${past ? "pointer-events-none opacity-0" : ""} ${backdrop === "page" ? "bg-page" : "bg-surface"}`} style={{ top: size.top, marginBottom: -size.head }}>
         <table ref={headTable} className={`${tableClassName} table-fixed`} style={size.width ? { width: size.width, minWidth: size.width } : undefined}>
           {colgroup}
           <thead className={headClassName}>{head}</thead>
