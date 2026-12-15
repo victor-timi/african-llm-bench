@@ -103,6 +103,7 @@ export const copy = {
     output: "Output / 1M",
   },
   contents: { title: "On this page", earlier: "Earlier sections", later: "Later sections" },
+  scrollTable: "Table, scrolls sideways with the arrow keys",
   greetings: {
     label: "Welcome, in the five languages",
     items: [

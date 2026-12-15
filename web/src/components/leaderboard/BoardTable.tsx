@@ -6,6 +6,7 @@ import { SortHeader } from "@/components/leaderboard/SortHeader";
 import type { useBoard } from "@/components/leaderboard/useBoard";
 import { viewScore } from "@/lib/board";
 import type { Leaderboard } from "@/lib/data";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 interface Props {
   data: Leaderboard;
@@ -18,7 +19,7 @@ export function BoardTable({ data, board, moves }: Props) {
   const { columns, rows, sort, sortBy, filters, open, toggleOpen, compare } = board;
   return (
     <>
-    <div className="@container overflow-x-auto">
+    <ScrollTable className="@container">
       <table className="w-full min-w-[980px] border-separate border-spacing-y-2 text-left text-base">
         <thead className="table-head">
           <tr>
@@ -42,7 +43,7 @@ export function BoardTable({ data, board, moves }: Props) {
           </LayoutGroup>
         </tbody>
       </table>
-    </div>
+    </ScrollTable>
     </>
   );
 }

@@ -17,7 +17,7 @@ export function SectionTabs({ views, current, base, label }: { views: readonly S
     box.scrollLeft += t.left - b.left - b.width / 2 + t.width / 2;
   }, [edges.overflows]);
   return (
-    <nav aria-label={label} className="bleed sticky top-(--nav-h) z-25 border-b border-line bg-page">
+    <nav aria-label={label} data-pinned-bar className="bleed sticky top-(--nav-h) z-25 border-b border-line bg-page">
       <div className="flex h-14 items-center gap-2">
       {edges.overflows ? <IconButton icon="left" label={copy.contents.earlier} disabled={edges.atStart} onClick={() => edges.step(-1)} /> : null}
       <ul ref={strip} className="flex h-full min-w-0 flex-1 items-stretch gap-6 overflow-x-auto [scrollbar-width:none]">

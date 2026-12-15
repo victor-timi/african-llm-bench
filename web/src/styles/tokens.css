@@ -34,6 +34,7 @@
   --color-on-heat-1: #11281d; --color-on-heat-2: #11281d; --color-on-heat-3: #11281d; --color-on-heat-4: #11281d;
   --color-on-heat-5: #ffffff; --color-on-heat-6: #ffffff; --color-on-heat-7: #ffffff;
   --color-shade: rgb(19 33 26 / 0.08);
+  --color-edge: rgb(19 33 26 / 0.32); /* Scroll shadows on table edges; dark in both themes. */
   --color-pattern: rgb(58 106 18 / 0.12);
   --color-scrim: rgb(8 20 14 / 0.42);
 
@@ -107,6 +108,7 @@
   --color-on-heat-1: #ffffff; --color-on-heat-2: #ffffff; --color-on-heat-3: #ffffff; --color-on-heat-4: #0d1d16;
   --color-on-heat-5: #0d1d16; --color-on-heat-6: #0d1d16; --color-on-heat-7: #0d1d16;
   --color-shade: rgb(0 0 0 / 0.4);
+  --color-edge: rgb(0 0 0 / 0.7);
   --color-pattern: rgb(212 243 106 / 0.08);
 
   --color-series-1: #338ced;
