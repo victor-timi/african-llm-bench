@@ -28,7 +28,10 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
         <LanguageChips options={options} value={filters.lang} onPick={(c) => board.set("lang", c)} label={t.language} />
         <TaxFilterBar board={board} />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <UnitBadge measure={filters.measure} tipLabel={t.board.measureHelp} tip={[...t.measureNotes[filters.measure].split(" · "), t.board.costNote].join("\n")} />
+          <UnitBadge measure={filters.measure} help={{ title: t.board.measureHelp, lines: [
+            ...t.measureNotes[filters.measure].split(" · ").map((text, i) => ({ icon: i ? "check" as const : "ruler" as const, text })),
+            { icon: "coin", text: t.board.costNote },
+          ] }} />
           <a href={`${base}data/token-tax.csv`} download className="fx flex h-10 flex-none items-center gap-2 rounded-full bg-raised px-4 text-sm font-semibold text-fg hover:bg-raised-2">
             <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10" /></svg>
             {t.board.csv}
@@ -36,7 +39,7 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
         </div>
         {rows.length ? (
           <>
-            <ScrollTable className="@container" tableClassName="w-full min-w-[1000px] table-fixed md:min-w-[1240px] border-separate border-spacing-y-2 text-left text-base" headClassName="table-head" colgroup={<colgroup><col className="w-48 md:w-[22rem]" />{data.languages.map((l) => <col key={l.code} />)}<col className="w-40" /><col className="w-52" /></colgroup>} head={<>
+            <ScrollTable className="@container" tableClassName="w-full min-w-[952px] table-fixed md:min-w-[1240px] border-separate border-spacing-y-1.5 md:border-spacing-y-2 text-left text-base" headClassName="table-head" colgroup={<colgroup><col className="w-36 md:w-[22rem]" />{data.languages.map((l) => <col key={l.code} />)}<col className="w-40" /><col className="w-52" /></colgroup>} head={<>
                   <tr>
                     <ModelHead count={rows.length} />
                     {data.languages.map((l) => <SortHeader key={l.code} code={l.code} label={l.name} k={`lang:${l.code}` as TaxSortKey} sort={sort} onSort={sortBy} />)}

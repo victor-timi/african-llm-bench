@@ -17,10 +17,10 @@ const choices = [
 </div>
 
 <div data-theme-menu class="relative size-10 flex-none md:hidden">
-  <div role="group" aria-label={copy.theme.label} class="theme-stack absolute top-0 left-0 z-40 flex w-10 flex-col overflow-hidden rounded-full bg-raised">
+  <div role="group" aria-label={copy.theme.label} class="theme-stack absolute top-0 left-1/2 z-40 flex -translate-x-1/2 flex-col overflow-hidden rounded-full bg-raised">
     {choices.map((c) => (
       <button type="button" data-theme-choice={c.key} data-theme-stack-item aria-label={c.label} title={c.label} aria-pressed="false"
-        class="theme-item fx grid size-10 aria-pressed:pb-2 flex-none place-items-center rounded-full text-fg-muted outline-none hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-fill focus-visible:ring-inset aria-pressed:text-accent">
+        class="theme-item fx grid h-10 w-full aria-pressed:pb-2 flex-none place-items-center rounded-full text-fg-muted outline-none hover:text-fg focus-visible:ring-2 focus-visible:ring-accent-fill focus-visible:ring-inset aria-pressed:text-accent">
         <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.icon} /></svg>
       </button>
     ))}
@@ -36,8 +36,12 @@ const choices = [
   :global(html[data-theme-pref="dark"]) .theme-pill { translate: 4rem 0; }
 
   /* Phones: the current theme sits on top; opening grows the pill down to show the other two. */
-  .theme-stack { height: 2.5rem; transition: height var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out-soft), background-color var(--dur-base) var(--ease-out-soft); }
-  [data-theme-menu][data-open] .theme-stack { height: 7.5rem; background: var(--color-surface); box-shadow: var(--shadow-float); }
+  /* Opening also widens the pill and makes each choice a larger tap target. */
+  .theme-stack { width: 2.5rem; height: 2.5rem; transition: width var(--dur-base) var(--ease-spring), height var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out-soft), background-color var(--dur-base) var(--ease-out-soft); }
+  [data-theme-menu][data-open] .theme-stack { width: 3.25rem; height: 9.75rem; }
+  [data-theme-menu][data-open] .theme-item { height: 3.25rem; }
+  .theme-item { transition: height var(--dur-base) var(--ease-spring), color var(--dur-base) var(--ease-out-soft); }
+  [data-theme-menu][data-open] .theme-stack { background: var(--color-surface); box-shadow: var(--shadow-float); }
   .theme-item[aria-pressed="true"] { order: -1; }
   .theme-caret { transition: rotate var(--dur-base) var(--ease-spring), opacity var(--dur-base) var(--ease-out-soft); }
   [data-theme-menu][data-open] .theme-caret { rotate: 180deg; opacity: 0; }

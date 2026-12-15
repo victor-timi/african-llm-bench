@@ -19,7 +19,7 @@ export function BoardTable({ data, board, moves }: Props) {
   const { columns, rows, sort, sortBy, filters, open, toggleOpen, compare } = board;
   return (
     <>
-    <ScrollTable className="@container" tableClassName="w-full min-w-[980px] border-separate border-spacing-y-2 text-left text-base" headClassName="table-head" head={<>
+    <ScrollTable className="@container" tableClassName="w-full min-w-[932px] md:min-w-[980px] border-separate border-spacing-y-1.5 md:border-spacing-y-2 text-left text-base" headClassName="table-head" head={<>
           <tr>
             <ModelHead count={rows.length} />
             <SortHeader lead label={copy.board.score} k="score" sort={sort} onSort={sortBy} />

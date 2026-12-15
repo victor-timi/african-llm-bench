@@ -7,7 +7,7 @@ export function ModelHead({ count }: { count: number }) {
       <span className="inline-flex items-center gap-2.5">
         <span className="grid h-6 min-w-8 place-items-center rounded-full bg-accent-fill px-1.5 text-sm font-bold text-on-accent">#</span>
         {copy.table.model}
-        <span className="rounded-full bg-on-head/15 px-2 py-0.5 text-sm tabular-nums">{count}</span>
+        <span className="hidden rounded-full bg-on-head/15 px-2 py-0.5 text-sm tabular-nums md:inline">{count}</span>
       </span>
     </th>
   );
