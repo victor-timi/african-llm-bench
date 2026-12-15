@@ -19,9 +19,7 @@ export function BoardTable({ data, board, moves }: Props) {
   const { columns, rows, sort, sortBy, filters, open, toggleOpen, compare } = board;
   return (
     <>
-    <ScrollTable className="@container">
-      <table className="w-full min-w-[980px] border-separate border-spacing-y-2 text-left text-base">
-        <thead className="table-head">
+    <ScrollTable className="@container" tableClassName="w-full min-w-[980px] border-separate border-spacing-y-2 text-left text-base" headClassName="table-head" head={<>
           <tr>
             <ModelHead count={rows.length} />
             <SortHeader lead label={copy.board.score} k="score" sort={sort} onSort={sortBy} />
@@ -30,7 +28,7 @@ export function BoardTable({ data, board, moves }: Props) {
             <SortHeader label={copy.table.noAnswer} k="noAnswer" sort={sort} onSort={sortBy} />
             <th className="px-3 font-semibold">{copy.board.compare}</th>
           </tr>
-        </thead>
+</>}>
         <tbody>
           <LayoutGroup>
             <AnimatePresence initial={false}>
@@ -42,8 +40,7 @@ export function BoardTable({ data, board, moves }: Props) {
             </AnimatePresence>
           </LayoutGroup>
         </tbody>
-      </table>
-    </ScrollTable>
+</ScrollTable>
     </>
   );
 }

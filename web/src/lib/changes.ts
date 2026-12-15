@@ -22,7 +22,7 @@ export interface RunChanges {
 const byName = (run: HistoryRun) => new Map(run.models.map((m) => [m.name, m]));
 
 /** What moved between the last two runs: score gains and drops, new models, and rank changes. */
-export function latestChanges(history: History, limit = 3): RunChanges | null {
+export function latestChanges(history: History, limit = Infinity): RunChanges | null {
   const runs = history.runs;
   if (runs.length < 2) return null;
   const previous = byName(runs[runs.length - 2]);
@@ -44,6 +44,26 @@ export function latestChanges(history: History, limit = 3): RunChanges | null {
     joined: latest.filter((m) => !previous.has(m.name)),
     rankMoves: rankMoves.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, limit),
   };
+}
+
+/** A model that moved: its score change, its rank change, or both. */
+export interface Move {
+  name: string;
+  label: string;
+  score?: number;
+  rank?: { from: number; to: number; delta: number };
+}
+
+/** Score changes and rank moves joined per model, largest score move first, then largest rank move. */
+export function mergeMoves(changes: RunChanges): Move[] {
+  const moves = new Map<string, Move>();
+  for (const c of [...changes.gains, ...changes.drops]) moves.set(c.name, { name: c.name, label: c.label, score: c.delta });
+  for (const c of changes.rankMoves) {
+    if (!c.from || !c.to) continue;
+    const m = moves.get(c.name) ?? { name: c.name, label: c.label };
+    moves.set(c.name, { ...m, rank: { from: c.from, to: c.to, delta: c.delta } });
+  }
+  return [...moves.values()].sort((a, b) => Math.abs(b.score ?? 0) - Math.abs(a.score ?? 0) || Math.abs(b.rank?.delta ?? 0) - Math.abs(a.rank?.delta ?? 0));
 }
 
 export type SeriesRow = Record<string, string | number | null>;

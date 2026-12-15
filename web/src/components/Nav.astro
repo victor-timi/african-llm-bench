@@ -58,7 +58,7 @@ const links: NavLink[] = [
           <span class="hidden xl:inline">{copy.star.button}</span>
           <span class="flex h-7 items-center gap-1 rounded-full bg-accent-fill px-2 font-mono text-on-accent">
             <svg viewBox="0 0 16 16" class="star-btn-icon size-3.5" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
-            {stars !== null && <span>{formatStars(stars)}</span>}
+            <span data-star-count={GITHUB_REPO}>{stars !== null ? formatStars(stars) : ""}</span>
           </span>
         </a>
       )}
@@ -76,3 +76,13 @@ const links: NavLink[] = [
   ::view-transition-group(nav-thumb) { z-index: 1; }
   ::view-transition-group(nav-link-text), ::view-transition-group(nav-link-tokens), ::view-transition-group(nav-link-docs) { z-index: 2; }
 </style>
+
+<script>
+  import { formatStars, repoStars } from "@/lib/github";
+
+  /** The built count can be stale, so each page load asks GitHub again, the same request the star card uses. */
+  const refresh = () => document.querySelectorAll<HTMLElement>("[data-star-count]").forEach((el) => {
+    repoStars(el.dataset.starCount!).then((n) => { if (n !== null) el.textContent = formatStars(n); });
+  });
+  document.addEventListener("astro:page-load", refresh);
+</script>

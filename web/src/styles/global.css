@@ -116,6 +116,9 @@ number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflo
 /* Tips on figures at a right edge open leftwards, so they never reach past their panel. */
 [data-tip].tip-end::after { left: auto; right: 0; translate: 0 4px; }
 [data-tip].tip-end:hover::after, [data-tip].tip-end:focus-visible::after { translate: 0 0; }
+/* Tips on a help mark open downwards, clear of the pinned bars above. */
+[data-tip].tip-below::after { bottom: auto; top: calc(100% + 8px); left: -0.75rem; z-index: 30; translate: 0 -4px; }
+[data-tip].tip-below:hover::after, [data-tip].tip-below:focus-visible::after { translate: 0 0; }
 
 @utility hairline-b { border-bottom: 1px solid var(--color-line); }
 
@@ -132,8 +135,6 @@ number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflo
 /* Sideways tables: the pinned model column lifts once scrolled, the edge with more to see carries an inner shadow, and the scrollbar is a slim always-visible rail. */
 .scroll-table :is(td, th).sticky { transition: box-shadow var(--dur-base) var(--ease-out-soft); }
 .scroll-table[data-scrolled] :is(td, th).sticky { box-shadow: 12px 0 16px -12px var(--color-edge); }
-.scroll-table thead { position: relative; z-index: 3; will-change: transform; }
-.scroll-table thead[data-stuck] th { box-shadow: 0 10px 18px -12px var(--color-edge); }
 .scroll-edge { box-shadow: inset -14px 0 14px -14px var(--color-edge); }
 .scroll-rail { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--color-fg) 28%, transparent) transparent; }
 .scroll-rail::-webkit-scrollbar { height: 8px; }

@@ -1,13 +1,11 @@
 ---
 title: "Privacy"
-lead: "What the site keeps about you, which is very little, and how to have it removed."
+lead: "A set of static pages with no accounts, no advertising and no cookies. What little the site keeps, and how to have it removed."
 group: reference
 order: 4
 icon: privacy
 updated: "2026-12-14"
 ---
-
-The site is a set of static pages. There are no accounts, no advertising and no cookies.
 
 ## Run updates by email
 

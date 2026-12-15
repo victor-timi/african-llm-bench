@@ -48,14 +48,12 @@ export function WritingPanel({ data }: { data: Leaderboard }) {
     <MotionRoot>
       <div className="flex flex-col gap-5">
         <Tabs label={w.language} options={data.languages.map((l) => ({ key: l.code, label: l.name }))} value={lang} onChange={setLang} />
-        <ScrollTable>
-          <table className="w-full min-w-[1080px] border-separate border-spacing-y-2 text-left">
-            <thead className="table-head">
+        <ScrollTable tableClassName="w-full min-w-[1080px] border-separate border-spacing-y-2 text-left" headClassName="table-head" head={<>
               <tr>
                 <ModelHead count={models.length} />
                 {head.map((h) => <SortHeader key={h.k} lead={h.k === "judge"} label={h.label} k={h.k} sort={sort} onSort={onSort} />)}
               </tr>
-            </thead>
+</>}>
             <tbody>
               <LayoutGroup>
                 {models.map((m) => {
@@ -79,8 +77,7 @@ export function WritingPanel({ data }: { data: Leaderboard }) {
                 })}
               </LayoutGroup>
             </tbody>
-          </table>
-        </ScrollTable>
+</ScrollTable>
       </div>
     </MotionRoot>
   );

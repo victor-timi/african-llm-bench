@@ -4,24 +4,24 @@ import { copy } from "@/copy/en";
 import { loadLeaderboard } from "@/lib/data";
 const data = loadLeaderboard();
 const usd = (v: number) => `$${v.toFixed(v < 1 ? 3 : 2)}`;
-const head = [copy.table.model, copy.models.id, copy.models.weights, copy.models.thinking, copy.models.input, copy.models.output];
+const head = [copy.table.model, copy.models.weights, copy.models.thinking, copy.models.input, copy.models.output];
 ---
 {data && (
-  <div class="not-prose card my-6 overflow-x-auto">
-    <table class="w-full min-w-[760px] text-left text-base">
-      <thead class="text-sm text-fg-muted"><tr>{head.map((h) => <th class="px-4 py-3 font-medium first:pl-6">{h}</th>)}</tr></thead>
-      <tbody>
-        {data.models.map((m) => (
-          <tr class="fx border-t border-line hover:bg-raised">
-            <td class="px-4 py-3.5 pl-6"><span class="font-semibold text-fg">{m.label}</span><span class="ml-2 text-sm text-fg-muted">{m.org}</span></td>
-            <td class="px-4 py-3.5"><code class="rounded-md bg-raised px-1.5 py-0.5 text-sm text-fg">{m.slug}</code></td>
-            <td class="px-4 py-3.5"><Badge tone={m.open_weights ? "ok" : "neutral"} icon={m.open_weights ? "open" : "lock"}>{m.open_weights ? copy.table.open : copy.table.closed}</Badge></td>
-            <td class="px-4 py-3.5">{m.thinking ? <Badge tone="gold" icon="think">{copy.models.thinkingLow}</Badge> : <Badge tone="neutral" icon="clock">{copy.models.thinkingOff}</Badge>}</td>
-            <td class="px-4 py-3.5 text-fg">{usd(m.price_in)}</td>
-            <td class="px-4 py-3.5 text-fg">{usd(m.price_out)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <table class="models-table">
+    <thead><tr>{head.map((h) => <th>{h}</th>)}</tr></thead>
+    <tbody>
+      {data.models.map((m) => (
+        <tr>
+          <td>
+            <span class="block">{m.label}</span>
+            <code class="block font-mono text-sm font-normal text-fg-muted">{m.slug}</code>
+          </td>
+          <td><Badge tone={m.open_weights ? "ok" : "neutral"} icon={m.open_weights ? "open" : "lock"}>{m.open_weights ? copy.models.open : copy.models.closed}</Badge></td>
+          <td>{m.thinking ? <Badge tone="gold" icon="think">{copy.models.thinkingLow}</Badge> : <Badge tone="neutral" icon="clock">{copy.models.thinkingOff}</Badge>}</td>
+          <td class="whitespace-nowrap">{usd(m.price_in)}</td>
+          <td class="whitespace-nowrap">{usd(m.price_out)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
 )}

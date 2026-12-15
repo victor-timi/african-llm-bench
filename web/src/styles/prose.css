@@ -20,13 +20,26 @@
 .prose-bench :where(pre code) { font-family: var(--font-mono); }
 .prose-bench :where(pre code span) { color: var(--shiki-light); }
 :root[data-theme="dark"] .prose-bench :where(pre code span) { color: var(--shiki-dark); }
-.prose-bench :where(table):not(:where(.not-prose *)) { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; background: var(--color-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); font-size: 1rem; }
+.prose-bench :where(table):not(:where(.not-prose *)) { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; background: var(--color-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); font-size: 1rem; }
 /* Phones: the table scrolls sideways inside its card. */
 @media (max-width: 639px) { .prose-bench :where(table):not(:where(.not-prose *)) { display: block; overflow-x: auto; } }
-.prose-bench :where(th):not(:where(.not-prose *)) { text-align: left; color: var(--color-fg-muted); font-weight: 500; font-size: 0.875rem; padding: 0.85rem 1rem; background: var(--color-raised); white-space: nowrap; }
-.prose-bench :where(td):not(:where(.not-prose *)) { padding: 0.75rem 1rem; border-top: 1px solid var(--color-line); vertical-align: top; color: var(--color-fg); transition: background-color var(--dur-fast); }
+.prose-bench :where(th):not(:where(.not-prose *)) { text-align: left; color: var(--color-on-head); font-weight: 600; font-size: 0.875rem; padding: 0.85rem 1rem; background: var(--color-head); white-space: nowrap; }
+.prose-bench :where(td):not(:where(.not-prose *)) { padding: 0.75rem 1rem; border-top: 1px solid var(--color-line); vertical-align: middle; color: var(--color-fg); transition: background-color var(--dur-fast); }
 .prose-bench :where(tr:hover td):not(:where(.not-prose *)) { background: var(--color-raised); }
 .prose-bench :where(th, td):first-child { padding-left: 1.5rem; }
+.prose-bench :where(tbody td:first-child):not(:where(.not-prose *)) { font-weight: 600; }
+.prose-bench :where(td):not(:where(.not-prose *)) { font-variant-numeric: tabular-nums; }
+.prose-bench :where(tbody td:first-child):not(:where(.not-prose *)) { white-space: nowrap; }
 .prose-bench :where(blockquote):not(:where(.not-prose *)) { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.25rem; border-radius: 16px; background: var(--color-accent-soft); }
 .prose-bench :where(blockquote p) { margin: 0 !important; color: var(--color-fg) !important; }
 .prose-bench :where(blockquote strong) { color: var(--color-accent); }
+/* Models table: the provider id sits under the name as quiet mono text, not a chip. */
+.prose-bench .models-table td code { background: none; padding: 0; margin-top: 0.15rem; color: var(--color-fg-muted); white-space: nowrap; }
+/* Long tables (10 rows or more) pin their header under the nav while you scroll; short ones stay still. */
+.prose-bench :where(table:has(tbody tr:nth-child(10)) th):not(:where(.not-prose *)) { position: sticky; top: var(--nav-h); z-index: 2; }
+/* The pinned header keeps the card's rounded top corners; page-coloured corner pieces hide rows scrolling past behind them. */
+.prose-bench :where(th:first-child):not(:where(.not-prose *)) { border-top-left-radius: var(--radius-card); }
+.prose-bench :where(th:last-child):not(:where(.not-prose *)) { border-top-right-radius: var(--radius-card); }
+.prose-bench :where(table:has(tbody tr:nth-child(10)) th:first-child, table:has(tbody tr:nth-child(10)) th:last-child):not(:where(.not-prose *))::before { content: ""; position: absolute; top: 0; width: var(--radius-card); height: var(--radius-card); pointer-events: none; }
+.prose-bench :where(table:has(tbody tr:nth-child(10)) th:first-child):not(:where(.not-prose *))::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--radius-card) - 0.5px), var(--color-page) var(--radius-card)); }
+.prose-bench :where(table:has(tbody tr:nth-child(10)) th:last-child):not(:where(.not-prose *))::before { right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--radius-card) - 0.5px), var(--color-page) var(--radius-card)); }
