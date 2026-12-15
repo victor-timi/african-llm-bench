@@ -18,9 +18,10 @@ export function Sheet({ open, onClose, icon, eyebrow, title, lead, closeLabel, c
   const ref = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(false);
   const [more, setMore] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const body = useRef<HTMLDivElement>(null);
-  /** Whether content sits below the fold, so the fade only shows while there is more to scroll to. */
-  const measure = () => { const el = body.current; if (el) setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 2); };
+  /** Whether content sits below the fold (the fade shows while there is more) and whether it has scrolled under the header (the header lifts with a shadow). */
+  const measure = () => { const el = body.current; if (el) { setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 2); setScrolled(el.scrollTop > 2); } };
   useEffect(() => {
     const el = body.current;
     if (!shown || !el) return;
@@ -47,7 +48,7 @@ export function Sheet({ open, onClose, icon, eyebrow, title, lead, closeLabel, c
       className="sheet m-auto max-h-[90vh] outline-none w-[min(64rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-[28px] bg-page p-0 text-fg shadow-[var(--shadow-float)] max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none">
       {shown ? (
         <div className="flex max-h-[90vh] flex-col">
-          <header className="flex flex-col gap-4 bg-surface p-5 pb-2 sm:p-6 sm:pb-2">
+          <header className={`relative z-10 flex flex-col gap-4 bg-surface p-5 pb-2 transition-shadow duration-(--dur-base) ease-out-soft sm:p-6 sm:pb-2 ${scrolled ? "shadow-[0_12px_18px_-12px_var(--color-edge)]" : ""}`}>
             <div className="flex items-center gap-4">
               {icon}
               <div className="flex min-w-0 flex-1 flex-col gap-1">

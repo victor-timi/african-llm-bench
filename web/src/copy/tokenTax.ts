@@ -92,6 +92,7 @@ export const tokenTax = {
     detail: "{model} in each language",
     tokens: "Tokens per sentence",
     sample: "{n} sentences per language",
+    measureHelp: "What this measure means",
     costNote: "Cost is input only, for the picked language or the average",
     csv: "Download CSV",
     costHead: "$ per 1,000 sentences",

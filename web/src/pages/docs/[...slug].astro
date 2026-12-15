@@ -7,6 +7,7 @@ import Sidebar from "@/components/docs/Sidebar.astro";
 import Pager from "@/components/docs/Pager.astro";
 import DocsMenu from "@/components/docs/DocsMenu.astro";
 import DocIcon from "@/components/docs/DocIcon.astro";
+import { Badge } from "@/components/Badge";
 import ModelsTable from "@/components/docs/ModelsTable.astro";
 import { DocsToc } from "@/components/docs/DocsToc";
 import { CopyPage } from "@/components/docs/CopyPage";
@@ -45,9 +46,9 @@ const base = import.meta.env.BASE_URL;
             <h1 class="display-2">{entry.data.title}</h1>
           </div>
           <p class="rise-in text-xl leading-relaxed text-fg-muted" style="--rise-i:2">{entry.data.lead}</p>
-          <div class="rise-in flex flex-wrap items-center gap-3" style="--rise-i:3">
+          <div class="rise-in flex flex-wrap items-center justify-between gap-3" style="--rise-i:3">
             <CopyPage client:load markdown={`# ${entry.data.title}\n\n${entry.body ?? ""}`} />
-            <span class="text-sm text-fg-faint">{fill(copy.docs.updated, { date: formatDate(entry.data.updated) })}</span>
+            <Badge tone="neutral" icon="calendar">{fill(copy.docs.updated, { date: formatDate(entry.data.updated) })}</Badge>
           </div>
         </header>
         <article class="prose-bench rise-in mt-10" style="--rise-i:4">

@@ -11,7 +11,7 @@ import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const t = copy.tokenTax;
 
-/** Model by language heatmap of the tax, fairest model on top, a crown on the fairest in each language; hovering a cell rings it and lights its row and column names. */
+/** Model by language heatmap of the tax, fairest model on top, a crown on the fairest in each language; hovering a cell rings it in the accent and lights its row and column names. */
 export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey }) {
   const [hover, setHover] = useState<{ row: string; col: string } | null>(null);
   const codes = data.languages.map((l) => l.code);
@@ -30,15 +30,12 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
           <span className="figure">{ms.legend[1]}</span>
         </div>
       </SectionHead>
-      <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)}>
-        <table className="w-full min-w-[760px] table-fixed border-separate border-spacing-1 text-left">
-          <colgroup><col className="w-56" />{cols.map((c) => <col key={c.code} />)}</colgroup>
-          <thead>
+      <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)} tableClassName="w-full min-w-[760px] table-fixed border-separate border-spacing-1 text-left" colgroup={<colgroup><col className="w-56" />{cols.map((c) => <col key={c.code} />)}</colgroup>} backdrop="surface" head={<>
             <tr className="table-head">
               <ModelHead count={models.length} />
-              {cols.map((l) => <th key={l.code} className={`fx px-3 py-2 font-semibold ${hover?.col === l.code ? "text-accent" : ""}`}>{l.name}</th>)}
+              {cols.map((l) => <th key={l.code} className={`fx px-3 py-2 font-semibold ${hover?.col === l.code ? "bg-accent-fill! text-on-accent" : ""}`}>{l.name}</th>)}
             </tr>
-          </thead>
+</>}>
           <tbody>
             {models.map((m) => (
               <tr key={m.model}>
@@ -50,7 +47,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
                   const crown = l.code !== "avg" && fairestIn(data, l.code, measure).includes(m.model);
                   return (
                     <td key={l.code} onMouseEnter={() => setHover({ row: m.model, col: l.code })}
-                      className={`figure h-14 rounded-[3px] px-3 text-xl transition-[background-color,color,box-shadow] duration-(--dur-slow) ease-out-soft ${hover?.row === m.model && hover.col === l.code ? "shadow-[inset_0_0_0_3px_var(--color-fg)]" : ""}`} style={heatStyle(r, measure)}>
+                      className={`figure h-14 rounded-[3px] px-3 text-xl transition-[background-color,color,box-shadow] duration-(--dur-slow) ease-out-soft ${hover?.row === m.model && hover.col === l.code ? "relative z-1 shadow-[0_0_0_2px_var(--color-surface),0_0_0_4px_var(--color-accent),0_12px_24px_-8px_var(--color-edge)]" : ""}`} style={heatStyle(r, measure)}>
                       <span className="flex items-center gap-1.5">{r === null ? "–" : ms.format(r)}{crown ? <Crown label={fill(t.fairestIn, { lang: l.name })} ink /> : null}</span>
                     </td>
                   );
@@ -58,8 +55,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
               </tr>
             ))}
           </tbody>
-        </table>
-      </ScrollTable>
+</ScrollTable>
     </div>
   );
 }
