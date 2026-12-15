@@ -4,6 +4,8 @@ import { share } from "@/copy/share";
 import { pageFor } from "@/lib/share/pages";
 import { describe } from "@/lib/share/card";
 import { absolute, cardImage } from "@/lib/share/url";
+import { structuredData } from "@/lib/share/schema";
+import { loadLeaderboard } from "@/lib/data";
 interface Props { title: string }
 const { title } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -14,16 +16,22 @@ const description = card ? describe(card) : copy.meta.description;
 const url = absolute(origin, card?.path ?? path);
 const drawn = (card && cardImage(card.slug)) ?? cardImage("default");
 const image = drawn ? new URL(drawn, origin).href : null;
+const DATASET_PAGES = ["", "token-tax/"];
+const schema = structuredData(origin, DATASET_PAGES.includes(path), loadLeaderboard()?.run_date ?? "");
 const alt = fill(share.imageAlt, { headline: card?.headline ?? share.cards.empty.headline, site: share.site });
 ---
 <meta name="description" content={description} />
+<meta name="author" content={copy.author.name} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href={url} />
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content={share.site} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content={copy.author.x} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {image && (
@@ -36,3 +44,4 @@ const alt = fill(share.imageAlt, { headline: card?.headline ?? share.cards.empty
     <meta name="twitter:image:alt" content={alt} />
   </>
 )}
+<script type="application/ld+json" set:html={schema} />

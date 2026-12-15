@@ -302,6 +302,8 @@ export const copy = {
     siteUrl: "https://victortimi.com",
     github: "GitHub",
     githubUrl: "https://github.com/victor-timi",
+    x: "@victortimi_",
+    personId: "https://victortimi.com/#victor-timi",
   },
   footer: {
     data: "Download the data (JSON)",

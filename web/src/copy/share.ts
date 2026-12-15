@@ -1,6 +1,11 @@
 /** Share card and search text for every page: the headline each card carries, built from the site data. */
 export const share = {
   site: "African LLM Bench",
+  dataset: {
+    name: "African LLM Bench results",
+    description: "Scores for open and closed language models in Yorùbá, Igbo, Hausa, Nigerian Pidgin and Kiswahili on knowledge, reasoning, reading, translation and writing, with a held-out question set, plus the token tax: how many more tokens each model needs for the same sentence than in English.",
+    keywords: ["African languages", "LLM benchmark", "Yorùbá", "Igbo", "Hausa", "Nigerian Pidgin", "Kiswahili", "machine translation", "tokenizer", "token tax"],
+  },
   domainLabel: "Open benchmark for African languages",
   text: "Text",
   tokenTax: "Token tax",
