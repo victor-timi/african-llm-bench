@@ -10,6 +10,7 @@ import { MotionRoot } from "@/components/ui/MotionRoot";
 import { type Leaderboard, type ModelResult } from "@/lib/data";
 import { SortHeader } from "@/components/leaderboard/SortHeader";
 import { formatPct, formatScore } from "@/lib/format";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const mark = (v: number | null) => (v === null ? "–" : v.toFixed(1));
 const cell = "fx px-3 py-5 align-top whitespace-nowrap text-fg group-hover:bg-sunken";
@@ -47,7 +48,7 @@ export function WritingPanel({ data }: { data: Leaderboard }) {
     <MotionRoot>
       <div className="flex flex-col gap-5">
         <Tabs label={w.language} options={data.languages.map((l) => ({ key: l.code, label: l.name }))} value={lang} onChange={setLang} />
-        <div className="overflow-x-auto">
+        <ScrollTable>
           <table className="w-full min-w-[1080px] border-separate border-spacing-y-2 text-left">
             <thead className="table-head">
               <tr>
@@ -79,7 +80,7 @@ export function WritingPanel({ data }: { data: Leaderboard }) {
               </LayoutGroup>
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </div>
     </MotionRoot>
   );

@@ -5,6 +5,7 @@ import { Tabs } from "@/components/Tabs";
 import { ScoreText } from "@/components/leaderboard/ScoreText";
 import { MotionRoot } from "@/components/ui/MotionRoot";
 import { type GroupKey, type Leaderboard, type ModelResult, type Score } from "@/lib/data";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 type View = "all" | GroupKey;
 
@@ -45,7 +46,7 @@ export function LanguageGrid({ data }: { data: Leaderboard }) {
             <span className="figure">100</span>
           </div>
         </div>
-        <div className="card overflow-x-auto pt-3" onMouseLeave={() => setHover(null)}>
+        <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)}>
           <table className="w-full min-w-[760px] border-separate border-spacing-1 text-left">
             <thead>
               <tr className="table-head">
@@ -70,7 +71,7 @@ export function LanguageGrid({ data }: { data: Leaderboard }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </div>
     </MotionRoot>
   );

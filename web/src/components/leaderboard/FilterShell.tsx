@@ -22,7 +22,7 @@ export function FilterShell({ query, onQuery, shown, total, filtered, reset, chi
   const strip = useRef<HTMLDivElement>(null);
   const edges = useScrollEdges(strip);
   return (
-    <div className="bleed sticky top-[calc(var(--nav-h)+var(--tabs-h))] z-20 border-b border-line bg-page py-2.5">
+    <div data-pinned-bar className="bleed sticky top-[calc(var(--nav-h)+var(--tabs-h))] z-20 border-b border-line bg-page py-2.5">
       <div className="flex flex-col gap-2 min-[120rem]:flex-row min-[120rem]:items-center">
         <div className="flex items-center gap-2">
           <SearchBox value={query} onChange={onQuery} />

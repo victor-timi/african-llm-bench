@@ -7,6 +7,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import type { TokenTax } from "@/lib/tokenTax";
 import { MEASURES, fairer, type MeasureKey } from "@/lib/taxMeasures";
 import { fairestIn, heatStyle, measured, modelAverage, valueOf } from "@/lib/tokenTaxStats";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const t = copy.tokenTax;
 
@@ -29,7 +30,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
           <span className="figure">{ms.legend[1]}</span>
         </div>
       </SectionHead>
-      <div className="card overflow-x-auto pt-3" onMouseLeave={() => setHover(null)}>
+      <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)}>
         <table className="w-full min-w-[760px] table-fixed border-separate border-spacing-1 text-left">
           <colgroup><col className="w-56" />{cols.map((c) => <col key={c.code} />)}</colgroup>
           <thead>
@@ -58,7 +59,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollTable>
     </div>
   );
 }

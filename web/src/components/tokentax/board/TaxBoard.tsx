@@ -13,6 +13,7 @@ import { TaxRow } from "@/components/tokentax/board/TaxRow";
 import { useTaxBoard } from "@/components/tokentax/board/useTaxBoard";
 import type { TokenTax } from "@/lib/tokenTax";
 import type { TaxSortKey } from "@/lib/tokenTaxStats";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 const t = copy.tokenTax;
 
@@ -35,7 +36,7 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
         </div>
         {rows.length ? (
           <>
-            <div className="@container overflow-x-auto">
+            <ScrollTable className="@container">
               <table className="w-full min-w-[1000px] table-fixed md:min-w-[1240px] border-separate border-spacing-y-2 text-left text-base">
                 <colgroup><col className="w-48 md:w-[22rem]" />{data.languages.map((l) => <col key={l.code} />)}<col className="w-40" /><col className="w-52" /></colgroup>
                 <thead className="table-head">
@@ -52,7 +53,7 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
                   </AnimatePresence></LayoutGroup>
                 </tbody>
               </table>
-            </div>
+            </ScrollTable>
           </>
         ) : (
           <NoMatchPanel onReset={board.reset} />
