@@ -9,8 +9,7 @@ const { badge, title, lead, docs } = Astro.props;
 <div data-title-bar class="flex flex-col gap-8 pt-8 lg:pt-12">
   <PageHero badge={badge} title={title} lead={lead} docs={docs} />
   <slot />
-  <div class="flex min-h-[7.5rem] min-w-0 items-center gap-4 rounded-[18px] bg-sunken px-3 py-3 sm:min-h-14">
-    <span class="flex-none rounded-full bg-head px-3 py-1 text-sm font-semibold text-on-head">{copy.text.latest}</span>
-    <UpdatesTicker client:load transition:persist="updates-ticker" updates={updates} />
+  <div class="flex min-h-[7.5rem] min-w-0 items-center rounded-[18px] bg-sunken px-3 py-3 sm:min-h-14">
+    <UpdatesTicker client:load transition:persist="updates-ticker" updates={updates} label={copy.text.latest} />
   </div>
 </div>

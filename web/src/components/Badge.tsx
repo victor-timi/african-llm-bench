@@ -38,6 +38,8 @@ interface Props {
   tone: keyof typeof TONES;
   icon: keyof typeof ICONS;
   children: ReactNode;
+  /** Long text, such as a credit line, wraps onto more lines instead of running past a narrow screen. */
+  wrap?: boolean;
 }
 
 /** A badge glyph on its own, for icon tiles beside a figure. */
@@ -50,10 +52,10 @@ export function Icon({ name, className = "size-3.5" }: { name: keyof typeof ICON
 }
 
 /** Statuses and short notes, always an icon with a word, never colour alone. */
-export function Badge({ tone, icon, children }: Props) {
+export function Badge({ tone, icon, children, wrap = false }: Props) {
   return (
-    <span className={`fx inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm font-medium ${TONES[tone]}`}>
-      <Icon name={icon} />
+    <span className={`fx inline-flex items-center gap-1.5 rounded-full px-2.5 text-sm font-medium ${wrap ? "min-h-7 max-w-full py-1 leading-tight" : "h-7 whitespace-nowrap"} ${TONES[tone]}`}>
+      <Icon name={icon} className="size-3.5 flex-none" />
       {children}
     </span>
   );

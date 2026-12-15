@@ -2,28 +2,32 @@
 import DocIcon from "@/components/docs/DocIcon.astro";
 import { GROUP_ORDER, docHref, type DocEntry } from "@/components/docs/docsNav";
 import { copy } from "@/copy/en";
-interface Props { entries: DocEntry[]; current: string }
-const { entries, current } = Astro.props;
+interface Props { entries: DocEntry[]; current: string; /** Rows in rounded inset groups with a check on the current page, for the menu sheet. */ grouped?: boolean }
+const { entries, current, grouped = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <nav aria-label={copy.docs.title} class="flex flex-col gap-5">
   {GROUP_ORDER.map((group) => (
     <div class="flex flex-col gap-0.5">
-      <p class="eyebrow px-3 pb-1.5 text-fg-faint">{copy.docs.groups[group]}</p>
+      <p class:list={["px-3 pb-1.5", grouped ? "text-sm font-semibold text-fg-muted" : "eyebrow text-fg-faint"]}>{copy.docs.groups[group]}</p>
+      <div class:list={grouped ? "sheet-group" : "contents"}>
       {entries.filter((e) => e.data.group === group).map((e) => {
         const on = e.id === current;
         return (
           <a href={docHref(base, e.id)} aria-current={on ? "page" : undefined}
-            class:list={["fx group flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium",
-              on ? "bg-raised text-fg" : "text-fg-muted hover:bg-raised hover:text-fg"]}>
-            <span class:list={["fx grid size-7 flex-none place-items-center rounded-lg",
+            class:list={["fx group flex items-center gap-3 rounded-control px-3 font-medium",
+              grouped ? "min-h-13 rounded-[16px] py-2.5 text-base" : "py-2 text-sm",
+              on ? (grouped ? "bg-surface text-fg shadow-card" : "bg-raised text-fg") : grouped ? "text-fg hover:bg-raised" : "text-fg-muted hover:bg-raised hover:text-fg"]}>
+            <span class:list={["fx grid flex-none place-items-center rounded-lg", grouped ? "size-8 rounded-[10px]" : "size-7",
               on ? "bg-accent-fill text-on-accent" : "bg-raised text-fg-muted group-hover:bg-raised-2 group-hover:text-fg"]}>
               <DocIcon name={e.data.icon} class="size-3.5" />
             </span>
-            {e.data.title}
+            <span class="flex-1">{e.data.title}</span>
+            {grouped && on ? <svg viewBox="0 0 16 16" class="size-4 flex-none text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" /></svg> : null}
           </a>
         );
       })}
+      </div>
     </div>
   ))}
 </nav>

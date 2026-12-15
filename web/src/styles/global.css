@@ -104,6 +104,10 @@ number-flow-react { --number-flow-mask-height: 0.08em; line-height: 0.9; overflo
   background-position: 0 0, 22px 22px;
 }
 
+/* Phone sheets: a slim grip, then a header with an icon tile, eyebrow, title and close button; rows sit in rounded inset groups. */
+@utility sheet-grip { display: block; margin: 0.75rem auto 0; height: 0.25rem; width: 2.25rem; flex: none; border-radius: 9999px; background: color-mix(in oklab, var(--color-fg) 22%, transparent); }
+@utility sheet-group { display: flex; flex-direction: column; gap: 0.125rem; border-radius: 20px; background: var(--color-sunken); padding: 0.25rem; }
+
 /* Nothing widens the page sideways on a phone; wide content scrolls inside its own frame. */
 html { overflow-x: clip; }
 

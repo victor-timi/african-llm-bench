@@ -11,6 +11,10 @@ export function bindDocsMenu(): void {
 
   menu.addEventListener("toggle", () => { document.documentElement.style.overflow = menu.open && phone() ? "hidden" : ""; });
   menu.querySelector("[data-sheet-scrim]")?.addEventListener("click", close);
+  menu.querySelector("[data-sheet-close]")?.addEventListener("click", close);
+  const list = sheet?.querySelector<HTMLElement>(".overflow-y-auto");
+  const head = sheet?.querySelector<HTMLElement>("[data-sheet-head]");
+  list?.addEventListener("scroll", () => head?.classList.toggle("shadow-[0_12px_18px_-12px_var(--color-edge)]", list.scrollTop > 2), { passive: true });
   document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target as Node)) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   document.addEventListener("astro:before-swap", () => { document.documentElement.style.overflow = ""; });

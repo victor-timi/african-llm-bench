@@ -30,7 +30,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
           <span className="figure">{ms.legend[1]}</span>
         </div>
       </SectionHead>
-      <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)} tableClassName="w-full min-w-[760px] table-fixed border-separate border-spacing-1 text-left" colgroup={<colgroup><col className="w-56" />{cols.map((c) => <col key={c.code} />)}</colgroup>} backdrop="surface" head={<>
+      <ScrollTable className="card pt-3" onMouseLeave={() => setHover(null)} tableClassName="w-full min-w-[760px] table-fixed border-separate border-spacing-1 text-left" colgroup={<colgroup><col className="w-36 md:w-56" />{cols.map((c) => <col key={c.code} />)}</colgroup>} backdrop="surface" head={<>
             <tr className="table-head">
               <ModelHead count={models.length} />
               {cols.map((l) => <th key={l.code} className={`fx px-3 py-2 font-semibold ${hover?.col === l.code ? "bg-accent-fill! text-on-accent" : ""}`}>{l.name}</th>)}
