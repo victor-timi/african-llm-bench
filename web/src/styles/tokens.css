@@ -1,14 +1,14 @@
-/* Design tokens. Light ("Atlas", a plain white page with white cards, forest ink and sand controls) is the default; [data-theme="dark"] ("Forest") overrides. One lime accent. */
+/* Design tokens. Light ("Atlas", a plain white page with white cards, forest ink and sage controls) is the default; [data-theme="dark"] ("Forest") overrides. One lime accent. */
 @theme static {
   --color-page: #ffffff;
   --color-surface: #ffffff;
-  --color-raised: #ece3d1;
-  --color-raised-2: #e2d6bf;
-  --color-sunken: #f9f4ea;
+  --color-raised: #edf1e7;
+  --color-raised-2: #e0e7d8;
+  --color-sunken: #f5f8f1;
   --color-fg: #13211a;
   --color-fg-muted: #2d3328;
   --color-fg-faint: #474a3c;
-  --color-line: rgb(74 56 24 / 0.13);
+  --color-line: rgb(19 33 26 / 0.12);
   --color-line-strong: rgb(14 26 20 / 0.9);
   --color-accent: #1f6b3a;
   --color-accent-fill: #d4f36a;
@@ -33,7 +33,7 @@
   --color-heat-5: #2f7a35; --color-heat-6: #23683a; --color-heat-7: #123f2b;
   --color-on-heat-1: #11281d; --color-on-heat-2: #11281d; --color-on-heat-3: #11281d; --color-on-heat-4: #11281d;
   --color-on-heat-5: #ffffff; --color-on-heat-6: #ffffff; --color-on-heat-7: #ffffff;
-  --color-shade: rgb(74 56 24 / 0.08);
+  --color-shade: rgb(19 33 26 / 0.08);
   --color-pattern: rgb(58 106 18 / 0.12);
   --color-scrim: rgb(8 20 14 / 0.42);
 
@@ -123,4 +123,4 @@
 }
 
 /* Heights the pinned bars stack under. */
-:root { --nav-h: 64px; --strip-h: 60px; --tabs-h: 49px; }
+:root { --nav-h: 64px; --strip-h: 60px; --tabs-h: 57px; }

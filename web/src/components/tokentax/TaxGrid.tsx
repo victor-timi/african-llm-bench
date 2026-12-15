@@ -41,7 +41,7 @@ export function TaxGrid({ data, measure }: { data: TokenTax; measure: MeasureKey
           <tbody>
             {models.map((m) => (
               <tr key={m.model}>
-                <td className={`fx rounded-sm py-2 pr-3 pl-4 ${hover?.row === m.model ? "text-accent" : "text-fg"}`}>
+                <td className={`fx sticky left-0 z-1 rounded-sm bg-surface py-2 pr-3 pl-4 ${hover?.row === m.model ? "text-accent" : "text-fg"}`}>
                   <span className="flex flex-col"><span className="font-bold">{m.label}</span><span className="text-sm text-fg-muted">{m.org}</span></span>
                 </td>
                 {cols.map((l) => {

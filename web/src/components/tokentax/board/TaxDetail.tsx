@@ -25,7 +25,7 @@ export function TaxDetail({ data, m }: { data: TokenTax; m: Measured }) {
   return (
     <div className="flex flex-col gap-3 py-4 md:px-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="label">{fill(t.board.detail, { model: m.label })}</h4>
+        <h4><Badge tone="accent" icon="ruler">{fill(t.board.detail, { model: m.label })}</Badge></h4>
         <span className="flex flex-wrap gap-1.5">
           <Badge tone="neutral" icon="flask">{t.board.method[m.method]}</Badge>
           <Badge tone="neutral" icon="list">{fill(t.board.sample, { n: m.sentences })}</Badge>

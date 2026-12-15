@@ -33,10 +33,10 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
   return (
     <MotionRoot>
       <div className="flex flex-col gap-4">
-        <div className="card p-4"><LanguageChips options={options} value={filters.lang} onPick={(c) => board.set("lang", c)} label={t.language} /></div>
-        <TaxFilterBar data={data} board={board} />
+        <LanguageChips options={options} value={filters.lang} onPick={(c) => board.set("lang", c)} label={t.language} />
+        <TaxFilterBar board={board} />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="flex min-w-0 flex-wrap items-center gap-2"><UnitBadge measure={filters.measure} />{t.measureNotes[filters.measure].split(" · ").map((n) => <Badge key={n} tone="neutral" icon="list">{n}</Badge>)}<Badge tone="neutral" icon="coin">{t.board.costNote}</Badge></span>
+          <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2"><UnitBadge measure={filters.measure} /><span className="text-sm text-fg-muted">{t.measureNotes[filters.measure]} · {t.board.costNote}</span></span>
           <a href={`${base}data/token-tax.csv`} download className="fx flex h-10 flex-none items-center gap-2 rounded-full bg-raised px-4 text-sm font-semibold text-fg hover:bg-raised-2">
             <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10" /></svg>
             {t.board.csv}

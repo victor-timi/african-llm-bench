@@ -56,7 +56,7 @@ export function LanguageGrid({ data }: { data: Leaderboard }) {
             <tbody>
               {models.map((m) => (
                 <tr key={m.name}>
-                  <td className={`fx rounded-sm py-2 pr-3 pl-4 font-bold ${hover?.row === m.name ? "text-accent" : "text-fg"}`}>{m.label}</td>
+                  <td className={`fx sticky left-0 z-1 rounded-sm bg-surface py-2 pr-3 pl-4 font-bold ${hover?.row === m.name ? "text-accent" : "text-fg"}`}>{m.label}</td>
                   {data.languages.map((l) => {
                     const s = pick(m, view, l.code);
                     return (
