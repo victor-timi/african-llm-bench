@@ -4,12 +4,27 @@ import type { MouseEvent } from "react";
 import { Badge } from "@/components/Badge";
 import { Meter } from "@/components/ui/Meter";
 import { CompareToggle } from "@/components/leaderboard/CompareToggle";
-import type { BoardItemProps } from "@/components/leaderboard/BoardCard";
+import type { Column } from "@/lib/board";
+import type { Leaderboard, ModelResult, Score } from "@/lib/data";
 import { ModelCell } from "@/components/leaderboard/ModelCell";
 import { ModelDetail } from "@/components/leaderboard/ModelDetail";
 import { ScoreText } from "@/components/leaderboard/ScoreText";
 import type { Sort } from "@/lib/board";
 import { formatRange } from "@/lib/format";
+
+/** What one model needs to draw itself on the board, as a table row. */
+export interface BoardItemProps {
+  data: Leaderboard;
+  m: ModelResult;
+  score: Score;
+  columns: Column[];
+  open: boolean;
+  move: number | undefined;
+  slot: number | undefined;
+  full: boolean;
+  onOpen: () => void;
+  onCompare: () => void;
+}
 
 interface Props extends BoardItemProps {
   sort: Sort;

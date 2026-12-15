@@ -1,15 +1,13 @@
 import { NoMatchPanel } from "@/components/leaderboard/NoMatchPanel";
 import { ModelHead } from "@/components/ui/ModelHead";
 import { AnimatePresence, LayoutGroup } from "motion/react";
-import { copy, fill } from "@/copy/en";
+import { copy } from "@/copy/en";
 import { Badge } from "@/components/Badge";
 import { SortHeader } from "@/components/leaderboard/SortHeader";
 import { LanguageChips } from "@/components/ui/LanguageChips";
 import { MotionRoot } from "@/components/ui/MotionRoot";
-import { Select } from "@/components/ui/Select";
 import { PendingBand } from "@/components/tokentax/PendingBand";
 import { UnitBadge } from "@/components/tokentax/TaxBadges";
-import { TaxCard } from "@/components/tokentax/board/TaxCard";
 import { TaxFilterBar } from "@/components/tokentax/board/TaxFilterBar";
 import { TaxRow } from "@/components/tokentax/board/TaxRow";
 import { useTaxBoard } from "@/components/tokentax/board/useTaxBoard";
@@ -22,13 +20,6 @@ const t = copy.tokenTax;
 export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
   const board = useTaxBoard(data);
   const { rows, sort, sortBy, filters } = board;
-  const langName = data.languages.find((l) => l.code === filters.lang)?.name;
-  const costLabel = langName ? fill(t.costIn, { lang: langName }) : t.cost;
-  const sorts: { key: TaxSortKey; label: string }[] = [
-    { key: "avg", label: t.average },
-    ...data.languages.map((l) => ({ key: `lang:${l.code}` as TaxSortKey, label: l.name })),
-    { key: "cost", label: copy.table.cost },
-  ];
   const options = [{ code: "all", name: t.board.allLanguages }, ...data.languages];
   return (
     <MotionRoot>
@@ -44,20 +35,9 @@ export function TaxBoard({ data, base }: { data: TokenTax; base: string }) {
         </div>
         {rows.length ? (
           <>
-            <div className="flex flex-col gap-3 md:hidden">
-              <div className="flex items-center justify-end gap-3">
-                <span className="label" aria-hidden="true">{copy.board.sort}</span>
-                <Select<TaxSortKey> label={copy.board.sort} value={sort.key} options={sorts} onChange={(k) => { if (k !== sort.key) sortBy(k); }} />
-              </div>
-              <ul className="flex flex-col gap-3">
-                <LayoutGroup><AnimatePresence initial={false}>
-                  {rows.map((m) => <TaxCard key={m.model} data={data} m={m} board={board} costLabel={costLabel} />)}
-                </AnimatePresence></LayoutGroup>
-              </ul>
-            </div>
-            <div className="@container hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[980px] table-fixed border-separate border-spacing-y-2 text-left text-base">
-                <colgroup><col className="w-[22rem]" />{data.languages.map((l) => <col key={l.code} />)}<col className="w-40" /><col className="w-52" /></colgroup>
+            <div className="@container overflow-x-auto">
+              <table className="w-full min-w-[1000px] table-fixed md:min-w-[1240px] border-separate border-spacing-y-2 text-left text-base">
+                <colgroup><col className="w-48 md:w-[22rem]" />{data.languages.map((l) => <col key={l.code} />)}<col className="w-40" /><col className="w-52" /></colgroup>
                 <thead className="table-head">
                   <tr>
                     <ModelHead count={rows.length} />
